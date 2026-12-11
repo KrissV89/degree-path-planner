@@ -1,0 +1,89 @@
+[
+  {
+    "name": "Ingeniería Biomédica",
+    "url": "https://www.uninorte.edu.co/web/ingenieria-biomedica",
+    "status": "Malla no localizada por estudiante"
+  },
+  {
+    "name": "Geología",
+    "url": "https://www.uninorte.edu.co/web/geologia",
+    "status": "Malla no localizada por estudiante"
+  },
+  {
+    "name": "Economía",
+    "url": "https://www.uninorte.edu.co/web/economia",
+    "status": "PDF recibido · pendiente de transcripción y validación"
+  },
+  {
+    "name": "Medicina",
+    "url": "https://www.uninorte.edu.co/web/medicina",
+    "status": "Sin malla vigente confirmada · PDF histórico 2013 excluido"
+  },
+  {
+    "name": "Odontología",
+    "url": "https://www.uninorte.edu.co/web/odontologia",
+    "status": "Por incorporar"
+  },
+  {
+    "name": "Enfermería",
+    "url": "https://www.uninorte.edu.co/web/enfermeria",
+    "status": "Por incorporar"
+  },
+  {
+    "name": "Derecho",
+    "url": "https://www.uninorte.edu.co/web/derecho",
+    "status": "Sin malla recibida"
+  },
+  {
+    "name": "Ciencia Política y Gobierno",
+    "url": "https://www.uninorte.edu.co/web/ciencia-politica-y-gobierno",
+    "status": "PDF recibido · pendiente de transcripción y validación"
+  },
+  {
+    "name": "Relaciones Internacionales",
+    "url": "https://www.uninorte.edu.co/web/relaciones-internacionales",
+    "status": "PDF recibido · pendiente de transcripción y validación"
+  },
+  {
+    "name": "Psicología",
+    "url": "https://www.uninorte.edu.co/web/psicologia",
+    "status": "Por incorporar"
+  },
+  {
+    "name": "Comunicación Social y Periodismo",
+    "url": "https://www.uninorte.edu.co/web/comunicacion-social-y-periodismo",
+    "status": "PDF recibido · pendiente de transcripción y validación"
+  },
+  {
+    "name": "Arquitectura",
+    "url": "https://www.uninorte.edu.co/web/arquitectura",
+    "status": "PDF recibido · pendiente de transcripción y validación"
+  },
+  {
+    "name": "Diseño Gráfico",
+    "url": "https://www.uninorte.edu.co/web/diseno-grafico",
+    "status": "PDF recibido · pendiente de transcripción y validación",
+    "document": "https://www.uninorte.edu.co/documents/14458588/14606920/plan-de-estudios-2022.pdf/5256116c-fe42-d3bd-0096-9a41abaf63a6"
+  },
+  {
+    "name": "Diseño Industrial",
+    "url": "https://www.uninorte.edu.co/web/diseno-industrial",
+    "status": "PDF recibido · pendiente de transcripción y validación",
+    "document": "https://www.uninorte.edu.co/documents/14146254/42845038/Malla-curricular-actual-a-partir-del-2022-Diseno-Industrial.pdf/0c823208-9d17-af04-6787-d28c8789a765"
+  },
+  {
+    "name": "Filosofía y Humanidades",
+    "url": "https://www.uninorte.edu.co/web/filosofiayhumanidades",
+    "status": "Por incorporar"
+  },
+  {
+    "name": "Lenguas Modernas y Cultura",
+    "url": "https://www.uninorte.edu.co/web/lenguas-modernas-y-cultura",
+    "status": "PDF recibido · pendiente de transcripción y validación"
+  },
+  {
+    "name": "Música",
+    "url": "https://www.uninorte.edu.co/web/musica",
+    "status": "Por incorporar"
+  }
+]

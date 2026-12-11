@@ -1,0 +1,23 @@
+{
+  "moneda": "COP",
+  "fuente": "Tesorería Uninorte, Valores 2027, página 2, documento aportado",
+  "adicional": {
+    "ingenieria": 1019600,
+    "medicina_odontologia": 1319500,
+    "otros": 914300,
+    "doble_destino_especial": 453800
+  },
+  "destinos_especiales": [
+    "Música",
+    "Matemáticas",
+    "Ciencia Política",
+    "Economía",
+    "Filosofía",
+    "Licenciatura en Educación Infantil"
+  ],
+  "intersemestral": {
+    "medicina": 1249100,
+    "otros": 846000
+  },
+  "estado": "referencias; confirmar liquidación, no se optimizan intersemestrales"
+}
