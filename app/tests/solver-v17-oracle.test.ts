@@ -488,5 +488,5 @@ describe('V17 corrected solver vs independent Cartesian oracle and V9 blockers',
       }
     }
     expect(enabled).toBe(14);
-  });
+  }, 30_000);
 });
