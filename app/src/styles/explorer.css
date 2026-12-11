@@ -1,0 +1,670 @@
+.explorer {
+  padding: 16px;
+  min-width: 0;
+  max-width: 100%;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+.ex-heading,
+.ex-tools,
+.ex-foot,
+.ex-inspect-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.ex-heading h3 {
+  margin: 0;
+  font-size: 1.18rem;
+}
+
+.ex-heading p {
+  margin: 4px 0 0;
+  font-size: 0.86rem;
+}
+
+.ex-tools {
+  margin: 15px 0 10px;
+  justify-content: flex-start;
+}
+
+.ex-tools button,
+.ex-full,
+.ex-zoom button,
+.ex-inspect button {
+  min-height: 36px;
+  font-size: 0.83rem;
+  white-space: nowrap;
+}
+
+.ex-search {
+  display: flex;
+  gap: 5px;
+  flex: 1;
+  min-width: 175px;
+  max-width: 440px;
+}
+
+.ex-search input {
+  min-width: 0;
+  width: 100%;
+  font-size: 0.9rem;
+}
+
+.ex-content {
+  display: flex;
+  min-height: 0;
+  position: relative;
+  gap: 0;
+}
+
+.ex-viewport {
+  position: relative;
+  overflow: hidden;
+  touch-action: none;
+  flex: 1;
+  min-width: 0;
+  height: 420px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background-color: var(--bg);
+  background-image: radial-gradient(var(--line) 0.8px, transparent 0.8px);
+  background-size: 18px 18px;
+  cursor: grab;
+  isolation: isolate;
+}
+
+.ex-dragging {
+  cursor: grabbing;
+}
+
+.ex-world {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-origin: 0 0;
+  will-change: transform;
+}
+
+.ex-lines,
+.ex-nodes {
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+
+.ex-lines {
+  pointer-events: none;
+  overflow: visible;
+  z-index: 0;
+}
+
+.ex-nodes {
+  z-index: 1;
+}
+
+.ex-colhead {
+  position: absolute;
+  top: 17px;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-weight: 700;
+  font-size: 15px;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 9px;
+  color: var(--ink);
+}
+
+.ex-colhead small {
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.ex-colhead.is-done {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.ex-colhead:not(.is-done) {
+  border-bottom-color: var(--accent);
+}
+
+.ex-node {
+  position: absolute;
+  width: 202px;
+  height: 62px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 3px;
+  text-align: left;
+  white-space: normal;
+  padding: 7px 10px 7px 12px;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--accent);
+  border-radius: 5px;
+  background: var(--paper);
+  color: var(--ink);
+  cursor: pointer;
+  line-height: 1.15;
+  box-shadow: 0 1px 2px #0000000c;
+  overflow: hidden;
+  transition: opacity 0.16s, border-color 0.16s;
+}
+
+.ex-name {
+  font-size: 13px;
+  font-weight: 700;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.ex-node small {
+  font-size: 10px;
+  color: var(--muted);
+}
+
+.ex-node.is-done {
+  background: linear-gradient(
+    115deg,
+    color-mix(in srgb, var(--good) 19%, var(--paper)),
+    color-mix(in srgb, var(--good) 6%, var(--paper))
+  );
+  border-left-color: var(--good);
+}
+
+.ex-node.is-failed {
+  background: linear-gradient(
+    115deg,
+    color-mix(in srgb, var(--accent) 25%, var(--paper)),
+    color-mix(in srgb, var(--accent) 7%, var(--paper))
+  );
+  border-left-color: var(--accent);
+}
+
+.ex-node.is-pending {
+  background: color-mix(in srgb, var(--muted) 10%, var(--paper));
+  border-left-color: var(--muted);
+}
+
+.ex-node.is-history {
+  cursor: pointer;
+}
+
+.ex-node.is-planned {
+  box-shadow: 0 1px 3px #00000018;
+}
+
+.ex-node.is-failed small,
+.ex-node.is-done small {
+  color: var(--ink);
+}
+
+.ex-node.ex-selected {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.ex-node.ex-up {
+  border-color: var(--accent);
+}
+
+.ex-node.ex-down {
+  border-color: var(--good);
+}
+
+.ex-node.ex-dim {
+  opacity: 0.38;
+}
+
+.ex-node:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.ex-far .ex-node small {
+  visibility: hidden;
+}
+
+.ex-far .ex-name {
+  font-size: 15px;
+}
+
+.ex-edge {
+  stroke: var(--muted);
+  stroke-width: 1.2;
+  opacity: 0.35;
+}
+
+.ex-edge.up {
+  stroke: var(--accent);
+  stroke-width: 2.5;
+  opacity: 0.95;
+}
+
+.ex-edge.down {
+  stroke: var(--good);
+  stroke-width: 2.5;
+  opacity: 0.95;
+}
+
+.ex-edge.core {
+  stroke: var(--warn);
+  stroke-width: 2.5;
+  opacity: 0.95;
+}
+
+.ex-edge.ex-faded {
+  opacity: 0.06;
+}
+
+.ex-zoom {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 3px;
+  cursor: default;
+}
+
+.ex-zoom button {
+  padding: 3px 10px;
+  min-width: 34px;
+  font-size: 1.1rem;
+}
+
+.ex-percent {
+  font-size: 0.8rem;
+  min-width: 43px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.ex-minimap {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  width: 140px;
+  height: 80px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  z-index: 3;
+  cursor: crosshair;
+  touch-action: none;
+}
+
+.ex-inspect {
+  width: min(245px, 34%);
+  padding: 12px;
+  max-height: 420px;
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-left: 0;
+  background: var(--paper);
+  border-radius: 0 6px 6px 0;
+  flex-shrink: 0;
+}
+
+.ex-inspect-head {
+  align-items: flex-start;
+  flex-wrap: nowrap;
+}
+
+.ex-inspect h4 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.ex-inspect h5 {
+  margin: 14px 0 5px;
+  font-size: 0.78rem;
+}
+
+.ex-inspect p {
+  font-size: 0.78rem;
+  margin: 5px 0;
+}
+
+.ex-inspect .ex-link {
+  display: block;
+  white-space: normal;
+  text-align: left;
+  width: 100%;
+  border: 0;
+  background: transparent;
+  color: var(--accent);
+  padding: 5px 0;
+  font-size: 0.8rem;
+  min-height: 28px;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.ex-inspect-head button {
+  padding: 0 8px;
+  min-height: 30px;
+}
+
+.ex-inspect label {
+  display: block;
+  font-size: 0.8rem;
+  margin: 10px 0 5px;
+}
+
+.ex-inspect label select {
+  display: block;
+  width: 100%;
+  margin-top: 4px;
+}
+
+.ex-inspect select + button {
+  margin-bottom: 8px;
+}
+
+.ex-foot {
+  justify-content: flex-start;
+  font-size: 0.72rem;
+  color: var(--muted);
+  margin-top: 9px;
+  gap: 8px 15px;
+}
+
+.ex-foot span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ex-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  background: var(--accent);
+  border-radius: 2px;
+}
+
+.ex-dot.approved {
+  background: var(--good);
+}
+
+.ex-dot.failed {
+  background: var(--accent);
+}
+
+.ex-dot.pending {
+  background: var(--muted);
+}
+
+.ex-dash {
+  width: 15px;
+  border-top: 2px dashed var(--muted);
+}
+
+.ex-hint {
+  margin-left: auto;
+}
+
+.ex-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.explorer:fullscreen,
+.explorer.ex-overlay {
+  position: fixed;
+  inset: 0;
+  margin: 0;
+  z-index: 9999;
+  border: 0;
+  border-radius: 0;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  overflow: auto;
+  background: var(--paper);
+  padding: 16px;
+}
+
+.ex-expanded .ex-content {
+  flex: 1;
+  min-height: 220px;
+}
+
+.ex-expanded .ex-viewport {
+  height: auto;
+}
+
+.ex-expanded .ex-inspect {
+  max-height: none;
+}
+
+.ex-expanded .ex-minimap {
+  width: 180px;
+  height: 100px;
+}
+
+.ex-editbar {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin: 8px 0;
+}
+
+.ex-editbar button {
+  min-height: 38px;
+  font-size: 0.86rem;
+}
+
+.ex-edit {
+  border-color: var(--accent);
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.ex-edit-summary,
+.ex-edit-help {
+  font-size: 0.84rem;
+  color: var(--muted);
+}
+
+.ex-edit-help {
+  margin: 6px 0 12px;
+}
+
+.ex-feedback {
+  padding: 9px 12px;
+  margin-bottom: 9px;
+  border-left: 3px solid var(--line);
+  background: var(--bg);
+  font-size: 0.85rem;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.ex-feedback.bad {
+  border-color: var(--accent);
+  color: var(--ink);
+}
+
+.ex-feedback.warn {
+  border-color: var(--warn);
+}
+
+.ex-feedback button {
+  min-height: 36px;
+  font-size: 0.8rem;
+}
+
+.ex-editing .ex-node:not(.is-done):not(.is-history) {
+  cursor: grab;
+}
+
+.ex-node.ex-moving {
+  opacity: 0.35;
+  cursor: grabbing;
+}
+
+.ex-dropzone {
+  position: absolute;
+  top: 7px;
+  pointer-events: none;
+  border: 2px dashed transparent;
+  border-radius: 7px;
+  box-sizing: border-box;
+}
+
+.ex-editing .ex-dropzone.ex-target {
+  border-color: var(--accent);
+  background: var(--soft);
+}
+
+.ex-ghost {
+  position: absolute;
+  z-index: 5;
+  max-width: 180px;
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--accent);
+  border-radius: 5px;
+  box-shadow: 0 4px 12px #0003;
+  padding: 10px;
+  font-size: 0.8rem;
+  pointer-events: none;
+}
+
+.ex-3d-wrap {
+  position: relative;
+  width: 100%;
+  height: 420px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--bg);
+}
+
+.ex-3d-controls {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  z-index: 3;
+  display: flex;
+  gap: 8px;
+}
+
+@media (min-width: 900px) {
+  .explorer:not(.ex-expanded) {
+    width: min(1040px, calc(100vw - 56px));
+    max-width: none;
+    margin-left: calc((100% - min(1040px, calc(100vw - 56px))) / 2);
+  }
+}
+
+@media (max-width: 650px) {
+  .explorer {
+    padding: 10px;
+  }
+
+  .ex-heading {
+    align-items: flex-start;
+  }
+
+  .ex-heading h3 {
+    font-size: 1.05rem;
+  }
+
+  .ex-heading p {
+    font-size: 0.77rem;
+  }
+
+  .ex-full {
+    font-size: 0.75rem;
+    padding: 6px;
+  }
+
+  .ex-tools {
+    gap: 5px;
+  }
+
+  .ex-search {
+    flex-basis: 100%;
+    max-width: none;
+  }
+
+  .ex-tools button,
+  .ex-full {
+    min-height: 42px;
+  }
+
+  .ex-viewport {
+    height: 350px;
+  }
+
+  .ex-content {
+    flex-direction: column;
+  }
+
+  .ex-inspect {
+    width: 100%;
+    border-left: 1px solid var(--line);
+    max-height: 185px;
+    flex-shrink: 0;
+  }
+
+  .ex-minimap {
+    width: 95px;
+    height: 55px;
+  }
+
+  .ex-hint {
+    display: none;
+  }
+
+  .ex-expanded .ex-viewport {
+    flex: 1;
+    min-height: 180px;
+  }
+
+  .ex-expanded .ex-inspect {
+    max-height: 145px;
+  }
+
+  .ex-expanded .ex-minimap {
+    width: 110px;
+    height: 65px;
+  }
+
+  .ex-zoom button {
+    min-height: 40px;
+    min-width: 40px;
+  }
+
+  .ex-foot {
+    gap: 5px 10px;
+  }
+}
