@@ -1,7 +1,6 @@
 # Malla — Planificador académico y explorador de doble programa
 
-> **Nombre sugerido del repositorio público:** `degree-path-planner`
-> **Descripción sugerida:** *Academic degree planner and double-major optimizer · built with AI assistance*
+> **Sitio previsto:** https://mallauninorte.soulspacers.com (despliegue estático en Cloudflare Pages)
 
 Malla es una aplicación web independiente para estudiantes universitarios que permite registrar materias aprobadas y perdidas, simular distribuciones de carga por semestre minimizando los extracréditos marginales, explorar dependencias curriculares en 2D/3D y editar manualmente el calendario resultante con validación inmediata.
 
@@ -98,5 +97,5 @@ La aplicación compilada queda en `app/dist/` y es 100 % estática (no requiere 
 ## Autoría y licencia
 
 - **Autores:** Alejandro Villate Acevedo (Ingeniería Eléctrica e Ingeniería Electrónica, 6.º semestre) y Enmanuel David Diaz Molinares (Ciencia de Datos, 6.º semestre).
-- **Contacto:** `enma.university@gmail.com`
-- **Licencia:** **PENDIENTE de confirmación expresa por ambos coautores.** Se propone licencia MIT exclusivamente para el código fuente propio en `app/` (excluyendo planes de estudio, documentos de terceros, fotografías personales y QR bancario).
+- **Contacto:** `enma.university@gmail.com` · licenciamiento comercial: `edmolinares@soulspacers.com`.
+- **Licencia:** **PolyForm Noncommercial License 1.0.0** ([`LICENSE`](LICENSE)). El uso personal, académico, educativo y de investigación sin ánimo de lucro es gratuito; cualquier uso comercial o empresarial requiere licencia comercial paga por separado. Esta licencia aplica únicamente al código propio del repositorio (`app/` y configuración de build/CI); los planes curriculares (`data/`), dependencias de terceros, fotografías personales y el QR bancario conservan los derechos y condiciones de sus respectivos titulares.

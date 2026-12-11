@@ -9,3 +9,4 @@ app/test-results/
 .dev.vars
 __pycache__/
 *.log
+*.tsbuildinfo
