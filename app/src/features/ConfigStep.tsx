@@ -5,10 +5,12 @@ interface ConfigStepProps {
   levels: number;
   courses: Course[];
   state: PlannerState;
+  hasCalculatedOnce?: boolean;
   onChangeEndSemester: (end: number) => void;
   onChangeUniformCover: (cover: number) => void;
   onUpdateState: (updater: (prev: PlannerState) => PlannerState) => void;
   onResetConfig: () => void;
+  onRecalculate?: () => void;
   onContinue: () => void;
 }
 
@@ -16,10 +18,12 @@ export function ConfigStep({
   levels,
   courses,
   state,
+  hasCalculatedOnce = false,
   onChangeEndSemester,
   onChangeUniformCover,
   onUpdateState,
   onResetConfig,
+  onRecalculate,
   onContinue,
 }: ConfigStepProps) {
   const first = state.terms[0].t;
@@ -96,7 +100,16 @@ export function ConfigStep({
             step={1}
             placeholder={uniformCover ? undefined : 'Varían por semestre'}
             value={coverInput}
-            onChange={(e) => setCoverInput(e.target.value)}
+            onChange={(e) => {
+              const raw = e.target.value;
+              setCoverInput(raw);
+              if (raw === '') return;
+              const v = Number(raw);
+              const minMax = Math.min(...state.terms.map((t) => t.max));
+              if (Number.isSafeInteger(v) && v >= 0 && v <= 100 && v <= minMax) {
+                onChangeUniformCover(v);
+              }
+            }}
             onBlur={(e) => commitCover(e.target.value)}
           />
         </label>
@@ -283,9 +296,25 @@ export function ConfigStep({
       </details>
 
       <div className="next-action">
-        <button className="primary" id="toPairs" type="button" onClick={onContinue}>
-          Continuar
-        </button>
+        {hasCalculatedOnce && onRecalculate ? (
+          <>
+            <button
+              className="primary"
+              id="recalculateFromConfig"
+              type="button"
+              onClick={onRecalculate}
+            >
+              Recalcular plan
+            </button>
+            <button id="toPairs" type="button" onClick={onContinue}>
+              Editar preferencias de materias
+            </button>
+          </>
+        ) : (
+          <button className="primary" id="toPairs" type="button" onClick={onContinue}>
+            Continuar
+          </button>
+        )}
       </div>
     </section>
   );

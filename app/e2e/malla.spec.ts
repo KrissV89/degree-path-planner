@@ -154,7 +154,7 @@ test.describe('Malla React E2E (V16 parity + V17 solver)', () => {
     await expect(page.locator('#donation')).toBeVisible();
     await expect(page.locator('#donationKey')).toHaveText('@enmanuel742');
     await expect(page.locator('.donation-voluntary')).toContainText('voluntaria');
-    await expect(page.locator('.donation-ideas a')).toHaveAttribute(
+    await expect(page.locator('#donation .donation-ideas a')).toHaveAttribute(
       'href',
       /^mailto:enma\.university@gmail\.com\?/,
     );
@@ -202,6 +202,7 @@ test.describe('Malla React E2E (V16 parity + V17 solver)', () => {
     // Both historical and planned copies exist for MAT4160 & MAT4051
     await expect(page.locator('[data-history-course="MAT4160"]')).toHaveCount(1);
     await expect(page.locator('[data-course-node="MAT4160"]')).toHaveCount(1);
+    await expect(page.locator('[data-course-node="EST1056"]')).toContainText('Malla: 6.º');
 
     await page.locator('.ex-approved').click();
     await expect(page.locator('[data-history-course]')).toHaveCount(0);
@@ -253,6 +254,44 @@ test.describe('Malla React E2E (V16 parity + V17 solver)', () => {
     }
     await page.setViewportSize({ width: 390, height: 850 });
     await page.screenshot({ path: path.join(EVIDENCE_DIR, 'results-dark-390.png'), fullPage: true });
+
+    // 9. Mobile explorer visibility without fullscreen (390x850 & 320x800)
+    await page.emulateMedia({ colorScheme: 'light' });
+    await page.setViewportSize({ width: 390, height: 850 });
+    const vpBox390 = await page.locator('.ex-viewport').boundingBox();
+    expect(vpBox390, 'explorer viewport bounding box at 390px').not.toBeNull();
+    expect(vpBox390!.height).toBeGreaterThanOrEqual(300);
+    await page.locator('.ex-viewport').scrollIntoViewIfNeeded();
+    await page.screenshot({ path: path.join(EVIDENCE_DIR, 'mobile-explorer-fixed-390.png') });
+
+    await page.setViewportSize({ width: 320, height: 800 });
+    const vpBox320 = await page.locator('.ex-viewport').boundingBox();
+    expect(vpBox320, 'explorer viewport bounding box at 320px').not.toBeNull();
+    expect(vpBox320!.height).toBeGreaterThanOrEqual(300);
+
+    // 10. Direct parameter recalculation without blurring #quickCover or revisiting #donation
+    await page.setViewportSize({ width: 1280, height: 850 });
+    await expect(page.locator('#resultParamsSummary')).toBeVisible();
+    await page.locator('#editResult').click();
+    await expect(page.locator('#config')).toBeVisible();
+    await page.locator('#end').selectOption('9');
+    await page.locator('#quickCover').fill('16');
+    await page.locator('#recalculateFromConfig').click();
+    await expect(page.locator('#results')).toBeVisible({ timeout: 25000 });
+    await expect(page.locator('#resultParamsSummary')).toContainText('Objetivo: 9.º');
+    await expect(page.locator('#resultParamsSummary')).toContainText('16 cr/sem');
+
+    // 11. Contact dialog with both authors and email copy
+    await page.locator('#openContact').click();
+    await expect(page.locator('#contactDialog')).toBeVisible();
+    await expect(page.locator('#contactDialog')).toContainText('Alejandro Villate Acevedo');
+    await expect(page.locator('#contactDialog')).toContainText('Enmanuel David Diaz Molinares');
+    await expect(page.locator('#contactDialog')).toContainText('enma.university@gmail.com');
+    await page.locator('#copyContactEmail').click();
+    await expect(page.locator('#copyContactStatus')).not.toHaveText('');
+    await page.locator('#closeContact').click();
+    await expect(page.locator('#contactDialog')).toBeHidden();
+    await expect(page.locator('#openContact')).toBeFocused();
 
     expect(pageErrors).toEqual([]);
   });

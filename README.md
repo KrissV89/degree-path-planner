@@ -10,10 +10,10 @@ Malla es una aplicación web independiente para estudiantes universitarios que p
 
 ## Cobertura actual y límites del motor
 
-- **Programas cargados:** 12 de 29 pregrados (18 variantes en [`data/planes.json`](data/planes.json)):
-  - **14 variantes habilitadas para simulación:** Ciencia de Datos, Ingeniería Eléctrica, Ingeniería Electrónica, Doble Programa Eléctrica–Electrónica, Ingeniería Industrial, Matemáticas (énfasis Ingeniería Mecánica, Ciencias de la Computación y Economía), Ingeniería de Sistemas y Computación, Ingeniería Civil, Ingeniería Mecánica, Administración de Empresas (rutas BER1 y BER2) y Negocios Internacionales.
+- **Programas cargados:** 20 de 29 pregrados (26 variantes en [`data/planes.json`](data/planes.json)):
+  - **22 variantes habilitadas para simulación:** Ciencia de Datos, Ingeniería Eléctrica, Ingeniería Electrónica, Doble Programa Eléctrica–Electrónica, Ingeniería Industrial, Matemáticas (énfasis Ingeniería Mecánica, Ciencias de la Computación y Economía), Ingeniería de Sistemas y Computación, Ingeniería Civil, Ingeniería Mecánica, Administración de Empresas (rutas BER1 y BER2), Negocios Internacionales, Economía, Ciencia Política y Gobierno, Relaciones Internacionales, Comunicación Social y Periodismo, Lenguas Modernas y Cultura, Diseño Gráfico, Diseño Industrial y Arquitectura.
   - **4 variantes en modo solo historial (cálculo deshabilitado):** Contaduría Pública (BER1 y BER2) y Licenciatura en Educación Infantil (cohortes 2026-1 y 2026-2).
-  - **17 programas pendientes:** listados en [`data/catalogo_pendiente.json`](data/catalogo_pendiente.json).
+  - **9 programas pendientes:** listados en [`data/catalogo_pendiente.json`](data/catalogo_pendiente.json).
 - **Límites explícitos:**
   - El optimizador minimiza **extracréditos marginales** y su costo de referencia 2027 bajo un modelo formal explícito. **No** presenta sus resultados como óptimo institucional certificado.
   - **No** incluye valor de matrícula ordinaria, periodos intersemestrales, horarios, oferta real de cupos ni trámites de grado.

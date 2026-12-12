@@ -110,8 +110,8 @@ function oracleV16(plan: ProgramPlan, s: PlannerState) {
   return { best, count };
 }
 
-describe('V16 solver parity against independent 84-case oracle', () => {
-  it('matches count and 8-component lexicographic objective on all 84 curriculum cases', () => {
+describe('V16 solver parity against independent 132-case oracle', () => {
+  it('matches count and 8-component lexicographic objective on all 132 curriculum cases', () => {
     let cases = 0;
     for (const p of Object.values(planes)) {
       if (p.blocked) continue;
@@ -167,6 +167,6 @@ describe('V16 solver parity against independent 84-case oracle', () => {
         cases++;
       }
     }
-    expect(cases).toBe(84);
+    expect(cases).toBe(132);
   });
 });

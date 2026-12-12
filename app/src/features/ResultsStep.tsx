@@ -174,6 +174,14 @@ export function ResultsStep({
               <b>{state.terms[state.terms.length - 1].t}.º</b>semestre objetivo
             </span>
           </div>
+          <p id="resultParamsSummary" className="minor" style={{ marginTop: '8px' }}>
+            Semestre inicial: {state.terms[0].t}.º · Objetivo:{' '}
+            {state.terms[state.terms.length - 1].t}.º · Matrícula:{' '}
+            {state.terms.every((t) => t.cover === state.terms[0].cover)
+              ? `${state.terms[0].cover} cr/sem`
+              : 'Varía por semestre'}{' '}
+            · Parejas juntas: {state.pairs.length}
+          </p>
 
           {!main.complete && (
             <p className="notice warn">
@@ -287,6 +295,7 @@ export function ResultsStep({
                     <div className="plan-course" key={c.id}>
                       <span>
                         {c.name}
+                        {c.level !== t.t ? ` · Malla ${c.level}.º` : ''}
                         {state.status[c.id] === 'failed' ? ' · Repetición' : ''}
                       </span>
                       <b>{c.cr} CR</b>
@@ -334,6 +343,15 @@ export function ResultsStep({
         </details>
 
         <div className="result-actions">
+          <button
+            className="primary"
+            id="recalculateResults"
+            type="button"
+            disabled={busy}
+            onClick={onRunSolve}
+          >
+            Recalcular plan
+          </button>
           <button id="editResult" type="button" onClick={onEditConfig}>
             Cambiar objetivo
           </button>

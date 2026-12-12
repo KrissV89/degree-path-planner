@@ -129,6 +129,16 @@ export function CurriculumExplorer({
   const initialView = useCallback(() => {
     const vp = viewportRef.current;
     if (!vp || !vp.clientWidth || !vp.clientHeight) return;
+    if (vp.clientWidth <= 650) {
+      const k = 0.78;
+      const firstPlanned = layout.columns.find((col) => !col.approved) ?? layout.columns[0];
+      setCamera({
+        k,
+        x: firstPlanned ? Math.round(16 - firstPlanned.x * k) : 12,
+        y: 12,
+      });
+      return;
+    }
     const k = clamp(
       Math.min((vp.clientWidth - 30) / layout.width, (vp.clientHeight - 28) / layout.height),
       0.12,
@@ -143,9 +153,25 @@ export function CurriculumExplorer({
         y: (vp.clientHeight - layout.height * k) / 2,
       });
     }
-  }, [layout.width, layout.height]);
+  }, [layout.width, layout.height, layout.columns]);
+
+  const didMountViewRef = useRef(false);
+  useEffect(() => {
+    if (!didMountViewRef.current) {
+      didMountViewRef.current = true;
+      return;
+    }
+    if (!use3D) {
+      initialView();
+    }
+  }, [showApproved, originalProfile, use3D, initialView]);
 
   useEffect(() => {
+    if (use3D) {
+      firstFitRef.current = true;
+      prevSizeRef.current = null;
+      return;
+    }
     const vp = viewportRef.current;
     if (!vp) return;
     const ro = new ResizeObserver(() => {
@@ -165,7 +191,7 @@ export function CurriculumExplorer({
     });
     ro.observe(vp);
     return () => ro.disconnect();
-  }, [initialView]);
+  }, [initialView, use3D]);
 
   const zoomAt = useCallback((factor: number, cx?: number, cy?: number) => {
     const vp = viewportRef.current;
@@ -180,6 +206,23 @@ export function CurriculumExplorer({
       };
     });
   }, []);
+
+  useEffect(() => {
+    if (use3D) return;
+    const vp = viewportRef.current;
+    if (!vp) return;
+    const handleWheel = (e: WheelEvent) => {
+      e.preventDefault();
+      const r = vp.getBoundingClientRect();
+      zoomAt(
+        Math.exp(-clamp(e.deltaY, -100, 100) * 0.004),
+        e.clientX - r.left,
+        e.clientY - r.top,
+      );
+    };
+    vp.addEventListener('wheel', handleWheel, { passive: false });
+    return () => vp.removeEventListener('wheel', handleWheel);
+  }, [use3D, zoomAt]);
 
   const centerNode = useCallback(
     (id: string) => {
@@ -616,13 +659,6 @@ export function CurriculumExplorer({
             tabIndex={0}
             role="region"
             aria-label="Malla navegable. Flechas para mover, más y menos para acercar o alejar."
-            onWheel={(e) => {
-              e.preventDefault();
-              const vp = viewportRef.current;
-              if (!vp) return;
-              const r = vp.getBoundingClientRect();
-              zoomAt(Math.exp(-clamp(e.deltaY, -100, 100) * 0.004), e.clientX - r.left, e.clientY - r.top);
-            }}
             onKeyDown={(e) => {
               if (e.target !== viewportRef.current) return;
               const step = 48;
@@ -903,7 +939,11 @@ export function CurriculumExplorer({
                           <span className="ex-name">{c.name}</span>
                           <small>
                             {c.cr} CR · {statusLabel(c)}
-                            {n.historical && c.term !== undefined ? ` · Plan: ${c.term}.º` : ''}
+                            {n.historical && c.term !== undefined
+                              ? ` · Plan: ${c.term}.º`
+                              : !col.approved && c.term !== undefined && c.term !== c.level
+                                ? ` · Malla: ${c.level}.º`
+                                : ''}
                           </small>
                         </button>
                       );

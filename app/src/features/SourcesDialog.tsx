@@ -207,6 +207,108 @@ export function SourcesDialog({ open, onClose }: SourcesDialogProps) {
               <strong>Licenciatura en Educación Infantil</strong>
               <p>Documento aportado</p>
             </li>
+            <li>
+              <strong>Economía</strong>
+              <p>
+                Documento aportado ·{' '}
+                <a
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  href="https://www.uninorte.edu.co/web/economia"
+                >
+                  Consultar fuente
+                </a>
+              </p>
+            </li>
+            <li>
+              <strong>Ciencia Política y Gobierno</strong>
+              <p>
+                Documento aportado ·{' '}
+                <a
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  href="https://www.uninorte.edu.co/web/ciencia-politica-y-gobierno"
+                >
+                  Consultar fuente
+                </a>
+              </p>
+            </li>
+            <li>
+              <strong>Relaciones Internacionales</strong>
+              <p>
+                Documento aportado ·{' '}
+                <a
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  href="https://www.uninorte.edu.co/web/relaciones-internacionales"
+                >
+                  Consultar fuente
+                </a>
+              </p>
+            </li>
+            <li>
+              <strong>Comunicación Social y Periodismo</strong>
+              <p>
+                Documento aportado (Plan 2017) ·{' '}
+                <a
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  href="https://www.uninorte.edu.co/web/comunicacion-social-y-periodismo"
+                >
+                  Consultar fuente
+                </a>
+              </p>
+            </li>
+            <li>
+              <strong>Lenguas Modernas y Cultura</strong>
+              <p>
+                Documento aportado (Plan 2026) ·{' '}
+                <a
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  href="https://www.uninorte.edu.co/web/lenguas-modernas-y-cultura"
+                >
+                  Consultar fuente
+                </a>
+              </p>
+            </li>
+            <li>
+              <strong>Diseño Gráfico</strong>
+              <p>
+                <a
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  href="https://www.uninorte.edu.co/documents/14458588/14606920/plan-de-estudios-2022.pdf/5256116c-fe42-d3bd-0096-9a41abaf63a6"
+                >
+                  Consultar fuente
+                </a>
+              </p>
+            </li>
+            <li>
+              <strong>Diseño Industrial</strong>
+              <p>
+                <a
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  href="https://www.uninorte.edu.co/documents/14146254/42845038/Malla-curricular-actual-a-partir-del-2022-Diseno-Industrial.pdf/0c823208-9d17-af04-6787-d28c8789a765"
+                >
+                  Consultar fuente
+                </a>
+              </p>
+            </li>
+            <li>
+              <strong>Arquitectura</strong>
+              <p>
+                Documento aportado ·{' '}
+                <a
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  href="https://www.uninorte.edu.co/web/arquitectura"
+                >
+                  Consultar fuente
+                </a>
+              </p>
+            </li>
           </ul>
           <p>Algunos planes nos los compartieron estudiantes. Confirma la versión con tu coordinación.</p>
         </details>

@@ -104,15 +104,15 @@ export function buildExplorerLayout(
   const firstTerm = Math.min(...state.terms.map((t) => t.t));
 
   if (showApproved) {
-    const history = courses.filter(
+    const historyTriggers = courses.filter(
       (c) => c.level < firstTerm || c.approved || c.historyStatus === 'failed',
     );
-    const levels = [...new Set(history.map((c) => c.level))].sort((a, b) => a - b);
+    const levels = [...new Set(historyTriggers.map((c) => c.level))].sort((a, b) => a - b);
     for (const lvl of levels) {
       groups.push({
         label: `Malla original · ${lvl}.º`,
         approved: true,
-        cs: history.filter((c) => c.level === lvl),
+        cs: courses.filter((c) => c.level === lvl),
       });
     }
   }

@@ -24,9 +24,9 @@ const manifest = JSON.parse(
 ) as Array<{ file: string; sha256: string }>;
 
 describe('Data and assets integrity', () => {
-  it('loads 18 plans (14 enabled, 4 blocked) with valid course IDs and references', () => {
+  it('loads 26 plans (22 enabled, 4 blocked) with valid course IDs and references', () => {
     const entries = Object.entries(planes);
-    expect(entries).toHaveLength(18);
+    expect(entries).toHaveLength(26);
     const blockedKeys = entries.filter(([, p]) => Boolean(p.blocked)).map(([k]) => k).sort();
     expect(blockedKeys).toEqual([
       'contaduria_ber1',
@@ -49,8 +49,8 @@ describe('Data and assets integrity', () => {
     }
   });
 
-  it('loads 17 pending catalog items and 2027 tariffs', () => {
-    expect(catalogo).toHaveLength(17);
+  it('loads 9 pending catalog items and 2027 tariffs', () => {
+    expect(catalogo).toHaveLength(9);
     expect(tarifas.moneda).toBe('COP');
     expect(tarifas.adicional.doble_destino_especial).toBe(453800);
     expect(manifest.length).toBeGreaterThanOrEqual(20);

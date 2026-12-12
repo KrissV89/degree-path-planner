@@ -13,7 +13,7 @@ const planes = JSON.parse(
 ) as Record<string, ProgramPlan>;
 
 describe('Adversarial & stress test suite', () => {
-  it('solves all 14 enabled plans from 1st semester (0 passed) with verified schedules and blocks the 4 pending plans', () => {
+  it('solves all 22 enabled plans from 1st semester (0 passed) with verified schedules and blocks the 4 pending plans', () => {
     let enabled = 0;
     let blocked = 0;
     for (const [id, plan] of Object.entries(planes)) {
@@ -32,7 +32,7 @@ describe('Adversarial & stress test suite', () => {
         }
       }
     }
-    expect(enabled).toBe(14);
+    expect(enabled).toBe(22);
     expect(blocked).toBe(4);
   }, 30_000);
 

@@ -304,7 +304,8 @@
           "IST4031",
           "IST4310"
         ],
-        "professional": false
+        "professional": false,
+        "allReq": false
       },
       {
         "id": "ELG1160",
@@ -3401,7 +3402,9 @@
         "name": "Ecuaciones diferenciales ordinarias",
         "level": 3,
         "cr": 4,
-        "req": [],
+        "req": [
+          "MAT1111"
+        ],
         "core": [],
         "allReq": true,
         "professional": false
@@ -3868,7 +3871,9 @@
         "name": "Ecuaciones diferenciales ordinarias",
         "level": 3,
         "cr": 4,
-        "req": [],
+        "req": [
+          "MAT1111"
+        ],
         "core": [],
         "allReq": true,
         "professional": false
@@ -4325,7 +4330,9 @@
         "name": "Ecuaciones diferenciales ordinarias",
         "level": 3,
         "cr": 4,
-        "req": [],
+        "req": [
+          "MAT1111"
+        ],
         "core": [],
         "allReq": true,
         "professional": false
@@ -5991,7 +5998,9 @@
         "name": "Competencias comunicativas II",
         "cr": 3,
         "level": 2,
-        "req": [],
+        "req": [
+          "CAS3020"
+        ],
         "core": [],
         "allReq": true,
         "professional": false
@@ -8171,7 +8180,9 @@
         "name": "Logística y distribución",
         "cr": 3,
         "level": 6,
-        "req": [],
+        "req": [
+          "MAT1031"
+        ],
         "core": [],
         "allReq": true,
         "professional": false
@@ -8932,7 +8943,13 @@
         "cr": 16,
         "level": 8,
         "req": [
-          "ELP4094"
+          "ELP4093",
+          "ADM0019",
+          "ADM0012",
+          "ADM0013",
+          "ELP4095",
+          "ELP4094",
+          "IGL7750"
         ],
         "core": [],
         "allReq": true,
@@ -9490,7 +9507,13 @@
         "cr": 16,
         "level": 8,
         "req": [
-          "ELP4094"
+          "ELP4093",
+          "ADM0019",
+          "ADM0012",
+          "ADM0013",
+          "ELP4095",
+          "ELP4094",
+          "IGL7770"
         ],
         "core": [],
         "allReq": true,
@@ -9729,7 +9752,9 @@
         "name": "Competencias comunicativas II",
         "level": 2,
         "cr": 3,
-        "req": [],
+        "req": [
+          "CAS3020"
+        ],
         "core": [],
         "allReq": true,
         "professional": false
@@ -10214,7 +10239,9 @@
         "name": "Competencias comunicativas II",
         "level": 2,
         "cr": 3,
-        "req": [],
+        "req": [
+          "CAS3020"
+        ],
         "core": [],
         "allReq": true,
         "professional": false
@@ -10565,5 +10592,4201 @@
     ],
     "review": "Créditos por semestre cotejados con el PDF; énfasis sin código oficial; requisitos de prácticas por confirmar.",
     "blocked": "Malla disponible para registrar historial, no para optimizar todavía: las condiciones de prácticas, idiomas y énfasis requieren validación. No se interpretan los campos vacíos como ausencia de prerrequisitos."
+  },
+  "economia": {
+    "name": "Economía",
+    "version": "Febrero 2023 · Opción Trabajo de grado · PDF aportado",
+    "n": 8,
+    "cover": 19,
+    "price": 914300,
+    "source": "https://www.uninorte.edu.co/web/economia",
+    "review": "Opción de grado 1 (Trabajo de grado, 142 CR). Existen Opción 2 (Práctica Profesional ECO7210, 16 CR, total 143 CR) y Opción 3 (Enlace Pre-Postg EPR0192 + ELP4030, 142 CR); confirmar con coordinación.",
+    "courses": [
+      {
+        "id": "ECO0010",
+        "name": "Introducción a la economía",
+        "level": 1,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "MAT1100",
+        "name": "Cálculo I (ANEC)",
+        "level": 1,
+        "cr": 4,
+        "req": [],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "CSO0120",
+        "name": "Introducción a la economía colombiana",
+        "level": 1,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "ELG1130",
+        "name": "Electiva en humanidades",
+        "level": 1,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "CAS3020",
+        "name": "Competencias comunicativas I",
+        "level": 1,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "IGL1010",
+        "name": "Inglés I",
+        "level": 1,
+        "cr": 0,
+        "req": [],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "ECO8731",
+        "name": "Microeconomía I",
+        "level": 2,
+        "cr": 4,
+        "req": [
+          "ECO0010",
+          "MAT1100"
+        ],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "MAT1031",
+        "name": "Álgebra lineal",
+        "level": 2,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "MAT4258",
+        "name": "Cálculo II (ANEC)",
+        "level": 2,
+        "cr": 4,
+        "req": [
+          "MAT1100"
+        ],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "ELG1150",
+        "name": "Electiva en ciencia y tecnología",
+        "level": 2,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "CAS3030",
+        "name": "Competencias comunicativas II",
+        "level": 2,
+        "cr": 3,
+        "req": [
+          "CAS3020"
+        ],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "IGL1020",
+        "name": "Inglés II",
+        "level": 2,
+        "cr": 0,
+        "req": [
+          "IGL1010"
+        ],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "ECO9000",
+        "name": "Microeconomía II",
+        "level": 3,
+        "cr": 4,
+        "req": [
+          "ECO8731",
+          "MAT4258"
+        ],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "EST1022",
+        "name": "Estadística I",
+        "level": 3,
+        "cr": 3,
+        "req": [
+          "MAT1031",
+          "MAT4258"
+        ],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "MAT4260",
+        "name": "Cálculo III (ANEC)",
+        "level": 3,
+        "cr": 4,
+        "req": [
+          "MAT4258"
+        ],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "ECO2120",
+        "name": "Macroeconomía I",
+        "level": 3,
+        "cr": 4,
+        "req": [
+          "ECO8731"
+        ],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "ECA1000",
+        "name": "Introducción a la economía del Caribe",
+        "level": 3,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "IGL1030",
+        "name": "Inglés III",
+        "level": 3,
+        "cr": 0,
+        "req": [
+          "IGL1020"
+        ],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "ECO2061",
+        "name": "Microeconomía III",
+        "level": 4,
+        "cr": 4,
+        "req": [
+          "ECO9000",
+          "IGL1030"
+        ],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "ECO8732",
+        "name": "Medición económica",
+        "level": 4,
+        "cr": 4,
+        "req": [
+          "EST1022",
+          "ECO2120"
+        ],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "EST1050",
+        "name": "Estadística II",
+        "level": 4,
+        "cr": 3,
+        "req": [
+          "EST1022"
+        ],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "ECO2080",
+        "name": "Macroeconomía II",
+        "level": 4,
+        "cr": 4,
+        "req": [
+          "ECO2120"
+        ],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "ECO1060",
+        "name": "Historia económica general",
+        "level": 4,
+        "cr": 3,
+        "req": [
+          "ECO0010"
+        ],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "IGL1040",
+        "name": "Inglés IV",
+        "level": 4,
+        "cr": 0,
+        "req": [
+          "IGL1030"
+        ],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "ECO8373",
+        "name": "Economía pública",
+        "level": 5,
+        "cr": 3,
+        "req": [
+          "ECO2061",
+          "ECO8732"
+        ],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "ECO8430",
+        "name": "Economía industrial",
+        "level": 5,
+        "cr": 3,
+        "req": [
+          "ECO2061"
+        ],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "ECO8733",
+        "name": "Econometría I",
+        "level": 5,
+        "cr": 4,
+        "req": [
+          "EST1050",
+          "ECO9000"
+        ],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "ECO8734",
+        "name": "Economía monetaria",
+        "level": 5,
+        "cr": 4,
+        "req": [
+          "ECO2080"
+        ],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "ECO8735",
+        "name": "Pensamiento económico I",
+        "level": 5,
+        "cr": 3,
+        "req": [
+          "ECO1060"
+        ],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "IGL4010",
+        "name": "Inglés V",
+        "level": 5,
+        "cr": 0,
+        "req": [
+          "IGL1040"
+        ],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "ECO8736",
+        "name": "Economía internacional",
+        "level": 6,
+        "cr": 3,
+        "req": [
+          "ECO9000"
+        ],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "ECO8737",
+        "name": "Economía regional y urbana",
+        "level": 6,
+        "cr": 3,
+        "req": [
+          "ECO2061"
+        ],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "ECO8340",
+        "name": "Econometría II",
+        "level": 6,
+        "cr": 4,
+        "req": [
+          "ECO8733"
+        ],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "ECO7141",
+        "name": "Desarrollo económico",
+        "level": 6,
+        "cr": 3,
+        "req": [
+          "ECO2080"
+        ],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "ECO4145",
+        "name": "Pensamiento económico II",
+        "level": 6,
+        "cr": 3,
+        "req": [
+          "ECO8735"
+        ],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "ELG1160",
+        "name": "Electiva en filosofía",
+        "level": 6,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "IGL4040",
+        "name": "Inglés VI",
+        "level": 6,
+        "cr": 0,
+        "req": [
+          "IGL4010"
+        ],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "GPY7181",
+        "name": "Evaluación social, económica y de proyectos",
+        "level": 7,
+        "cr": 3,
+        "req": [
+          "ECO2061"
+        ],
+        "allReq": true,
+        "professional": true
+      },
+      {
+        "id": "ECO8738",
+        "name": "Dinámica y programación económica",
+        "level": 7,
+        "cr": 4,
+        "req": [
+          "ECO2061",
+          "ECO2080",
+          "MAT4260"
+        ],
+        "allReq": true,
+        "professional": true
+      },
+      {
+        "id": "ECO7130",
+        "name": "Economía ambiental",
+        "level": 7,
+        "cr": 3,
+        "req": [
+          "ECO2061"
+        ],
+        "allReq": true,
+        "professional": true
+      },
+      {
+        "id": "ELG8400",
+        "name": "Electiva en innovación y desarrollo",
+        "level": 7,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "ECO4020",
+        "name": "Historia económica de Colombia",
+        "level": 7,
+        "cr": 3,
+        "req": [
+          "ECO1060"
+        ],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "ECO8380",
+        "name": "Electiva económica I",
+        "level": 7,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": true
+      },
+      {
+        "id": "IGL7030",
+        "name": "Inglés VII",
+        "level": 7,
+        "cr": 0,
+        "req": [
+          "IGL4040"
+        ],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "ELG1170",
+        "name": "Electiva en ética",
+        "level": 8,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "ECO0190",
+        "name": "Taller de investigación",
+        "level": 8,
+        "cr": 9,
+        "req": [
+          "ECO8738",
+          "ECO8340",
+          "ECO4145",
+          "IGL7030"
+        ],
+        "allReq": true,
+        "professional": true
+      },
+      {
+        "id": "ECO8390",
+        "name": "Electiva económica II",
+        "level": 8,
+        "cr": 3,
+        "req": [
+          "ECO8731"
+        ],
+        "allReq": true,
+        "professional": true
+      },
+      {
+        "id": "ELP4030",
+        "name": "Formación complementaria libre I",
+        "level": 8,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "IGL7080",
+        "name": "Inglés VIII",
+        "level": 8,
+        "cr": 0,
+        "req": [
+          "IGL7030"
+        ],
+        "allReq": true,
+        "professional": false
+      }
+    ]
+  },
+  "ciencia_politica": {
+    "name": "Ciencia Política y Gobierno",
+    "version": "PDF aportado · confirmar cohorte y requisitos de práctica",
+    "n": 8,
+    "cover": 19,
+    "price": 914300,
+    "source": "https://www.uninorte.edu.co/web/ciencia-politica-y-gobierno",
+    "review": "Práctica profesional (POL8200, 15 CR) fijada en 8.º semestre; confirmar requisitos adicionales de práctica e idiomas con coordinación.",
+    "courses": [
+      {
+        "id": "POL0010",
+        "name": "Introducción a la ciencia política",
+        "level": 1,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "SCO1010",
+        "name": "Introducción a las relaciones internacionales",
+        "level": 1,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "LEY2021",
+        "name": "Teoría constitucional e instituciones políticas",
+        "level": 1,
+        "cr": 4,
+        "req": [],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "ECO0010",
+        "name": "Introducción a la economía",
+        "level": 1,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "ELG1120",
+        "name": "Electiva en razonamiento cuantitativo (fundamentos de estadística)",
+        "level": 1,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "CAS3020",
+        "name": "Competencias comunicativas I",
+        "level": 1,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "POL4521",
+        "name": "Teoría política I",
+        "level": 2,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "POL4533",
+        "name": "Partidos y sistemas de partidos",
+        "level": 2,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "SCO4025",
+        "name": "Teoría de las relaciones I",
+        "level": 2,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "HIS3005",
+        "name": "Historia política de América Latina",
+        "level": 2,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "EST4540",
+        "name": "Estadística CPGI",
+        "level": 2,
+        "cr": 4,
+        "req": [
+          "ELG1120"
+        ],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "CAS3030",
+        "name": "Competencias comunicativas II",
+        "level": 2,
+        "cr": 3,
+        "req": [
+          "CAS3020"
+        ],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "LEY1080",
+        "name": "Teoría y organización del Estado",
+        "level": 3,
+        "cr": 4,
+        "req": [],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "POL4522",
+        "name": "Teoría política II",
+        "level": 3,
+        "cr": 3,
+        "req": [
+          "POL4521"
+        ],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "POL4270",
+        "name": "Introducción a la administración pública",
+        "level": 3,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "POL4532",
+        "name": "Participación y procesos electorales",
+        "level": 3,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "POL4531",
+        "name": "Metodología",
+        "level": 3,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "ELP4510",
+        "name": "Electiva en economía",
+        "level": 3,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "FIN4032",
+        "name": "Finanzas públicas",
+        "level": 4,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "POL0030",
+        "name": "Política colombiana",
+        "level": 4,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "SCO4090",
+        "name": "Teoría de las relaciones II",
+        "level": 4,
+        "cr": 3,
+        "req": [
+          "SCO4025"
+        ],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "LEY4526",
+        "name": "Derecho internacional y derechos humanos",
+        "level": 4,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "POL4528",
+        "name": "Diseños cualitativos y cuantitativos",
+        "level": 4,
+        "cr": 4,
+        "req": [
+          "POL4531"
+        ],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "ELG1170",
+        "name": "Electiva en ética",
+        "level": 4,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "POL4523",
+        "name": "Teorías de la democracia",
+        "level": 5,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "POL8180",
+        "name": "Políticas públicas",
+        "level": 5,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "POL4520",
+        "name": "Procesos legislativos",
+        "level": 5,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "POL0080",
+        "name": "Geopolítica y relaciones internacionales",
+        "level": 5,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "POL4529",
+        "name": "Enfoques en ciencia política",
+        "level": 5,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "ELG1180",
+        "name": "Electiva en estudios del Caribe",
+        "level": 5,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "POL8065",
+        "name": "Sistemas políticos comparados",
+        "level": 6,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "POL4285",
+        "name": "Evaluación de políticas públicas",
+        "level": 6,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "POL4534",
+        "name": "Planeación del desarrollo",
+        "level": 6,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "POL4525",
+        "name": "Cultura política y opinión pública",
+        "level": 6,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "SCO4100",
+        "name": "Seminario de conflicto y paz",
+        "level": 6,
+        "cr": 2,
+        "req": [],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "POL4220",
+        "name": "Política exterior colombiana",
+        "level": 6,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "INV4536",
+        "name": "Seminario de investigación I",
+        "level": 6,
+        "cr": 2,
+        "req": [],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "POL4527",
+        "name": "Descentralización y gobierno territorial",
+        "level": 7,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "POL4530",
+        "name": "Gerencia pública",
+        "level": 7,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "POL4524",
+        "name": "Comunicación y marketing político",
+        "level": 7,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "INV4537",
+        "name": "Seminario de investigación II",
+        "level": 7,
+        "cr": 2,
+        "req": [
+          "INV4536"
+        ],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "ECO4618",
+        "name": "Sociedad, economía y política",
+        "level": 7,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "ELP4030",
+        "name": "Formación complementaria libre",
+        "level": 7,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "POL8200",
+        "name": "Práctica profesional",
+        "level": 8,
+        "cr": 15,
+        "req": [
+          "INV4537"
+        ],
+        "allReq": true,
+        "professional": true,
+        "fixedLevel": true
+      }
+    ]
+  },
+  "relaciones_internacionales": {
+    "name": "Relaciones Internacionales",
+    "version": "PDF aportado · confirmar cohorte y requisitos de práctica/tercera lengua",
+    "n": 9,
+    "cover": 19,
+    "price": 914300,
+    "source": "https://www.uninorte.edu.co/web/relaciones-internacionales",
+    "review": "Práctica profesional (PML4115, 15 CR) fijada en 9.º semestre con flechas desde 8.º; tercera lengua (francés, alemán o portugués) modelada como hito de 0 CR por nivel; códigos EGL1160/1170/1180 del diagrama normalizados a ELG1160/1170/1180.",
+    "courses": [
+      {
+        "id": "SCO1010",
+        "name": "Introducción a las relaciones internacionales",
+        "level": 1,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "POL0010",
+        "name": "Introducción a la ciencia política",
+        "level": 1,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "POL4310",
+        "name": "Instituciones políticas y Constitución",
+        "level": 1,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "CSO0040",
+        "name": "Geografía universal",
+        "level": 1,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "CAS3020",
+        "name": "Competencias comunicativas I",
+        "level": 1,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "IGL4965",
+        "name": "International Relations English I",
+        "level": 1,
+        "cr": 2,
+        "req": [],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "TLENG_RI1",
+        "name": "Exigencia tercera lengua I",
+        "level": 1,
+        "cr": 0,
+        "req": [],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "SCO4025",
+        "name": "Teoría de las relaciones internacionales I",
+        "level": 2,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "POL4010",
+        "name": "Teoría y estructura del Estado",
+        "level": 2,
+        "cr": 3,
+        "req": [
+          "POL4310"
+        ],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "MAT0040",
+        "name": "Fundamentos de estadística",
+        "level": 2,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "CAS3030",
+        "name": "Competencias comunicativas II",
+        "level": 2,
+        "cr": 3,
+        "req": [
+          "CAS3020"
+        ],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "ECO0010",
+        "name": "Introducción a la economía",
+        "level": 2,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "IGL4967",
+        "name": "International Relations English II",
+        "level": 2,
+        "cr": 2,
+        "req": [
+          "IGL4965"
+        ],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "TLENG_RI2",
+        "name": "Exigencia tercera lengua II",
+        "level": 2,
+        "cr": 0,
+        "req": [
+          "TLENG_RI1"
+        ],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "POL4521",
+        "name": "Teoría política I",
+        "level": 3,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "SCO8395",
+        "name": "Globalización y sostenibilidad",
+        "level": 3,
+        "cr": 2,
+        "req": [],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "POL8245",
+        "name": "Principles of International Trade",
+        "level": 3,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "SCO4000",
+        "name": "Diplomacia y política internacional",
+        "level": 3,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "EST1070",
+        "name": "Estadística inferencial",
+        "level": 3,
+        "cr": 3,
+        "req": [
+          "MAT0040"
+        ],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "ELP4510",
+        "name": "Electiva en economía",
+        "level": 3,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "IGL4969",
+        "name": "International Relations English III",
+        "level": 3,
+        "cr": 2,
+        "req": [
+          "IGL4967"
+        ],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "TLENG_RI3",
+        "name": "Exigencia tercera lengua III",
+        "level": 3,
+        "cr": 0,
+        "req": [
+          "TLENG_RI2"
+        ],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "POL5008",
+        "name": "Comparative Political Systems",
+        "level": 4,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "LEY3075",
+        "name": "International Law",
+        "level": 4,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "POL0080",
+        "name": "Geopolítica",
+        "level": 4,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "SCO8397",
+        "name": "International Organizations",
+        "level": 4,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "INV0029",
+        "name": "Fundamentos de la investigación científica",
+        "level": 4,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "IGL4971",
+        "name": "International Relations English IV",
+        "level": 4,
+        "cr": 2,
+        "req": [
+          "IGL4969"
+        ],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "TLENG_RI4",
+        "name": "Exigencia tercera lengua IV",
+        "level": 4,
+        "cr": 0,
+        "req": [
+          "TLENG_RI3"
+        ],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "SCO4090",
+        "name": "Teoría de las relaciones internacionales II",
+        "level": 5,
+        "cr": 3,
+        "req": [
+          "SCO4025"
+        ],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "POL8180",
+        "name": "Políticas públicas",
+        "level": 5,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "SCO4110",
+        "name": "Cooperación internacional, paz y DDHH",
+        "level": 5,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "POL4335",
+        "name": "Seminario de integración",
+        "level": 5,
+        "cr": 2,
+        "req": [],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "POL4220",
+        "name": "Política exterior colombiana",
+        "level": 5,
+        "cr": 3,
+        "req": [
+          "SCO4000"
+        ],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "ECO2130",
+        "name": "Principios de macroeconomía",
+        "level": 5,
+        "cr": 3,
+        "req": [
+          "ECO0010"
+        ],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "IGL4975",
+        "name": "International Relations English V",
+        "level": 5,
+        "cr": 2,
+        "req": [
+          "IGL4971"
+        ],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "TLENG_RI5",
+        "name": "Exigencia tercera lengua V",
+        "level": 5,
+        "cr": 0,
+        "req": [
+          "TLENG_RI4"
+        ],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "LEY4300",
+        "name": "International Trade and Maritime Law Seminar",
+        "level": 6,
+        "cr": 2,
+        "req": [],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "LEY4290",
+        "name": "DDHH y derecho internacional",
+        "level": 6,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "SCO1056",
+        "name": "Formulación y evaluación de proyectos de desarrollo",
+        "level": 6,
+        "cr": 3,
+        "req": [
+          "SCO4110"
+        ],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "ECO1092",
+        "name": "Economic Development",
+        "level": 6,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "POL4230",
+        "name": "Política latinoamericana y Caribe",
+        "level": 6,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "ELG1170",
+        "name": "Electiva en ética",
+        "level": 6,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "IGL4973",
+        "name": "International Relations English VI",
+        "level": 6,
+        "cr": 2,
+        "req": [
+          "IGL4975"
+        ],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "TLENG_RI6",
+        "name": "Exigencia tercera lengua VI",
+        "level": 6,
+        "cr": 0,
+        "req": [
+          "TLENG_RI5"
+        ],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "SCO8460",
+        "name": "Orden y seguridad global",
+        "level": 7,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "POL4330",
+        "name": "North American Politics",
+        "level": 7,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "POL8170",
+        "name": "Política europea",
+        "level": 7,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "INV9790",
+        "name": "Seminario de investigación",
+        "level": 7,
+        "cr": 3,
+        "req": [
+          "INV0029"
+        ],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "ELG1160",
+        "name": "Electiva en filosofía",
+        "level": 7,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "IGL4977",
+        "name": "International Relations English VII",
+        "level": 7,
+        "cr": 2,
+        "req": [
+          "IGL4973"
+        ],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "TLENG_RI7",
+        "name": "Exigencia tercera lengua VII",
+        "level": 7,
+        "cr": 0,
+        "req": [
+          "TLENG_RI6"
+        ],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "POL0082",
+        "name": "Asia Pacific Comparative Politics",
+        "level": 8,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "POL8165",
+        "name": "Política de Medio Oriente",
+        "level": 8,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "ELG1180",
+        "name": "Electiva en estudios del Caribe",
+        "level": 8,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "IGL4979",
+        "name": "International Relations English VIII",
+        "level": 8,
+        "cr": 2,
+        "req": [
+          "IGL4977"
+        ],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "ELP8035",
+        "name": "Electiva profesional I (CPG y RRII)",
+        "level": 8,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": true
+      },
+      {
+        "id": "ELP8036",
+        "name": "Electiva profesional II (CPG y RRII)",
+        "level": 8,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": true
+      },
+      {
+        "id": "TLENG_RI8",
+        "name": "Exigencia tercera lengua VIII",
+        "level": 8,
+        "cr": 0,
+        "req": [
+          "TLENG_RI7"
+        ],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "PML4115",
+        "name": "Práctica profesional",
+        "level": 9,
+        "cr": 15,
+        "req": [
+          "POL0082",
+          "POL8165",
+          "ELG1180",
+          "IGL4979",
+          "ELP8035",
+          "ELP8036",
+          "TLENG_RI8"
+        ],
+        "allReq": true,
+        "professional": true,
+        "fixedLevel": true
+      }
+    ]
+  },
+  "comunicacion_social": {
+    "name": "Comunicación Social y Periodismo",
+    "version": "Plan 2017 · PDF aportado; confirmar vigencia",
+    "n": 9,
+    "cover": 19,
+    "price": 914300,
+    "source": "https://www.uninorte.edu.co/web/comunicacion-social-y-periodismo",
+    "review": "Plan de estudios 2017 (155 CR). Práctica profesional (PML4055, 11 CR) fijada en 9.º semestre; exigencia concurrente de Inglés VI–VIII en semestres 6.º–8.º.",
+    "courses": [
+      {
+        "id": "ART0020",
+        "name": "Fotografía y laboratorio",
+        "level": 1,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "CAS3020",
+        "name": "Competencia comunicativa I",
+        "level": 1,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "CMN1150",
+        "name": "Realización de medios audiovisuales I",
+        "level": 1,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "CMN1030",
+        "name": "Teoría de la comunicación I",
+        "level": 1,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "CMN0009",
+        "name": "Comunicación y escritura",
+        "level": 1,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "ELG1140",
+        "name": "Electiva en historia",
+        "level": 1,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "CMN0008",
+        "name": "Sonido y lenguaje radiofónico",
+        "level": 2,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "CAS3030",
+        "name": "Competencia comunicativa II",
+        "level": 2,
+        "cr": 3,
+        "req": [
+          "CAS3020"
+        ],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "CMN1160",
+        "name": "Realización de medios audiovisuales II",
+        "level": 2,
+        "cr": 3,
+        "req": [
+          "CMN1150"
+        ],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "CMN1040",
+        "name": "Teoría de la comunicación II",
+        "level": 2,
+        "cr": 3,
+        "req": [
+          "CMN1030"
+        ],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "CMN2010",
+        "name": "Periodismo I",
+        "level": 2,
+        "cr": 3,
+        "req": [
+          "CMN0009"
+        ],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "CAS0051",
+        "name": "Expresión oral",
+        "level": 2,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "CMN0013",
+        "name": "Práctica radial",
+        "level": 3,
+        "cr": 3,
+        "req": [
+          "CMN0008"
+        ],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "ELG1180",
+        "name": "Electiva estudios del Caribe",
+        "level": 3,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "CMN1180",
+        "name": "Realización de medios audiovisuales III",
+        "level": 3,
+        "cr": 3,
+        "req": [
+          "CMN1160"
+        ],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "CMN8130",
+        "name": "Teoría de la comunicación III",
+        "level": 3,
+        "cr": 3,
+        "req": [
+          "CMN1040"
+        ],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "CMN1170",
+        "name": "Periodismo II",
+        "level": 3,
+        "cr": 3,
+        "req": [
+          "CMN2010"
+        ],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "ELG1130",
+        "name": "Electiva humanidades",
+        "level": 3,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "ELG1190",
+        "name": "Electiva ciencias sociales",
+        "level": 4,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "CMN7240",
+        "name": "Análisis cinematográfico",
+        "level": 4,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "CMN2050",
+        "name": "Realización de medios audiovisuales IV",
+        "level": 4,
+        "cr": 3,
+        "req": [
+          "CMN1180"
+        ],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "CMN1060",
+        "name": "Semiótica y comunicación",
+        "level": 4,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "CMN2040",
+        "name": "Periodismo III",
+        "level": 4,
+        "cr": 3,
+        "req": [
+          "CMN1170"
+        ],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "ELG1150",
+        "name": "Electiva ciencias de la vida",
+        "level": 4,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "CMN2070",
+        "name": "Cultura y comunicación organizacional",
+        "level": 5,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "ELG1120",
+        "name": "Electiva razonamiento cuantitativo",
+        "level": 5,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "CMN2080",
+        "name": "Realización de medios audiovisuales V",
+        "level": 5,
+        "cr": 3,
+        "req": [
+          "CMN2050"
+        ],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "CMN6041",
+        "name": "Comunicación y cultura",
+        "level": 5,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "CMN2060",
+        "name": "Periodismo IV",
+        "level": 5,
+        "cr": 3,
+        "req": [
+          "CMN2040"
+        ],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "INV7481",
+        "name": "Técnicas de investigación en comunicación",
+        "level": 5,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "CMN7341",
+        "name": "Proyecto de comunicación organizacional",
+        "level": 6,
+        "cr": 3,
+        "req": [
+          "CMN2070"
+        ],
+        "allReq": true,
+        "professional": true
+      },
+      {
+        "id": "ELG1160",
+        "name": "Electiva filosofía",
+        "level": 6,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "CMN6080",
+        "name": "Realización de medios audiovisuales VI",
+        "level": 6,
+        "cr": 3,
+        "req": [
+          "CMN2080"
+        ],
+        "allReq": true,
+        "professional": true
+      },
+      {
+        "id": "CMN6051",
+        "name": "Comunicación y política",
+        "level": 6,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": true
+      },
+      {
+        "id": "CMN3090",
+        "name": "Periodismo V",
+        "level": 6,
+        "cr": 3,
+        "req": [
+          "CMN2060"
+        ],
+        "allReq": true,
+        "professional": true
+      },
+      {
+        "id": "CMN7320",
+        "name": "Seminario de investigación en comunicación",
+        "level": 6,
+        "cr": 3,
+        "req": [
+          "INV7481"
+        ],
+        "allReq": true,
+        "professional": true
+      },
+      {
+        "id": "IGL_CS6",
+        "name": "Inglés VI",
+        "level": 6,
+        "cr": 0,
+        "req": [],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "CMN9270",
+        "name": "Comunicación corporativa",
+        "level": 7,
+        "cr": 3,
+        "req": [
+          "CMN7341"
+        ],
+        "allReq": true,
+        "professional": true
+      },
+      {
+        "id": "ELG1170",
+        "name": "Electiva ética",
+        "level": 7,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "CMN0011",
+        "name": "Realización de medios audiovisuales VII",
+        "level": 7,
+        "cr": 3,
+        "req": [
+          "CMN6080"
+        ],
+        "allReq": true,
+        "professional": true
+      },
+      {
+        "id": "CMN7190",
+        "name": "Comunicación y desarrollo",
+        "level": 7,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": true
+      },
+      {
+        "id": "ELP4030",
+        "name": "Electiva libre I",
+        "level": 7,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "ELG8400",
+        "name": "Electiva en innovación y desarrollo",
+        "level": 7,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "IGL_CS7",
+        "name": "Inglés VII",
+        "level": 7,
+        "cr": 0,
+        "req": [
+          "IGL_CS6"
+        ],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "CMN9011",
+        "name": "Seminario de comunicación organizacional",
+        "level": 8,
+        "cr": 3,
+        "req": [
+          "CMN9270"
+        ],
+        "allReq": true,
+        "professional": true
+      },
+      {
+        "id": "INV9580",
+        "name": "Trabajo de grado (Opción Grado 2)",
+        "level": 8,
+        "cr": 3,
+        "req": [
+          "CMN7320"
+        ],
+        "allReq": true,
+        "professional": true
+      },
+      {
+        "id": "CMN9040",
+        "name": "Argumentación periodística",
+        "level": 8,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": true
+      },
+      {
+        "id": "ELG1050",
+        "name": "Electiva comunicación",
+        "level": 8,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": true
+      },
+      {
+        "id": "ELP8090",
+        "name": "Electiva libre II",
+        "level": 8,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "CMN6060",
+        "name": "Filosofía y comunicación",
+        "level": 8,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": true
+      },
+      {
+        "id": "IGL_CS8",
+        "name": "Inglés VIII",
+        "level": 8,
+        "cr": 0,
+        "req": [
+          "IGL_CS7"
+        ],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "PML4055",
+        "name": "Práctica profesional",
+        "level": 9,
+        "cr": 11,
+        "req": [
+          "IGL_CS8"
+        ],
+        "allReq": true,
+        "professional": true,
+        "fixedLevel": true
+      }
+    ]
+  },
+  "lenguas_modernas": {
+    "name": "Lenguas Modernas y Cultura",
+    "version": "2026 · PDF aportado",
+    "n": 8,
+    "cover": 19,
+    "price": 914300,
+    "source": "https://www.uninorte.edu.co/web/lenguas-modernas-y-cultura",
+    "review": "Malla 2026 (136 CR). En 3.º semestre el requisito impreso LIN 4001 de LIN 4002 corresponde a Estudios del Lenguaje 2 (renumerado LIN 4079 en 2026). En 8.º semestre se modela Opción 1 (PML4001, 15 CR); existen Opción 2 (PML4002 9 CR + ELP4009 6 CR) y Opción 3 (ELP4008 15 CR).",
+    "courses": [
+      {
+        "id": "IGL4001",
+        "name": "English Language 1",
+        "level": 1,
+        "cr": 4,
+        "req": [],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "LIN4000",
+        "name": "Estudios del lenguaje 1",
+        "level": 1,
+        "cr": 4,
+        "req": [],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "CAS3020",
+        "name": "Competencia comunicativa I",
+        "level": 1,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "CSO0006",
+        "name": "Fundamentos de antropología",
+        "level": 1,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "MAT4001",
+        "name": "Razonamiento cuantitativo",
+        "level": 1,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "CLT4008",
+        "name": "Introducción a las lenguas modernas y cultura",
+        "level": 1,
+        "cr": 1,
+        "req": [],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "TLENG_LM1",
+        "name": "Exigencia tercera lengua 1",
+        "level": 1,
+        "cr": 0,
+        "req": [],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "IGL4002",
+        "name": "English Language 2",
+        "level": 2,
+        "cr": 4,
+        "req": [
+          "IGL4001"
+        ],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "LIN4079",
+        "name": "Estudios del lenguaje 2",
+        "level": 2,
+        "cr": 4,
+        "req": [
+          "LIN4000"
+        ],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "CAS3030",
+        "name": "Competencia comunicativa II",
+        "level": 2,
+        "cr": 3,
+        "req": [
+          "CAS3020"
+        ],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "LIT4006",
+        "name": "Electiva en literatura",
+        "level": 2,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "ELG1160",
+        "name": "Electiva en filosofía",
+        "level": 2,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "TLENG_LM2",
+        "name": "Exigencia tercera lengua 2",
+        "level": 2,
+        "cr": 0,
+        "req": [
+          "TLENG_LM1"
+        ],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "IGL4003",
+        "name": "English Language 3",
+        "level": 3,
+        "cr": 4,
+        "req": [
+          "IGL4002"
+        ],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "LIN4011",
+        "name": "Estudios del lenguaje 3",
+        "level": 3,
+        "cr": 4,
+        "req": [
+          "LIN4079"
+        ],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "LIN4002",
+        "name": "Géneros discursivos y lenguaje escrito",
+        "level": 3,
+        "cr": 3,
+        "req": [
+          "LIN4079"
+        ],
+        "allReq": true,
+        "professional": true
+      },
+      {
+        "id": "ELG1130",
+        "name": "Electiva en humanidades",
+        "level": 3,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "CLT4000",
+        "name": "Lenguaje, cultura y globalización",
+        "level": 3,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": true
+      },
+      {
+        "id": "TLENG_LM3",
+        "name": "Exigencia tercera lengua 3",
+        "level": 3,
+        "cr": 0,
+        "req": [
+          "TLENG_LM2"
+        ],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "IGL4004",
+        "name": "English Language 4",
+        "level": 4,
+        "cr": 4,
+        "req": [
+          "IGL4003"
+        ],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "LIN4003",
+        "name": "Discurso oral",
+        "level": 4,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": true
+      },
+      {
+        "id": "HUM4005",
+        "name": "Cultura contemporánea y género",
+        "level": 4,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "PSI0111",
+        "name": "Investigación en ciencias sociales",
+        "level": 4,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "ELG1170",
+        "name": "Electiva en ética",
+        "level": 4,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "TLENG_LM4",
+        "name": "Exigencia tercera lengua 4",
+        "level": 4,
+        "cr": 0,
+        "req": [
+          "TLENG_LM3"
+        ],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "IGL4005",
+        "name": "English Language 5",
+        "level": 5,
+        "cr": 4,
+        "req": [
+          "IGL4004"
+        ],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "EX_ING_LM",
+        "name": "Examen de lengua inglesa",
+        "level": 5,
+        "cr": 0,
+        "req": [
+          "IGL4004"
+        ],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "CLT4005",
+        "name": "Edición de textos 1",
+        "level": 5,
+        "cr": 3,
+        "req": [
+          "LIN4002"
+        ],
+        "allReq": true,
+        "professional": true
+      },
+      {
+        "id": "TCH4003",
+        "name": "Language Teaching Foundations",
+        "level": 5,
+        "cr": 4,
+        "req": [
+          "IGL4004"
+        ],
+        "allReq": true,
+        "professional": true
+      },
+      {
+        "id": "LIT4002",
+        "name": "Literatura y cultura latinoamericana",
+        "level": 5,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": true
+      },
+      {
+        "id": "ELG8400",
+        "name": "Electiva en innovación, desarrollo y sociedad",
+        "level": 5,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "TLENG_LM5",
+        "name": "Exigencia tercera lengua 5",
+        "level": 5,
+        "cr": 0,
+        "req": [
+          "TLENG_LM4"
+        ],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "LIT4003",
+        "name": "Comparative Literature",
+        "level": 6,
+        "cr": 3,
+        "req": [
+          "IGL4005"
+        ],
+        "allReq": true,
+        "professional": true
+      },
+      {
+        "id": "CLT4006",
+        "name": "Edición de textos 2",
+        "level": 6,
+        "cr": 3,
+        "req": [
+          "CLT4005"
+        ],
+        "allReq": true,
+        "professional": true
+      },
+      {
+        "id": "TCH4001",
+        "name": "Foreign Language Teaching",
+        "level": 6,
+        "cr": 3,
+        "req": [
+          "TCH4003"
+        ],
+        "allReq": true,
+        "professional": true
+      },
+      {
+        "id": "LIT4004",
+        "name": "Metodología en la enseñanza de lengua materna",
+        "level": 6,
+        "cr": 3,
+        "req": [
+          "LIN4002"
+        ],
+        "allReq": true,
+        "professional": true
+      },
+      {
+        "id": "CLT5005",
+        "name": "Introducción a las lenguas indígenas y criollas",
+        "level": 6,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": true
+      },
+      {
+        "id": "CLT4004",
+        "name": "Desarrollo de proyectos culturales y sociales",
+        "level": 6,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": true
+      },
+      {
+        "id": "TLENG_LM6",
+        "name": "Exigencia tercera lengua 6",
+        "level": 6,
+        "cr": 0,
+        "req": [
+          "TLENG_LM5"
+        ],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "IGL5015",
+        "name": "Writing Seminar",
+        "level": 7,
+        "cr": 3,
+        "req": [
+          "IGL4005"
+        ],
+        "allReq": true,
+        "professional": true
+      },
+      {
+        "id": "ELP4007",
+        "name": "Electiva libre",
+        "level": 7,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "LIN4010",
+        "name": "Contexto educativo",
+        "level": 7,
+        "cr": 3,
+        "req": [
+          "LIT4004",
+          "TCH4001"
+        ],
+        "allReq": true,
+        "professional": true
+      },
+      {
+        "id": "TCH4002",
+        "name": "Assessment & Evaluation",
+        "level": 7,
+        "cr": 3,
+        "req": [
+          "TCH4001"
+        ],
+        "allReq": true,
+        "professional": true
+      },
+      {
+        "id": "CLT4003",
+        "name": "Cultural Issues & International Affairs",
+        "level": 7,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": true
+      },
+      {
+        "id": "CLT4007",
+        "name": "Fundamentos de traducción",
+        "level": 7,
+        "cr": 3,
+        "req": [
+          "IGL4005",
+          "TLENG_LM5"
+        ],
+        "allReq": true,
+        "professional": true
+      },
+      {
+        "id": "TLENG_LM7",
+        "name": "Exigencia tercera lengua 7",
+        "level": 7,
+        "cr": 0,
+        "req": [
+          "TLENG_LM6"
+        ],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "PML4001",
+        "name": "Práctica profesional / opción de grado",
+        "level": 8,
+        "cr": 15,
+        "req": [
+          "IGL5015",
+          "LIN4010",
+          "TCH4002"
+        ],
+        "allReq": true,
+        "professional": true,
+        "fixedLevel": true
+      },
+      {
+        "id": "TLENG_LM8",
+        "name": "Exigencia tercera lengua 8",
+        "level": 8,
+        "cr": 0,
+        "req": [
+          "TLENG_LM7"
+        ],
+        "allReq": true,
+        "professional": false
+      }
+    ]
+  },
+  "diseno_grafico": {
+    "name": "Diseño Gráfico",
+    "version": "Plan 2022 · PDF aportado",
+    "n": 8,
+    "cover": 19,
+    "price": 914300,
+    "source": "https://www.uninorte.edu.co/documents/14458588/14606920/plan-de-estudios-2022.pdf/5256116c-fe42-d3bd-0096-9a41abaf63a6",
+    "review": "Malla curricular 138 CR. Confirmar correquisitos y exigencia de inglés con coordinación.",
+    "courses": [
+      {
+        "id": "DIS0010",
+        "name": "Taller básico I: Fundamentos del diseño",
+        "level": 1,
+        "cr": 4,
+        "req": [],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "DIS0015",
+        "name": "Historia del diseño",
+        "level": 1,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "DIS0020",
+        "name": "Taller de expresión I: Dibujo y representación",
+        "level": 1,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "MAT8630",
+        "name": "Geometría 2D",
+        "level": 1,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "DIS0021",
+        "name": "Seguridad y manejo de herramientas",
+        "level": 1,
+        "cr": 1,
+        "req": [],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "DIS0022",
+        "name": "Ideación y creatividad",
+        "level": 1,
+        "cr": 2,
+        "req": [],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "CAS3020",
+        "name": "Competencias comunicativas I",
+        "level": 1,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "IGL_DG1",
+        "name": "Nivel de inglés I",
+        "level": 1,
+        "cr": 0,
+        "req": [],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "DIS0023",
+        "name": "Taller básico II: Diseño proyectual",
+        "level": 2,
+        "cr": 4,
+        "req": [
+          "DIS0010",
+          "DIS0021"
+        ],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "DIS0024",
+        "name": "Metodología de diseño",
+        "level": 2,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "DIS0026",
+        "name": "Taller de expresión II: Dibujo y figura humana",
+        "level": 2,
+        "cr": 3,
+        "req": [
+          "DIS0020"
+        ],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "DIS0028",
+        "name": "Construcción de modelos",
+        "level": 2,
+        "cr": 3,
+        "req": [
+          "DIS0021"
+        ],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "MAT8635",
+        "name": "Geometría 3D: Entorno informático",
+        "level": 2,
+        "cr": 3,
+        "req": [
+          "MAT8630"
+        ],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "CAS3030",
+        "name": "Competencias comunicativas II",
+        "level": 2,
+        "cr": 3,
+        "req": [
+          "CAS3020"
+        ],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "IGL_DG2",
+        "name": "Nivel de inglés II",
+        "level": 2,
+        "cr": 0,
+        "req": [
+          "IGL_DG1"
+        ],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "DIG4021",
+        "name": "Taller de tipografía",
+        "level": 3,
+        "cr": 4,
+        "req": [
+          "DIS0023"
+        ],
+        "allReq": true,
+        "professional": true
+      },
+      {
+        "id": "DIS0029",
+        "name": "Estética y semiótica",
+        "level": 3,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "ART0020",
+        "name": "Fotografía y laboratorio",
+        "level": 3,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "DIS0030",
+        "name": "Identidad global",
+        "level": 3,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "DIS0031",
+        "name": "Portafolio",
+        "level": 3,
+        "cr": 1,
+        "req": [],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "CSV0040",
+        "name": "Fundamentos de física",
+        "level": 3,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "IGL_DG3",
+        "name": "Nivel de inglés III",
+        "level": 3,
+        "cr": 0,
+        "req": [
+          "IGL_DG2"
+        ],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "DIG4022",
+        "name": "Diagramación y producción",
+        "level": 4,
+        "cr": 4,
+        "req": [
+          "DIG4021"
+        ],
+        "allReq": true,
+        "professional": true
+      },
+      {
+        "id": "DIS0032",
+        "name": "Diseño digital I: Modelado 3D",
+        "level": 4,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "DIG4026",
+        "name": "Ilustración I",
+        "level": 4,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": true
+      },
+      {
+        "id": "DIG4023",
+        "name": "Diseño en movimiento",
+        "level": 4,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": true
+      },
+      {
+        "id": "DIG4024",
+        "name": "Fotografía publicitaria",
+        "level": 4,
+        "cr": 3,
+        "req": [
+          "ART0020"
+        ],
+        "allReq": true,
+        "professional": true
+      },
+      {
+        "id": "ELG1140",
+        "name": "Electiva historia",
+        "level": 4,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "IGL_DG4",
+        "name": "Nivel de inglés IV",
+        "level": 4,
+        "cr": 0,
+        "req": [
+          "IGL_DG3"
+        ],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "DIS0036",
+        "name": "Taller diseño de interacción",
+        "level": 5,
+        "cr": 4,
+        "req": [
+          "DIG4022"
+        ],
+        "allReq": true,
+        "professional": true
+      },
+      {
+        "id": "DIS0033",
+        "name": "Diseño digital II: Render, iluminación y escenarios",
+        "level": 5,
+        "cr": 3,
+        "req": [
+          "DIS0032"
+        ],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "DIS0035",
+        "name": "Gestión del diseño",
+        "level": 5,
+        "cr": 3,
+        "req": [
+          "DIS0031"
+        ],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "DIS0034",
+        "name": "Diseño y mercadeo",
+        "level": 5,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": true
+      },
+      {
+        "id": "ELG1190",
+        "name": "Electiva en ciencias sociales",
+        "level": 5,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "IGL_DG5",
+        "name": "Nivel de inglés V",
+        "level": 5,
+        "cr": 0,
+        "req": [
+          "IGL_DG4"
+        ],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "DIG4027",
+        "name": "Diseño de información",
+        "level": 6,
+        "cr": 4,
+        "req": [
+          "DIS0036"
+        ],
+        "allReq": true,
+        "professional": true
+      },
+      {
+        "id": "DIS0038",
+        "name": "Anteproyecto",
+        "level": 6,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": true
+      },
+      {
+        "id": "ELP0039",
+        "name": "Electiva de diseño I",
+        "level": 6,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": true
+      },
+      {
+        "id": "DIG4028",
+        "name": "Ilustración II",
+        "level": 6,
+        "cr": 3,
+        "req": [
+          "DIG4026"
+        ],
+        "allReq": true,
+        "professional": true
+      },
+      {
+        "id": "ELG1130",
+        "name": "Electiva en humanidades",
+        "level": 6,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "IGL_DG6",
+        "name": "Nivel de inglés VI",
+        "level": 6,
+        "cr": 0,
+        "req": [
+          "IGL_DG5"
+        ],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "DIS0041",
+        "name": "Estudio de diseño",
+        "level": 7,
+        "cr": 4,
+        "req": [
+          "DIG4027",
+          "DIS0038"
+        ],
+        "allReq": true,
+        "professional": true
+      },
+      {
+        "id": "ELP0040",
+        "name": "Electiva de diseño II",
+        "level": 7,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": true
+      },
+      {
+        "id": "DIG4032",
+        "name": "Animación",
+        "level": 7,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": true
+      },
+      {
+        "id": "ELP4030",
+        "name": "Formación complementaria libre I",
+        "level": 7,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "ELG8400",
+        "name": "Electiva en innovación, desarrollo y sociedad",
+        "level": 7,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "IGL_DG7",
+        "name": "Nivel de inglés VII",
+        "level": 7,
+        "cr": 0,
+        "req": [
+          "IGL_DG6"
+        ],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "DIS0045",
+        "name": "Proyecto de grado",
+        "level": 8,
+        "cr": 4,
+        "req": [
+          "DIS0041",
+          "IGL_DG7"
+        ],
+        "allReq": true,
+        "professional": true
+      },
+      {
+        "id": "ELP8790",
+        "name": "Electiva de diseño III",
+        "level": 8,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": true
+      },
+      {
+        "id": "ELP8090",
+        "name": "Formación complementaria libre II",
+        "level": 8,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "ELG1160",
+        "name": "Electiva filosofía",
+        "level": 8,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "ELG1170",
+        "name": "Electiva ética",
+        "level": 8,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "IGL_DG8",
+        "name": "Nivel de inglés VIII",
+        "level": 8,
+        "cr": 0,
+        "req": [
+          "IGL_DG7"
+        ],
+        "allReq": true,
+        "professional": false
+      }
+    ]
+  },
+  "diseno_industrial": {
+    "name": "Diseño Industrial",
+    "version": "Plan 2022 · PDF aportado",
+    "n": 8,
+    "cover": 19,
+    "price": 914300,
+    "source": "https://www.uninorte.edu.co/documents/14146254/42845038/Malla-curricular-actual-a-partir-del-2022-Diseno-Industrial.pdf/0c823208-9d17-af04-6787-d28c8789a765",
+    "review": "Malla curricular 138 CR. Confirmar correquisitos y exigencia de inglés con coordinación.",
+    "courses": [
+      {
+        "id": "DIS0010",
+        "name": "Taller básico I: Fundamentos del diseño",
+        "level": 1,
+        "cr": 4,
+        "req": [],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "DIS0015",
+        "name": "Historia del diseño",
+        "level": 1,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "DIS0020",
+        "name": "Taller de expresión I: Dibujo y representación",
+        "level": 1,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "MAT8630",
+        "name": "Geometría 2D",
+        "level": 1,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "DIS0021",
+        "name": "Seguridad y manejo de herramientas",
+        "level": 1,
+        "cr": 1,
+        "req": [],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "DIS0022",
+        "name": "Ideación y creatividad",
+        "level": 1,
+        "cr": 2,
+        "req": [],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "CAS3020",
+        "name": "Competencias comunicativas I",
+        "level": 1,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "IGL_DI1",
+        "name": "Nivel de inglés I",
+        "level": 1,
+        "cr": 0,
+        "req": [],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "DIS0023",
+        "name": "Taller básico II: Diseño proyectual",
+        "level": 2,
+        "cr": 4,
+        "req": [
+          "DIS0010",
+          "DIS0021"
+        ],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "DIS0024",
+        "name": "Metodología de diseño",
+        "level": 2,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "DIS0026",
+        "name": "Taller de expresión II: Dibujo y figura humana",
+        "level": 2,
+        "cr": 3,
+        "req": [
+          "DIS0020"
+        ],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "DIS0028",
+        "name": "Construcción de modelos",
+        "level": 2,
+        "cr": 3,
+        "req": [
+          "DIS0021"
+        ],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "MAT8635",
+        "name": "Geometría 3D: Entorno informático",
+        "level": 2,
+        "cr": 3,
+        "req": [
+          "MAT8630"
+        ],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "CAS3030",
+        "name": "Competencias comunicativas II",
+        "level": 2,
+        "cr": 3,
+        "req": [
+          "CAS3020"
+        ],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "IGL_DI2",
+        "name": "Nivel de inglés II",
+        "level": 2,
+        "cr": 0,
+        "req": [
+          "IGL_DI1"
+        ],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "DIN7235",
+        "name": "Taller de factores humanos y sostenibilidad",
+        "level": 3,
+        "cr": 4,
+        "req": [
+          "DIS0023"
+        ],
+        "allReq": true,
+        "professional": true
+      },
+      {
+        "id": "DIS0029",
+        "name": "Estética y semiótica",
+        "level": 3,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "IBA0022",
+        "name": "Expresión gráfica",
+        "level": 3,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "DIS0030",
+        "name": "Identidad global",
+        "level": 3,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "DIS0031",
+        "name": "Portafolio",
+        "level": 3,
+        "cr": 1,
+        "req": [],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "CSV0040",
+        "name": "Fundamentos de física",
+        "level": 3,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "IGL_DI3",
+        "name": "Nivel de inglés III",
+        "level": 3,
+        "cr": 0,
+        "req": [
+          "IGL_DI2"
+        ],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "DIN7240",
+        "name": "Taller de desarrollo de producto",
+        "level": 4,
+        "cr": 4,
+        "req": [
+          "DIN7235",
+          "IBA0022"
+        ],
+        "allReq": true,
+        "professional": true
+      },
+      {
+        "id": "DIN7236",
+        "name": "Ergonomía",
+        "level": 4,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "DIS0032",
+        "name": "Diseño digital I: Modelado 3D",
+        "level": 4,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "DIN7238",
+        "name": "Laboratorio de sistemas y mecanismos",
+        "level": 4,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": true
+      },
+      {
+        "id": "DIN7239",
+        "name": "Materiales y procesos",
+        "level": 4,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "ELG1140",
+        "name": "Electiva historia",
+        "level": 4,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "IGL_DI4",
+        "name": "Nivel de inglés IV",
+        "level": 4,
+        "cr": 0,
+        "req": [
+          "IGL_DI3"
+        ],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "DIS0036",
+        "name": "Taller diseño de interacción",
+        "level": 5,
+        "cr": 4,
+        "req": [
+          "DIN7240"
+        ],
+        "allReq": true,
+        "professional": true
+      },
+      {
+        "id": "DIS0033",
+        "name": "Diseño digital II: Render, iluminación y escenarios",
+        "level": 5,
+        "cr": 3,
+        "req": [
+          "DIS0032"
+        ],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "DIS0035",
+        "name": "Gestión del diseño",
+        "level": 5,
+        "cr": 3,
+        "req": [
+          "DIS0031"
+        ],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "DIS0034",
+        "name": "Diseño y mercadeo",
+        "level": 5,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": true
+      },
+      {
+        "id": "ELG1190",
+        "name": "Electiva en ciencias sociales",
+        "level": 5,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "IGL_DI5",
+        "name": "Nivel de inglés V",
+        "level": 5,
+        "cr": 0,
+        "req": [
+          "IGL_DI4"
+        ],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "DIN7242",
+        "name": "Taller de innovación por diseño",
+        "level": 6,
+        "cr": 4,
+        "req": [
+          "DIS0036"
+        ],
+        "allReq": true,
+        "professional": true
+      },
+      {
+        "id": "DIS0038",
+        "name": "Anteproyecto",
+        "level": 6,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": true
+      },
+      {
+        "id": "ELP0039",
+        "name": "Electiva de diseño I",
+        "level": 6,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": true
+      },
+      {
+        "id": "ELP7235",
+        "name": "Electiva en fabricación digital",
+        "level": 6,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": true
+      },
+      {
+        "id": "ELG1130",
+        "name": "Electiva en humanidades",
+        "level": 6,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "IGL_DI6",
+        "name": "Nivel de inglés VI",
+        "level": 6,
+        "cr": 0,
+        "req": [
+          "IGL_DI5"
+        ],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "DIS0041",
+        "name": "Estudio de diseño",
+        "level": 7,
+        "cr": 4,
+        "req": [
+          "DIN7242",
+          "DIS0038"
+        ],
+        "allReq": true,
+        "professional": true
+      },
+      {
+        "id": "ELP0040",
+        "name": "Electiva de diseño II",
+        "level": 7,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": true
+      },
+      {
+        "id": "ELP4030",
+        "name": "Formación complementaria libre I",
+        "level": 7,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "DIN7243",
+        "name": "Investigación de tendencias",
+        "level": 7,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": true
+      },
+      {
+        "id": "ELG8400",
+        "name": "Electiva en innovación, desarrollo y sociedad",
+        "level": 7,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "IGL_DI7",
+        "name": "Nivel de inglés VII",
+        "level": 7,
+        "cr": 0,
+        "req": [
+          "IGL_DI6"
+        ],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "DIS0045",
+        "name": "Proyecto de grado",
+        "level": 8,
+        "cr": 4,
+        "req": [
+          "DIS0041",
+          "IGL_DI7"
+        ],
+        "allReq": true,
+        "professional": true
+      },
+      {
+        "id": "ELP8790",
+        "name": "Electiva de diseño III",
+        "level": 8,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": true
+      },
+      {
+        "id": "ELP8090",
+        "name": "Formación complementaria libre II",
+        "level": 8,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "ELG1160",
+        "name": "Electiva filosofía",
+        "level": 8,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "ELG1170",
+        "name": "Electiva ética",
+        "level": 8,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "IGL_DI8",
+        "name": "Nivel de inglés VIII",
+        "level": 8,
+        "cr": 0,
+        "req": [
+          "IGL_DI7"
+        ],
+        "allReq": true,
+        "professional": false
+      }
+    ]
+  },
+  "arquitectura": {
+    "name": "Arquitectura",
+    "version": "PDF aportado · 144 CR (Opción 2 electivas libres)",
+    "n": 9,
+    "cover": 19,
+    "price": 914300,
+    "source": "https://www.uninorte.edu.co/web/arquitectura",
+    "review": "Malla 144 CR (con Opción 2 en 8.º: ELP4030 + ELP8090, 6 CR). Existe Opción 1 Práctica Profesional (PML4138, 8 CR con requisito ARQ4080, total 146 CR); confirmar cohorte vigente con coordinación.",
+    "courses": [
+      {
+        "id": "ARQ4125",
+        "name": "Taller básico I: Fundamentos del diseño",
+        "level": 1,
+        "cr": 4,
+        "req": [],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "ARQ4071",
+        "name": "Taller de expresión I",
+        "level": 1,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "ICI4280",
+        "name": "Geometría descriptiva",
+        "level": 1,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "MAT1011",
+        "name": "Álgebra y trigonometría",
+        "level": 1,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "CAS3020",
+        "name": "Competencias comunicativas I",
+        "level": 1,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "IGL_ARQ1",
+        "name": "Nivel de inglés I",
+        "level": 1,
+        "cr": 0,
+        "req": [],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "ARQ4120",
+        "name": "Taller básico II: Fundamentos del proyecto",
+        "level": 2,
+        "cr": 4,
+        "req": [
+          "ARQ4125"
+        ],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "HIS4002",
+        "name": "Historia y teoría: Introducción a la arquitectura y urbanismo",
+        "level": 2,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "ARQ4072",
+        "name": "Taller de expresión II",
+        "level": 2,
+        "cr": 3,
+        "req": [
+          "ARQ4071"
+        ],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "ARQ4027",
+        "name": "Principios de construcción",
+        "level": 2,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "IBA4070",
+        "name": "Estática para arquitectos",
+        "level": 2,
+        "cr": 3,
+        "req": [
+          "MAT1011"
+        ],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "CAS3030",
+        "name": "Competencias comunicativas II",
+        "level": 2,
+        "cr": 3,
+        "req": [
+          "CAS3020"
+        ],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "IGL_ARQ2",
+        "name": "Nivel de inglés II",
+        "level": 2,
+        "cr": 0,
+        "req": [
+          "IGL_ARQ1"
+        ],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "ARQ4100",
+        "name": "Taller de arquitectura I: Arquitecturas básicas",
+        "level": 3,
+        "cr": 4,
+        "req": [
+          "ARQ4120"
+        ],
+        "allReq": true,
+        "professional": true
+      },
+      {
+        "id": "ARQ4013",
+        "name": "Historia y teoría: Latinoamérica",
+        "level": 3,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "ARQ4018",
+        "name": "Técnicas gráficas I: Representación",
+        "level": 3,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "ARQ4023",
+        "name": "Construcción I: Envolventes y configuración constructiva",
+        "level": 3,
+        "cr": 3,
+        "req": [
+          "ARQ4027"
+        ],
+        "allReq": true,
+        "professional": true
+      },
+      {
+        "id": "ARQ4050",
+        "name": "Hábitat, clima y medio ambiente",
+        "level": 3,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": true
+      },
+      {
+        "id": "IGL_ARQ3",
+        "name": "Nivel de inglés III",
+        "level": 3,
+        "cr": 0,
+        "req": [
+          "IGL_ARQ2"
+        ],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "ARQ4095",
+        "name": "Taller de arquitectura II: Hábitat y vivienda",
+        "level": 4,
+        "cr": 4,
+        "req": [
+          "ARQ4100"
+        ],
+        "allReq": true,
+        "professional": true
+      },
+      {
+        "id": "ARQ4014",
+        "name": "Historia y teoría: Siglo XIX",
+        "level": 4,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "ARQ4019",
+        "name": "Técnicas gráficas II: Modelación",
+        "level": 4,
+        "cr": 3,
+        "req": [
+          "ARQ4018"
+        ],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "ARQ4024",
+        "name": "Construcción II: Instalaciones e infraestructura",
+        "level": 4,
+        "cr": 3,
+        "req": [
+          "ARQ4023"
+        ],
+        "allReq": true,
+        "professional": true
+      },
+      {
+        "id": "ARQ4035",
+        "name": "Sistemas estructurales",
+        "level": 4,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": true
+      },
+      {
+        "id": "ELG1180",
+        "name": "Electiva estudios del Caribe",
+        "level": 4,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "IGL_ARQ4",
+        "name": "Nivel de inglés IV",
+        "level": 4,
+        "cr": 0,
+        "req": [
+          "IGL_ARQ3"
+        ],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "ARQ4090",
+        "name": "Taller de arquitectura III: Equipamientos",
+        "level": 5,
+        "cr": 4,
+        "req": [
+          "ARQ4095"
+        ],
+        "allReq": true,
+        "professional": true
+      },
+      {
+        "id": "ARQ4016",
+        "name": "Historia y teoría: Movimiento moderno",
+        "level": 5,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "ARQ4021",
+        "name": "Técnicas gráficas III: Comunicación",
+        "level": 5,
+        "cr": 3,
+        "req": [
+          "ARQ4019"
+        ],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "ARQ4026",
+        "name": "Construcción III: Técnicas avanzadas e industrialización",
+        "level": 5,
+        "cr": 3,
+        "req": [
+          "ARQ4024"
+        ],
+        "allReq": true,
+        "professional": true
+      },
+      {
+        "id": "ELG1150",
+        "name": "Electiva ciencias de la vida",
+        "level": 5,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "IGL_ARQ5",
+        "name": "Nivel de inglés V",
+        "level": 5,
+        "cr": 0,
+        "req": [
+          "IGL_ARQ4"
+        ],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "ARQ4085",
+        "name": "Taller de ciudad I: Espacio público y diseño urbano",
+        "level": 6,
+        "cr": 4,
+        "req": [
+          "ARQ4090"
+        ],
+        "allReq": true,
+        "professional": true
+      },
+      {
+        "id": "ARQ4017",
+        "name": "Historia y teoría: Pensamiento clásico",
+        "level": 6,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "ARQ4022",
+        "name": "Técnicas gráficas IV: Documentación",
+        "level": 6,
+        "cr": 3,
+        "req": [
+          "ARQ4021"
+        ],
+        "allReq": true,
+        "professional": true
+      },
+      {
+        "id": "GPY1012",
+        "name": "Formulación y evaluación de proyectos",
+        "level": 6,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": true
+      },
+      {
+        "id": "ELG8400",
+        "name": "Electiva innovación, desarrollo y sociedad",
+        "level": 6,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "IGL_ARQ6",
+        "name": "Nivel de inglés VI",
+        "level": 6,
+        "cr": 0,
+        "req": [
+          "IGL_ARQ5"
+        ],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "ARQ4080",
+        "name": "Taller de ciudad II: Sostenibilidad urbana",
+        "level": 7,
+        "cr": 4,
+        "req": [
+          "ARQ4085"
+        ],
+        "allReq": true,
+        "professional": true
+      },
+      {
+        "id": "ARQ4011",
+        "name": "Historia y teoría: Vanguardias",
+        "level": 7,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": true
+      },
+      {
+        "id": "ADM5031",
+        "name": "Administración y control de la construcción",
+        "level": 7,
+        "cr": 3,
+        "req": [
+          "ARQ4035"
+        ],
+        "allReq": true,
+        "professional": true
+      },
+      {
+        "id": "ELG1130",
+        "name": "Electiva humanidades",
+        "level": 7,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "ELG1190",
+        "name": "Electiva ciencias sociales",
+        "level": 7,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "IGL_ARQ7",
+        "name": "Nivel de inglés VII",
+        "level": 7,
+        "cr": 0,
+        "req": [
+          "IGL_ARQ6"
+        ],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "ARQ4028",
+        "name": "Proyecto de grado I",
+        "level": 8,
+        "cr": 4,
+        "req": [
+          "ARQ4080"
+        ],
+        "allReq": true,
+        "professional": true
+      },
+      {
+        "id": "ELP4201",
+        "name": "Electiva profesional",
+        "level": 8,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": true
+      },
+      {
+        "id": "ELP4030",
+        "name": "Opción 2: Formación complementaria libre I",
+        "level": 8,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "ELP8090",
+        "name": "Opción 2: Formación complementaria libre II",
+        "level": 8,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "IGL_ARQ8",
+        "name": "Nivel de inglés VIII",
+        "level": 8,
+        "cr": 0,
+        "req": [
+          "IGL_ARQ7"
+        ],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "ARQ4012",
+        "name": "Proyecto de grado II",
+        "level": 9,
+        "cr": 4,
+        "req": [
+          "ARQ4028",
+          "IGL_ARQ7"
+        ],
+        "allReq": true,
+        "professional": true
+      },
+      {
+        "id": "ARQ4025",
+        "name": "Gestión urbana",
+        "level": 9,
+        "cr": 3,
+        "req": [
+          "IGL_ARQ7"
+        ],
+        "allReq": true,
+        "professional": true
+      },
+      {
+        "id": "ELG1160",
+        "name": "Electiva filosofía",
+        "level": 9,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "ELG1170",
+        "name": "Electiva ética",
+        "level": 9,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": false
+      }
+    ]
   }
 }

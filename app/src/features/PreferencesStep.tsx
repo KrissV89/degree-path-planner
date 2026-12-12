@@ -57,8 +57,13 @@ export function PreferencesStep({
       </div>
 
       <div className="choice-row">
-        <button className="primary" id="pairsNo" type="button" onClick={onSkipPairsAndRun}>
-          No, continuar
+        <button
+          className={state.pairs.length === 0 ? 'primary' : undefined}
+          id="pairsNo"
+          type="button"
+          onClick={onSkipPairsAndRun}
+        >
+          {state.pairs.length > 0 ? 'No, continuar (sin parejas)' : 'No, continuar'}
         </button>
         <button
           id="pairsYes"

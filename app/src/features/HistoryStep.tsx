@@ -8,9 +8,11 @@ interface HistoryStepProps {
   levels: number;
   state: PlannerState;
   storageError: string;
+  hasCalculatedOnce?: boolean;
   onSetCourseStatus: (courseId: string, status: CourseStatus) => void;
   onBulkLevel: (level: number, status: CourseStatus) => void;
   onResetHistory: () => void;
+  onRecalculate?: () => void;
   onContinue: () => void;
 }
 
@@ -25,9 +27,11 @@ export function HistoryStep({
   levels,
   state,
   storageError,
+  hasCalculatedOnce = false,
   onSetCourseStatus,
   onBulkLevel,
   onResetHistory,
+  onRecalculate,
   onContinue,
 }: HistoryStepProps) {
   const [search, setSearch] = useState('');
@@ -215,9 +219,25 @@ export function HistoryStep({
       )}
 
       <div className="next-action">
-        <button className="primary" id="goConfigBottom" type="button" onClick={onContinue}>
-          Continuar
-        </button>
+        {hasCalculatedOnce && onRecalculate ? (
+          <>
+            <button
+              className="primary"
+              id="recalculateFromHistory"
+              type="button"
+              onClick={onRecalculate}
+            >
+              Recalcular plan
+            </button>
+            <button id="goConfigBottom" type="button" onClick={onContinue}>
+              Continuar a configuración
+            </button>
+          </>
+        ) : (
+          <button className="primary" id="goConfigBottom" type="button" onClick={onContinue}>
+            Continuar
+          </button>
+        )}
       </div>
     </section>
   );

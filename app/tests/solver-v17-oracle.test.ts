@@ -316,7 +316,7 @@ describe('V17 corrected solver vs independent Cartesian oracle and V9 blockers',
     expect(['incomplete_unproven', 'feasible_unproven']).toContain(truncated.status);
   });
 
-  it('matches oracleEnumerateV17 on 84 curriculum cases + 50 seeded random instances', () => {
+  it('matches oracleEnumerateV17 on 132 curriculum cases + 50 seeded random instances', () => {
     let cases = 0;
     for (const p of Object.values(planes)) {
       if (p.blocked) continue;
@@ -373,7 +373,7 @@ describe('V17 corrected solver vs independent Cartesian oracle and V9 blockers',
         cases++;
       }
     }
-    expect(cases).toBe(84);
+    expect(cases).toBe(132);
 
     // 50 seeded random instances
     const rng = mulberry32(20261211);
@@ -464,7 +464,7 @@ describe('V17 corrected solver vs independent Cartesian oracle and V9 blockers',
     }
   });
 
-  it('validates all 14 enabled real plans with independent checker', () => {
+  it('validates all 22 enabled real plans with independent checker', () => {
     let enabled = 0;
     for (const [id, plan] of Object.entries(planes)) {
       if (plan.blocked) continue;
@@ -487,6 +487,6 @@ describe('V17 corrected solver vs independent Cartesian oracle and V9 blockers',
         expect(verifyScheduleIndependent(plan, s, prof, 'v17_corrected'), id).toEqual([]);
       }
     }
-    expect(enabled).toBe(14);
+    expect(enabled).toBe(22);
   }, 30_000);
 });

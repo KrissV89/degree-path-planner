@@ -10,6 +10,7 @@ import {
 } from './domain/storage';
 import type { CourseStatus, PlannerState, ProgramPlan, Tarifas2027 } from './domain/types';
 import { ConfigStep } from './features/ConfigStep';
+import { ContactDialog } from './features/ContactDialog';
 import { DualNoticeDialog } from './features/DualNoticeDialog';
 import { HistoryStep } from './features/HistoryStep';
 import { LegalDialog } from './features/LegalDialog';
@@ -68,13 +69,25 @@ export function App() {
   const [legalOpen, setLegalOpen] = useState(false);
   const [legalStartMode, setLegalStartMode] = useState(false);
   const [sourcesOpen, setSourcesOpen] = useState(false);
+  const [contactOpen, setContactOpen] = useState(false);
   const [dualNoticeOpen, setDualNoticeOpen] = useState(false);
   const [dualPanelOpen, setDualPanelOpen] = useState(false);
+  const [hasSeenSupport, setHasSeenSupport] = useState(false);
+  const [hasCalculatedOnce, setHasCalculatedOnce] = useState(false);
 
   const openSourcesBtnRef = useRef<HTMLButtonElement | null>(null);
+  const openContactBtnRef = useRef<HTMLButtonElement | null>(null);
   const { busy, nodes, output, run, cancel, invalidate } = useSolverWorker();
 
   const currentPlan = useMemo(() => plans[planId] ?? plans.datos, [plans, planId]);
+
+  const recalculateNow = useCallback(() => {
+    invalidate();
+    setChosenIndex(0);
+    setHasCalculatedOnce(true);
+    run(currentPlan, state);
+    setScreen(hasSeenSupport ? 'results' : 'donation');
+  }, [invalidate, run, currentPlan, state, hasSeenSupport]);
 
   const updateAndSaveState = useCallback(
     (updater: (prev: PlannerState) => PlannerState) => {
@@ -230,7 +243,14 @@ export function App() {
                 levels={currentPlan.n}
                 initialSemester={state.terms[0].t}
                 onChangeInitialSemester={(sem) =>
-                  updateHorizon(sem, Math.max(sem, currentPlan.n))
+                  updateHorizon(
+                    sem,
+                    Math.max(
+                      sem,
+                      state.terms[state.terms.length - 1]?.t ?? currentPlan.n,
+                      currentPlan.n,
+                    ),
+                  )
                 }
                 onContinue={() => setScreen('history')}
               />
@@ -242,6 +262,7 @@ export function App() {
                 levels={currentPlan.n}
                 state={state}
                 storageError={storageError}
+                hasCalculatedOnce={hasCalculatedOnce}
                 onSetCourseStatus={(courseId, st: CourseStatus) => {
                   updateAndSaveState((prev) => {
                     const pins = { ...prev.pins };
@@ -272,6 +293,7 @@ export function App() {
                   setState(d);
                   setStorageError(saveState(planId, d));
                 }}
+                onRecalculate={recalculateNow}
                 onContinue={() => setScreen('config')}
               />
             )}
@@ -281,6 +303,7 @@ export function App() {
                 levels={currentPlan.n}
                 courses={currentPlan.courses}
                 state={state}
+                hasCalculatedOnce={hasCalculatedOnce}
                 onChangeEndSemester={(end) => updateHorizon(state.terms[0].t, end)}
                 onChangeUniformCover={(cover) =>
                   updateAndSaveState((prev) => ({
@@ -289,6 +312,7 @@ export function App() {
                   }))
                 }
                 onUpdateState={updateAndSaveState}
+                onRecalculate={recalculateNow}
                 onResetConfig={() => {
                   const d = createDefaultState(planId, currentPlan);
                   updateAndSaveState((prev) => ({
@@ -319,21 +343,29 @@ export function App() {
                   const nextState = { ...state, pairs: [] };
                   invalidate();
                   setChosenIndex(0);
+                  setHasCalculatedOnce(true);
                   setState(nextState);
                   setStorageError(saveState(planId, nextState));
                   run(currentPlan, nextState);
-                  setScreen('donation');
+                  setScreen(hasSeenSupport ? 'results' : 'donation');
                 }}
                 onRunWithPairs={() => {
+                  invalidate();
                   setChosenIndex(0);
+                  setHasCalculatedOnce(true);
                   run(currentPlan, state);
-                  setScreen('donation');
+                  setScreen(hasSeenSupport ? 'results' : 'donation');
                 }}
               />
             )}
 
             {screen === 'donation' && (
-              <SupportStep onContinueWithoutDonating={() => setScreen('results')} />
+              <SupportStep
+                onContinueWithoutDonating={() => {
+                  setHasSeenSupport(true);
+                  setScreen('results');
+                }}
+              />
             )}
 
             {screen === 'results' && (
@@ -348,7 +380,11 @@ export function App() {
                 chosenIndex={chosenIndex}
                 onSelectAlternative={(idx) => setChosenIndex(idx)}
                 onCancelSolve={cancel}
-                onRunSolve={() => run(currentPlan, state)}
+                onRunSolve={() => {
+                  invalidate();
+                  setChosenIndex(0);
+                  run(currentPlan, state);
+                }}
                 onEditConfig={() => setScreen('config')}
               />
             )}
@@ -376,7 +412,15 @@ export function App() {
           >
             Documentación usada
           </button>
-          <a href="mailto:enma.university@gmail.com">Contacto</a>
+          <button
+            ref={openContactBtnRef}
+            className="text-button"
+            id="openContact"
+            type="button"
+            onClick={() => setContactOpen(true)}
+          >
+            Contacto
+          </button>
         </footer>
       </main>
 
@@ -407,6 +451,12 @@ export function App() {
           setSourcesOpen(false);
           openSourcesBtnRef.current?.focus();
         }}
+      />
+
+      <ContactDialog
+        open={contactOpen}
+        onClose={() => setContactOpen(false)}
+        returnFocusRef={openContactBtnRef}
       />
 
       <DualNoticeDialog

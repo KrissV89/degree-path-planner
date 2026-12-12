@@ -4,7 +4,7 @@ Malla se despliega mediante **integración Git en Cloudflare Pages** (no GitHub 
 
 ## 1. Configuración en Cloudflare Dashboard
 
-En **Workers & Pages → Create application → Pages → Connect to Git**:
+En **Workers & Pages → Create application → Pages → Connect to Git** (o **Workers Builds** con [`app/wrangler.jsonc`](../app/wrangler.jsonc) para Static Assets: `name = "degree-path-planner"`, `compatibility_date = "2026-12-08"`, `assets.directory = "./dist"`):
 
 | Parameter | Value |
 |---|---|
