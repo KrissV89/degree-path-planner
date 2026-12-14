@@ -88,9 +88,7 @@ export interface PlannerState {
   pairs: PairPreference[];
   notes: Record<string, string>;
   language: LanguageStatus;
-  /** V17: optional simulation window filter (off by default per V9 audit fix #1). */
   enforceWindow?: boolean;
-  /** V17: optional hard first-term repeat filter (off by default per V9 audit fix #2). */
   repeatFirstTermHard?: boolean;
 }
 

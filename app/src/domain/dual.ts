@@ -79,7 +79,6 @@ const normalizeTitle = (s: string) =>
     .replace(/[^A-Z0-9]+/g, ' ')
     .trim();
 
-// Generic slots are not actual course identities even if the slot code is equal.
 const isGenericSlot = (c: Course): boolean =>
   /^(ELG|ELP|ELECT|OPT|ENFASIS)/.test(c.id) ||
   /\b(ELECTIVA|ELECTIVE|ENFASIS|COMPLEMENTARIA LIBRE)\b/.test(normalizeTitle(c.name));
@@ -142,11 +141,6 @@ export function summarize(
   };
 }
 
-/**
- * General directed dual-program solver for fixtures with explicitly confirmed equivalences.
- * Never merges `candidate` or `rejected` equivalences, scopes IDs by `planId:courseId`,
- * and models the marginal tariff switch once all origin courses are completed.
- */
 export function solveConfirmedDualFixture(
   originId: string,
   originPlan: ProgramPlan,

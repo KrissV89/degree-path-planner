@@ -8,10 +8,6 @@ import {
 import { courseReqAst, evalReqBefore } from '../requirements';
 import type { PlannerState, PolicyMode, ProgramPlan, ScheduleProfile } from '../types';
 
-/**
- * Independent schedule checker: validates coverage, duplicates, eligibility, AST prerequisites,
- * corequisites, loads, level spans, priority, extras and marginal cost against `plan` and `state`.
- */
 export function verifyScheduleIndependent(
   plan: ProgramPlan,
   s: PlannerState,

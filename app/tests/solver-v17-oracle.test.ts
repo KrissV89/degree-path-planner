@@ -33,10 +33,6 @@ function astFromCourseOracle(c: Course): ReqExpr | null {
   };
 }
 
-/**
- * Completely independent Cartesian enumeration oracle for the V17 corrected model.
- * Does not import solver/policy internals.
- */
 function oracleEnumerateV17(plan: ProgramPlan, s: PlannerState) {
   const P = plan.courses.filter((c) => s.status[c.id] !== 'passed');
   const T = s.terms;
@@ -223,7 +219,6 @@ describe('V17 corrected solver vs independent Cartesian oracle and V9 blockers',
     expect(v17.status).toBe('optimal');
     expect(v17.count).toBe(2);
 
-    // Also verify capacity-aware displacement: failed 4 CR + failed 4 CR + normal 2 CR across two 6-CR terms.
     const capPlan: ProgramPlan = {
       name: 'Fixture Cap',
       version: '1',
@@ -289,7 +284,6 @@ describe('V17 corrected solver vs independent Cartesian oracle and V9 blockers',
     const expected = oracleEnumerateV17(astPlan, s);
     expect(res.count).toBe(expected.count);
 
-    // Disjunctive OR cycle: X <- (Y | Z), Y <- X, Z <- []. Satisfiable via Z -> X -> Y.
     const orCyclePlan: ProgramPlan = {
       name: 'OR Cycle',
       version: '1',
@@ -307,7 +301,6 @@ describe('V17 corrected solver vs independent Cartesian oracle and V9 blockers',
     expect(orRes.status).toBe('optimal');
     expect(orRes.profiles[0].assign).toEqual({ Z: 1, X: 2, Y: 3 });
 
-    // Truncated node budget must return incomplete_unproven or feasible_unproven, never infeasible_under_model.
     const truncated = solve(planes.datos, createDefaultState('datos', planes.datos), {
       mode: 'v17_corrected',
       maxNodes: 5,
@@ -375,7 +368,6 @@ describe('V17 corrected solver vs independent Cartesian oracle and V9 blockers',
     }
     expect(cases).toBe(132);
 
-    // 50 seeded random instances
     const rng = mulberry32(20261211);
     for (let idx = 0; idx < 50; idx++) {
       const numCourses = 4 + Math.floor(rng() * 3); // 4..6 courses
@@ -470,7 +462,6 @@ describe('V17 corrected solver vs independent Cartesian oracle and V9 blockers',
       if (plan.blocked) continue;
       enabled++;
       const s = createDefaultState(id, plan);
-      // Mid-career scenario (first 5 levels passed) to allow exact completion within node cap.
       for (const c of plan.courses) {
         if (c.level <= Math.max(1, plan.n - 3)) s.status[c.id] = 'passed';
       }

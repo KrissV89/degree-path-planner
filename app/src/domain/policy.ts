@@ -7,7 +7,6 @@ import type {
   TermConfig,
 } from './types';
 
-/** Student already past semester 1 with no course marked as lost (double program excluded). */
 export function hasCleanRecord(planId: string, plan: ProgramPlan, s: PlannerState): boolean {
   return (
     planId !== 'doble_programa' &&
@@ -50,12 +49,6 @@ export function pairStats(
   };
 }
 
-/**
- * Checks single-term eligibility of course `c` at period index `i`.
- * In `v16_legacy`, always enforces `[t - lag, t + advance]` and `repeat => i === 0`.
- * In `v17_corrected`, those two heuristics are opt-in (`enforceWindow` / `repeatFirstTermHard`)
- * so feasible schedules obeying the 3-level span rule (art. 51.d) are not falsely rejected.
- */
 export function isTermEligible(
   c: Course,
   termIdx: number,
@@ -89,7 +82,6 @@ export function isCoreSatisfied(
   });
 }
 
-/** Partial-assignment corequisite check: unassigned corequisites remain compatible until placed. */
 export function isCoreCompatiblePartial(
   c: Course,
   termIdx: number,
@@ -117,15 +109,6 @@ export interface PriorityViolation {
   termT: number;
 }
 
-/**
- * Evaluates conservative priority rules (art. 51).
- * - `v16_legacy`: rejects whenever any earlier term `bi < ai` contains a lower-priority course `b`
- *   and `a` is eligible/req-ready at `bi` (ignoring whether `a` would actually fit by capacity/span).
- * - `v17_corrected`: rejects only when `a` is failed or overdue (`a.level < terms[bi].t`) AND
- *   either (A) `a` fits directly into `bi` without displacing anything, or (B) displacing a
- *   non-empty subset of strictly lower-priority courses in `bi` (respecting corequisites of
- *   retained courses) leaves enough capacity and level span for `a`.
- */
 export function findPriorityViolation(
   pending: Course[],
   assign: Record<string, number | undefined>,
@@ -157,7 +140,6 @@ export function findPriorityViolation(
     return null;
   }
 
-  // v17_corrected: group pending courses by assigned term index.
   const byTerm: Course[][] = terms.map(() => []);
   const loads: number[] = terms.map(() => 0);
   for (const c of pending) {
@@ -181,19 +163,16 @@ export function findPriorityViolation(
       if (!isReqOkAt(a, bi) || !isCoreSatisfied(a, bi, assign)) continue;
 
       const termCourses = byTerm[bi];
-      // Case A: free slot in term `bi` without displacing any course.
       if (loads[bi] + a.cr <= terms[bi].max && spanFits(termCourses, a, s.span)) {
         return { courseA: a, termT: ta };
       }
 
-      // Case B: displaceable lower-priority subset in term `bi`.
       const isHigherThan = (b: Course): boolean => {
         const bFailed = s.status[b.id] === 'failed';
         return (aFailed && !bFailed) || (!aFailed && !bFailed && a.level < ta && a.level < b.level);
       };
 
       const kept = new Set<string>(termCourses.filter((b) => !isHigherThan(b)).map((b) => b.id));
-      // Close `kept` under corequisites: if a kept course requires a corequisite in the same term, keep it too.
       let changed = true;
       while (changed) {
         changed = false;

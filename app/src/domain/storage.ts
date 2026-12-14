@@ -320,12 +320,10 @@ export function loadCustomPlans(): Record<string, ProgramPlan> {
           const valid = validateCustomPlan(item);
           out[hashCustomPlanKey(valid)] = valid;
         } catch {
-          // Ignore malformed entries
         }
       }
     }
   } catch {
-    // Ignore storage read errors
   }
   return out;
 }
@@ -349,7 +347,6 @@ export function saveTermsAcceptance(): void {
       JSON.stringify({ version: TERMS_VERSION, acceptedAt: new Date().toISOString() }),
     );
   } catch {
-    // Ignore storage unavailability
   }
 }
 

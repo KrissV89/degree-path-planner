@@ -132,7 +132,6 @@ export function buildExplorerLayout(
     group.cs.forEach((c, i) => ranks.set(c.id, i));
   }
 
-  // Stable forward/backward barycentric sweeps within fixed semester columns only.
   for (let pass = 0; pass < 4; pass++) {
     const order = pass % 2 === 1 ? [...groups].reverse() : groups;
     for (const group of order) {

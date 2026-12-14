@@ -14,10 +14,6 @@ import type {
   PolicyMode,
 } from './types';
 
-/**
- * Validates a complete proposed manual assignment against the exact same domain policy
- * as `solve()`. Never mutates the original profile or academic history.
- */
 export function evaluateManualPlan(
   courses: Course[],
   s: PlannerState,

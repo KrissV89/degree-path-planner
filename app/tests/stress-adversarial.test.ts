@@ -68,7 +68,6 @@ describe('Adversarial & stress test suite', () => {
       { t: 7, cover: 19, max: 23, price: plan.price },
       { t: 8, cover: 19, max: 23, price: plan.price },
     ];
-    // Pin a course after its dependent or pin prerequisite later than dependent.
     const dep = plan.courses.find((c) => c.req.length > 0 && c.level >= 7);
     expect(dep).toBeDefined();
     if (dep) {
@@ -96,7 +95,6 @@ describe('Adversarial & stress test suite', () => {
     ];
     expect(() => validateState(dupPair, 'datos', planes.datos)).toThrow(/duplicada/);
 
-    // Unsafe URLs must be stripped to empty string
     const custom = validateCustomPlan({
       name: 'Plan Adversarial',
       version: '1',
@@ -111,7 +109,6 @@ describe('Adversarial & stress test suite', () => {
     });
     expect(custom.source).toBe('');
 
-    // Cyclic custom plan must throw
     expect(() =>
       validateCustomPlan({
         name: 'Cycle',
@@ -126,7 +123,6 @@ describe('Adversarial & stress test suite', () => {
       }),
     ).toThrow(/circular/);
 
-    // Repeated manual evaluations never mutate input assignment
     const baseAssign = { A1: 1, B1: 2 };
     const snap = JSON.stringify(baseAssign);
     const sCustom = createDefaultState('local_test', custom);

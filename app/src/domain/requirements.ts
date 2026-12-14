@@ -1,10 +1,5 @@
 import type { Course, ReqExpr } from './types';
 
-/**
- * Converts a course's flat `req` + `allReq` fields (or explicit `reqAst`) into a recursive AST.
- * Missing `allReq` defaults to `false` (OR) to preserve exact V16 JS truthiness (`datos` omits `allReq`,
- * and `ELP8124` has an alternative OR prerequisite list).
- */
 export function courseReqAst(course: Course): ReqExpr | null {
   if (course.reqAst) return course.reqAst;
   if (!course.req || course.req.length === 0) return null;
@@ -25,7 +20,6 @@ export function collectReqIds(expr: ReqExpr | null): string[] {
   return out;
 }
 
-/** Evaluates whether `expr` is strictly satisfied strictly before period index `termIdx`. */
 export function evalReqBefore(
   expr: ReqExpr | null,
   assign: Record<string, number | undefined>,
@@ -42,11 +36,6 @@ export function evalReqBefore(
   return expr.items.some((item) => evalReqBefore(item, assign, termIdx));
 }
 
-/**
- * Optimistic partial-assignment check: returns `false` only if `expr` is already impossible
- * to satisfy before `termIdx` given currently assigned courses (unassigned courses are treated
- * as potentially satisfiable unless `availableIds` says otherwise).
- */
 export function canSatisfyReqBefore(
   expr: ReqExpr | null,
   assign: Record<string, number | undefined>,
@@ -70,10 +59,6 @@ export function evalReqSatisfiedSet(expr: ReqExpr | null, satisfied: Set<string>
   return expr.items.some((item) => evalReqSatisfiedSet(item, satisfied));
 }
 
-/**
- * Computes topological order of pending courses using monotone reachability over `ReqExpr`
- * so satisfiable disjunctive OR graphs are not falsely rejected as cycles.
- */
 export function orderPendingCourses(
   pending: Course[],
   passedIds: Set<string>,
@@ -82,7 +67,6 @@ export function orderPendingCourses(
   const pendingMap = new Map(pending.map((c) => [c.id, c]));
   const reachable = new Set<string>(passedIds);
 
-  // Monotone fixed-point reachability to detect true unbreakable cycles.
   let progressed = true;
   while (progressed) {
     progressed = false;
@@ -98,8 +82,6 @@ export function orderPendingCourses(
     return { ordered: [], hasCycle: true };
   }
 
-  // Kahn-like ordering: place courses whose requirements are already in `placed` first;
-  // for disjunctive OR cycles where one branch is already satisfied, that course is immediately ready.
   const placed = new Set<string>(passedIds);
   const remaining = [...pending];
   const ordered: Course[] = [];
@@ -108,15 +90,12 @@ export function orderPendingCourses(
     let ready = remaining.filter((c) => {
       const ast = courseReqAst(c);
       if (!ast) return true;
-      // For legacy AND lists, keep all pending prerequisites ahead when possible;
-      // for OR / mixed ASTs, ready as soon as the AST can be satisfied by `placed`.
       if (ast.kind === 'and' && c.req.length > 0 && Boolean(c.allReq)) {
         return c.req.every((id) => !pendingMap.has(id) || placed.has(id));
       }
       return evalReqSatisfiedSet(ast, placed);
     });
     if (ready.length === 0) {
-      // Fallback for any satisfiable OR edge case: pick remaining courses whose requirements do not strictly block.
       ready = remaining.filter((c) => evalReqSatisfiedSet(courseReqAst(c), placed));
     }
     if (ready.length === 0) {

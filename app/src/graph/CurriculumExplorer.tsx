@@ -91,7 +91,6 @@ export function CurriculumExplorer({
     onDrop: proposeMove,
   });
 
-  // Highlight closures
   const { upSet, downSet, relatedSet } = useMemo(() => {
     if (!selectedId) {
       return {

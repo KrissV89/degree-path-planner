@@ -62,7 +62,6 @@ export default function ThreeDependencyView({
     const up = selectedId ? dependencyClosure(layout.edges, selectedId, 'up') : new Set<string>();
     const down = selectedId ? dependencyClosure(layout.edges, selectedId, 'down') : new Set<string>();
 
-    // Node cards placed at exact layout coordinates; related nodes elevate in Z for depth clarity.
     for (const pos of layout.canonicalPositions.values()) {
       const c = pos.course;
       const isSelected = selectedId === c.id;
@@ -105,7 +104,6 @@ export default function ThreeDependencyView({
       pickMeshes.push(mesh);
     }
 
-    // Dependency lines
     for (const e of layout.edges) {
       const a = layout.canonicalPositions.get(e.a);
       const b = layout.canonicalPositions.get(e.b);

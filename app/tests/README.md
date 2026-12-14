@@ -16,3 +16,5 @@ Pruebas unitarias con Vitest. Se corren con `npm test`.
 | `plan-text.test.ts` | El texto del plan que se copia. |
 
 Para agregar una prueba, copia el estilo de la más parecida: nombre que describe el comportamiento y estructura preparar, actuar, verificar.
+
+| `structure.test.ts` | Falla si un archivo pasa de 800 líneas y avisa de los que pasan de 400 para que alguien juzgue si se entienden de una pasada, si `domain/` importa la interfaz, o si hay rutas absolutas de disco o caracteres de control. |

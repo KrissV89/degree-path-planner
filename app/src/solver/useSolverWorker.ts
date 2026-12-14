@@ -121,7 +121,6 @@ export function useSolverWorker() {
 
         w.postMessage({ plan, state });
       } catch {
-        // Fallback when Worker construction is blocked in a restricted environment.
         setTimeout(() => {
           if (myJob !== jobRef.current) return;
           try {

@@ -15,9 +15,6 @@ function lex(a: readonly number[], b: readonly number[]): number {
   return 0;
 }
 
-/**
- * Independent Cartesian enumeration oracle of the V16 model (written from scratch).
- */
 function oracleV16(plan: ProgramPlan, s: PlannerState) {
   const P: Course[] = plan.courses.filter((c) => s.status[c.id] !== 'passed');
   const T = s.terms;
