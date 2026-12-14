@@ -55,6 +55,7 @@ La aplicación compilada queda en `app/dist/` y es 100 % estática (no requiere 
 │   │   ├── domain/              # Dominio puro, AST de requisitos, solver, validador manual y dual
 │   │   ├── solver/              # Web Worker y hook de ejecución/cancelación
 │   │   ├── graph/               # Layout por columnas, explorador 2D SVG y vista 3D lazy (Three.js)
+│   │   │   └── explorer/        # Piezas del explorador: flechas, minimapa, panel de materia, leyenda
 │   │   ├── features/            # Recorrido guiado y diálogos legales/fuentes
 │   │   ├── config/              # Configuración de medios y formato local
 │   │   └── styles/              # Hojas de estilo con tokens claro/oscuro y movimiento reducido

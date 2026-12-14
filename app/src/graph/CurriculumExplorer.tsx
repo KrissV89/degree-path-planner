@@ -2,12 +2,11 @@ import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } fro
 import { evaluateManualPlan } from '../domain/manualPlan';
 import type { Course, PlannerState, ScheduleProfile } from '../domain/types';
 import { formatCop, normalizeText } from '../config/publication';
-import {
-  buildExplorerLayout,
-  dependencyClosure,
-  statusLabel,
-  type ExplorerCourse,
-} from './layout';
+import { buildExplorerLayout, dependencyClosure, statusLabel } from './layout';
+import { EdgeLayer } from './explorer/EdgeLayer';
+import { ExplorerLegend } from './explorer/ExplorerLegend';
+import { InspectPanel } from './explorer/InspectPanel';
+import { Minimap, minimapFit } from './explorer/Minimap';
 
 const ThreeDependencyView = lazy(() => import('./ThreeDependencyView'));
 
@@ -441,16 +440,9 @@ export function CurriculumExplorer({
     requestAnimationFrame(() => centerNode(match.id));
   };
 
-  const miniScale = Math.min(170 / layout.width, 90 / layout.height);
-  const miniX = (180 - layout.width * miniScale) / 2;
-  const miniY = (100 - layout.height * miniScale) / 2;
-
+  const { scale: miniScale, offsetX: miniX, offsetY: miniY } = minimapFit(layout);
   const vpW = viewportRef.current?.clientWidth ?? 640;
   const vpH = viewportRef.current?.clientHeight ?? 420;
-  const miniBoxX = clamp(-camera.x / camera.k, 0, layout.width);
-  const miniBoxY = clamp(-camera.y / camera.k, 0, layout.height);
-  const miniBoxR = clamp((vpW - camera.x) / camera.k, 0, layout.width);
-  const miniBoxB = clamp((vpH - camera.y) / camera.k, 0, layout.height);
 
   const moveMinimap = (clientX: number, clientY: number) => {
     const mini = miniRef.current;
@@ -479,9 +471,6 @@ export function CurriculumExplorer({
       d: Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y),
     };
   };
-
-  const statusColor = (c: ExplorerCourse) =>
-    c.approved ? 'var(--good)' : c.historyStatus === 'failed' ? 'var(--accent)' : 'var(--muted)';
 
   return (
     <section
@@ -780,80 +769,7 @@ export function CurriculumExplorer({
                 transform: `translate(${camera.x}px,${camera.y}px) scale(${camera.k})`,
               }}
             >
-              <svg
-                className="dep-svg ex-lines"
-                aria-hidden="true"
-                width={layout.width}
-                height={layout.height}
-                viewBox={`0 0 ${layout.width} ${layout.height}`}
-              >
-                <defs>
-                  {(
-                    [
-                      ['quiet', 'var(--muted)'],
-                      ['up', 'var(--accent)'],
-                      ['down', 'var(--good)'],
-                      ['core', 'var(--warn)'],
-                    ] as const
-                  ).map(([id, color]) => (
-                    <marker
-                      key={id}
-                      id={`ex-arrow-${id}`}
-                      viewBox="0 0 10 10"
-                      refX={9}
-                      refY={5}
-                      markerWidth={6}
-                      markerHeight={6}
-                      orient="auto-start-reverse"
-                    >
-                      <path d="M0 0 L10 5 L0 10 Z" fill={color} />
-                    </marker>
-                  ))}
-                </defs>
-                {layout.edges.map((e, idx) => {
-                  const a = layout.canonicalPositions.get(e.a);
-                  const b = layout.canonicalPositions.get(e.b);
-                  if (!a || !b) return null;
-                  let d: string;
-                  if (a.x === b.x) {
-                    const x = a.x + layout.nodeW;
-                    const y = a.y + layout.nodeH / 2;
-                    const z = b.y + layout.nodeH / 2;
-                    d = `M${x} ${y} C${x + 35} ${y},${x + 35} ${z},${x} ${z}`;
-                  } else {
-                    const forward = b.x > a.x;
-                    const x = a.x + (forward ? layout.nodeW : 0);
-                    const y = a.y + layout.nodeH / 2;
-                    const u = b.x + (forward ? 0 : layout.nodeW);
-                    const v = b.y + layout.nodeH / 2;
-                    const m = (x + u) / 2;
-                    d = `M${x} ${y} C${m} ${y},${m} ${v},${u} ${v}`;
-                  }
-                  let kind: 'quiet' | 'up' | 'down' | 'core' = 'quiet';
-                  if (selectedId) {
-                    if (e.kind === 'core' && (e.a === selectedId || e.b === selectedId)) kind = 'core';
-                    else if (e.kind !== 'core' && upSet.has(e.a) && (e.b === selectedId || upSet.has(e.b))) {
-                      kind = 'up';
-                    } else if (
-                      e.kind !== 'core' &&
-                      downSet.has(e.b) &&
-                      (e.a === selectedId || downSet.has(e.a))
-                    ) {
-                      kind = 'down';
-                    }
-                  }
-                  return (
-                    <path
-                      key={`${e.a}-${e.b}-${idx}`}
-                      d={d}
-                      fill="none"
-                      className={`ex-edge ${kind}${selectedId && kind === 'quiet' ? ' ex-faded' : ''}`}
-                      markerEnd={`url(#ex-arrow-${kind})`}
-                      strokeDasharray={e.kind !== 'required' ? '5 4' : undefined}
-                    />
-                  );
-                })}
-              </svg>
+              <EdgeLayer layout={layout} highlight={{ selectedId, upSet, downSet }} />
 
               <div className="ex-nodes">
                 {layout.columns.map((col) => (
@@ -977,13 +893,11 @@ export function CurriculumExplorer({
               </button>
             </div>
 
-            <svg
+            <Minimap
               ref={miniRef}
-              className="ex-minimap"
-              role="img"
-              aria-label="Minimapa: pulsa para desplazar la vista"
-              tabIndex={0}
-              viewBox="0 0 180 100"
+              layout={layout}
+              camera={camera}
+              viewportSize={{ w: vpW, h: vpH }}
               onPointerDown={(e) => {
                 e.stopPropagation();
                 miniRef.current?.setPointerCapture(e.pointerId);
@@ -1004,160 +918,32 @@ export function CurriculumExplorer({
                 else return;
                 e.preventDefault();
               }}
-            >
-              {layout.columns.flatMap((col) =>
-                col.nodes.map((n, j) => (
-                  <rect
-                    key={`${col.label}-${n.course.id}-${j}`}
-                    x={miniX + n.x * miniScale}
-                    y={miniY + n.y * miniScale}
-                    width={layout.nodeW * miniScale}
-                    height={Math.max(2, layout.nodeH * miniScale)}
-                    rx={1}
-                    fill={statusColor(n.course)}
-                    opacity={0.65}
-                  />
-                )),
-              )}
-              <rect
-                fill="none"
-                stroke="var(--accent)"
-                strokeWidth={1.5}
-                rx={2}
-                x={miniX + miniBoxX * miniScale}
-                y={miniY + miniBoxY * miniScale}
-                width={Math.max(1, (miniBoxR - miniBoxX) * miniScale)}
-                height={Math.max(1, (miniBoxB - miniBoxY) * miniScale)}
-              />
-            </svg>
+            />
           </div>
 
-          <aside
-            className="ex-inspect"
-            hidden={!selectedCourse}
-            aria-label="Información de materia"
-          >
-            {selectedCourse && (
-              <>
-                <div className="ex-inspect-head">
-                  <h4>{selectedCourse.name}</h4>
-                  <button
-                    type="button"
-                    aria-label="Cerrar información"
-                    onClick={() => setSelectedId(null)}
-                  >
-                    ×
-                  </button>
-                </div>
-                <p className="muted">
-                  {selectedCourse.id} · {selectedCourse.cr} CR · {statusLabel(selectedCourse)} · Malla original:{' '}
-                  {selectedCourse.level}.º
-                  {!selectedCourse.approved && selectedCourse.term !== undefined
-                    ? ` · Plan: ${selectedCourse.term}.º`
-                    : ''}
-                </p>
-
-                {!selectedCourse.approved && selectedCourse.term !== undefined && (
-                  <button
-                    type="button"
-                    className="ex-link"
-                    onClick={() => centerNode(selectedCourse.id)}
-                  >
-                    Ver en mi plan
-                  </button>
-                )}
-
-                {editing && !selectedCourse.approved && selectedCourse.term !== undefined && (
-                  <>
-                    <label>
-                      Mover al semestre
-                      <select
-                        aria-label="Mover al semestre"
-                        value={moveTargetTerm}
-                        onChange={(e) => setMoveTargetTerm(Number(e.target.value))}
-                      >
-                        {state.terms.map((t) => (
-                          <option key={t.t} value={t.t}>
-                            Semestre {t.t}
-                          </option>
-                        ))}
-                      </select>
-                    </label>
-                    <button
-                      type="button"
-                      onClick={() => proposeMove(selectedCourse.id, moveTargetTerm)}
-                    >
-                      Mover materia
-                    </button>
-                  </>
-                )}
-
-                {(
-                  [
-                    [
-                      selectedCourse.allReq || selectedCourse.req.length < 2
-                        ? 'Prerrequisitos directos'
-                        : 'Prerrequisitos alternativos (uno de ellos)',
-                      selectedCourse.req,
-                    ],
-                    ...(selectedCourse.core?.length
-                      ? ([['Correquisitos', selectedCourse.core]] as const)
-                      : []),
-                    [
-                      'Prerrequisitos indirectos',
-                      [...upSet].filter((a) => !selectedCourse.req.includes(a)),
-                    ],
-                    ['Materias dependientes', [...downSet]],
-                  ] as const
-                ).map(([heading, ids]) => (
-                  <div key={heading}>
-                    <h5>{heading}</h5>
-                    {ids.length === 0 ? (
-                      <p className="muted">Ninguno registrado</p>
-                    ) : (
-                      ids.map((id) => {
-                        const target = courseById.get(id);
-                        return (
-                          <button
-                            key={id}
-                            type="button"
-                            className="ex-link"
-                            disabled={!target}
-                            onClick={() => {
-                              if (target?.approved && !showApproved) setShowApproved(true);
-                              setSelectedId(id);
-                              requestAnimationFrame(() => centerNode(id));
-                            }}
-                          >
-                            {(target?.name || nameMap.get(id) || id) +
-                              (target?.approved ? ' · Aprobada' : '')}
-                          </button>
-                        );
-                      })
-                    )}
-                  </div>
-                ))}
-              </>
-            )}
-          </aside>
+          <InspectPanel
+            course={selectedCourse}
+            courseById={courseById}
+            nameById={nameMap}
+            terms={state.terms}
+            upSet={upSet}
+            downSet={downSet}
+            editing={editing}
+            moveTargetTerm={moveTargetTerm}
+            onMoveTargetChange={setMoveTargetTerm}
+            onMove={proposeMove}
+            onCenter={centerNode}
+            onSelect={(id) => {
+              if (courseById.get(id)?.approved && !showApproved) setShowApproved(true);
+              setSelectedId(id);
+              requestAnimationFrame(() => centerNode(id));
+            }}
+            onClose={() => setSelectedId(null)}
+          />
         </div>
       )}
 
-      <div className="ex-foot">
-        <span>
-          <i className="ex-dot approved" /> Aprobada
-        </span>
-        <span>
-          <i className="ex-dot failed" /> Perdida
-        </span>
-        <span>
-          <i className="ex-dot pending" /> Sin cursar
-        </span>
-        <span>
-          <i className="ex-dash" /> Alternativa o correquisito
-        </span>
-        <span className="ex-hint">Arrastra para moverte · rueda para acercar</span>
-      </div>
+      <ExplorerLegend />
       <p className="ex-sr ex-status" role="status">
         {srStatus}
       </p>
