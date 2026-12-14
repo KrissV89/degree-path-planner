@@ -18,9 +18,9 @@ flowchart LR
 ## Separación de responsabilidades
 
 1. **Dominio puro (`app/src/domain/`):**
-   - Sin dependencias de React ni del DOM.
+   - No depende de React ni del DOM.
    - `types.ts`: contratos de planes, AST `ReqExpr`, estados de búsqueda `SolveStatus` y perfiles.
-   - `requirements.ts`: conversión de prerrequisitos planos a `ReqExpr`, evaluación exacta/parcial y orden topológico monótono sin falsos ciclos en grafos disyuntivos (`OR`).
+   - `requirements.ts`: conversión de prerrequisitos planos a `ReqExpr`, evaluación exacta y parcial, y orden topológico que no inventa ciclos cuando hay alternativas (`OR`).
    - `policy.ts`: reglas de elegibilidad por periodo, prioridad reglamentaria factible con desplazamiento por capacidad y metadatos de autorización (`authorizationRequired`).
    - `solver/`: búsqueda lexicográfica con poda *forward-checking*, pasada acotada de respaldo y `verifyScheduleIndependent`.
    - `manualPlan.ts`: validación transaccional del editor manual compartiendo exactamente `policy.ts` y `requirements.ts` para evitar divergencia entre lo optimizado y lo editado.
@@ -36,7 +36,7 @@ flowchart LR
    - `CurriculumExplorer.tsx`: lienzo HTML+SVG accesible con zoom/pan/rueda/pinch/teclado, minimapa, inspector contextual, pantalla completa y editor manual transaccional.
    - `ThreeDependencyView.tsx`: chunk diferido (`React.lazy`) con cámara ortográfica, elevación en Z de cadenas relacionadas al seleccionar una materia, render bajo demanda y retorno limpio a 2D si WebGL no está disponible.
 
-## Evaluación de librerías de grafo (Ponytail Full)
+## Librerías de grafo
 
-- **`@xyflow/react` y `elkjs`:** descartados. El lienzo exige columnas fijas por semestre (sin reordenamiento horizontal por capas de ELK) y un contrato transaccional propio de arrastre entre semestres con confirmación de sobrecosto. El barrido baricéntrico en `layout.ts` (~150 líneas) evita añadir >1,4 MB de runtime de `elkjs` y mantiene control total sobre accesibilidad, teclado y minimapa.
-- **`three`:** adoptado exclusivamente como vista opcional cargada bajo demanda (`ThreeDependencyView.tsx`, chunk separado en `vite.config.ts`) para inspeccionar profundidad de dependencias sin bloquear la vista 2D accesible.
+- `@xyflow/react` y `elkjs` se descartaron. El lienzo necesita columnas fijas por semestre, algo que ELK no da, y un arrastre entre semestres con confirmación de sobrecosto, que habría que escribir igual. El barrido baricéntrico de `layout.ts` (unas 150 líneas) evita más de 1,4 MB de `elkjs` y deja el teclado, el minimapa y la accesibilidad bajo control propio.
+- `three` se usa solo en la vista 3D opcional (`ThreeDependencyView.tsx`), que carga bajo demanda en un chunk aparte (`vite.config.ts`). La vista 2D accesible nunca espera por ella.
