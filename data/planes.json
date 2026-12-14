@@ -516,8 +516,7 @@
         "level": 3,
         "cr": 3,
         "req": [
-          "MAT1111",
-          "MAT1031"
+          "MAT1111"
         ],
         "allReq": true,
         "core": [],
@@ -529,7 +528,8 @@
         "level": 3,
         "cr": 4,
         "req": [
-          "MAT1111"
+          "MAT1111",
+          "MAT1031"
         ],
         "allReq": true,
         "core": [],
@@ -596,12 +596,12 @@
         "level": 4,
         "cr": 3,
         "req": [
-          "MAT1031",
-          "MAT4011",
-          "FIS1033"
+          "MAT1031"
         ],
         "allReq": true,
-        "core": [],
+        "core": [
+          "FIS1033"
+        ],
         "professional": false
       },
       {
@@ -610,7 +610,6 @@
         "level": 4,
         "cr": 4,
         "req": [
-          "MAT1101",
           "FIS1023"
         ],
         "allReq": true,
@@ -670,9 +669,7 @@
         "name": "Ex. Comprehensivo I",
         "level": 5,
         "cr": 0,
-        "req": [
-          "FIS1023"
-        ],
+        "req": [],
         "allReq": true,
         "core": [
           "MAT1121",
@@ -758,7 +755,9 @@
         "name": "Lógica Digital",
         "level": 6,
         "cr": 3,
-        "req": [],
+        "req": [
+          "IEL1011"
+        ],
         "allReq": true,
         "core": [],
         "professional": false
@@ -903,9 +902,7 @@
         "name": "Protec. Eléctricas",
         "level": 8,
         "cr": 3,
-        "req": [
-          "IEL7070"
-        ],
+        "req": [],
         "allReq": true,
         "core": [
           "IEL7010"
@@ -929,9 +926,7 @@
         "name": "Subest. Eléctricas",
         "level": 8,
         "cr": 3,
-        "req": [
-          "IEL7070"
-        ],
+        "req": [],
         "allReq": true,
         "core": [
           "IEL7010"
@@ -1224,8 +1219,7 @@
         "level": 3,
         "cr": 3,
         "req": [
-          "MAT1111",
-          "MAT1031"
+          "MAT1111"
         ],
         "allReq": true,
         "core": [],
@@ -1237,7 +1231,8 @@
         "level": 3,
         "cr": 4,
         "req": [
-          "MAT1111"
+          "MAT1111",
+          "MAT1031"
         ],
         "allReq": true,
         "core": [],
@@ -1304,12 +1299,12 @@
         "level": 4,
         "cr": 3,
         "req": [
-          "MAT1031",
-          "MAT4011",
-          "FIS1033"
+          "MAT1031"
         ],
         "allReq": true,
-        "core": [],
+        "core": [
+          "FIS1033"
+        ],
         "professional": false
       },
       {
@@ -1318,7 +1313,6 @@
         "level": 4,
         "cr": 4,
         "req": [
-          "MAT1101",
           "FIS1023"
         ],
         "allReq": true,
@@ -1379,9 +1373,7 @@
         "name": "Ex. Comprehensivo I",
         "level": 5,
         "cr": 0,
-        "req": [
-          "FIS1023"
-        ],
+        "req": [],
         "allReq": true,
         "core": [
           "MAT1121",
@@ -1454,7 +1446,9 @@
         "name": "Lógica Digital",
         "level": 6,
         "cr": 3,
-        "req": [],
+        "req": [
+          "IEL1011"
+        ],
         "allReq": true,
         "core": [],
         "professional": false
@@ -1930,8 +1924,7 @@
         "level": 3,
         "cr": 3,
         "req": [
-          "MAT1111",
-          "MAT1031"
+          "MAT1111"
         ],
         "allReq": true,
         "core": [],
@@ -1943,7 +1936,8 @@
         "level": 3,
         "cr": 4,
         "req": [
-          "MAT1111"
+          "MAT1111",
+          "MAT1031"
         ],
         "allReq": true,
         "core": [],
@@ -2010,12 +2004,12 @@
         "level": 4,
         "cr": 3,
         "req": [
-          "MAT1031",
-          "MAT4011",
-          "FIS1033"
+          "MAT1031"
         ],
         "allReq": true,
-        "core": [],
+        "core": [
+          "FIS1033"
+        ],
         "professional": false
       },
       {
@@ -2024,7 +2018,6 @@
         "level": 4,
         "cr": 4,
         "req": [
-          "MAT1101",
           "FIS1023"
         ],
         "allReq": true,
@@ -2084,9 +2077,7 @@
         "name": "Ex. Comprehensivo I",
         "level": 5,
         "cr": 0,
-        "req": [
-          "FIS1023"
-        ],
+        "req": [],
         "allReq": true,
         "core": [
           "MAT1121",
@@ -2172,7 +2163,9 @@
         "name": "Lógica Digital",
         "level": 6,
         "cr": 3,
-        "req": [],
+        "req": [
+          "IEL1011"
+        ],
         "allReq": true,
         "core": [],
         "professional": false
@@ -2343,9 +2336,7 @@
         "name": "Protec. Eléctricas",
         "level": 8,
         "cr": 3,
-        "req": [
-          "IEL7070"
-        ],
+        "req": [],
         "allReq": true,
         "core": [
           "IEL7010"
@@ -2369,9 +2360,7 @@
         "name": "Subest. Eléctricas",
         "level": 8,
         "cr": 3,
-        "req": [
-          "IEL7070"
-        ],
+        "req": [],
         "allReq": true,
         "core": [
           "IEL7010"

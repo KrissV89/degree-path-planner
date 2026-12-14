@@ -1,5 +1,9 @@
 # Registro de cambios
 
+## Sin publicar
+- Prerrequisitos y correquisitos de Ingeniería Eléctrica, Electrónica y Doble programa corregidos con la malla actualizada por su autor (22 materias; las flechas de la malla original se habían leído mal). Los demás datos no cambian.
+- Aviso en resultados para quien no marcó materias perdidas (no aplica al doble programa).
+
 ## v0.17.0 — 2026-12-11
 - Migración completa del prototipo HTML a **React 19 + TypeScript estricto + Vite**.
 - Motor curricular (`app/src/domain/`) con AST recursivo `ReqExpr` (`and` / `or` / `course`), poda exacta *forward-checking* y estados explícitos `SolveStatus` (`optimal`, `feasible_unproven`, `infeasible_under_model`, `incomplete_unproven`, `input_invalid`, `cancelled`, `source_pending`).
