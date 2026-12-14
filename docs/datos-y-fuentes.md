@@ -9,7 +9,7 @@
 
 ## 2. Qué programas hay
 
-- Habilitados para simulación: los planes de `data/planes.json` que no llevan el campo `blocked`.
+- Habilitados para simulación: los planes de `data/planes.json` sin campo `blocked` o con `blocked` vacío.
 - Solo historial: los que llevan `blocked` (Contaduría Pública, Licenciatura en Educación Infantil). Se pueden registrar materias, pero el cálculo está desactivado hasta tener fuente validada.
 - Pendientes: los de `data/catalogo_pendiente.json`, con su enlace oficial.
 

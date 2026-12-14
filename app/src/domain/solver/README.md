@@ -28,7 +28,7 @@ Entrada: un plan de estudios (`ProgramPlan`) y el estado del estudiante (`Planne
 ## Modos
 
 - `corrected` (por defecto): con poda forward-checking y pasada de respaldo.
-- `legacy`: orden y reglas del motor anterior, para comparar paridad.
+- `legacy`: deja encendidas la ventana de simulación y la repetición obligatoria en el primer periodo. Solo existe para las pruebas de paridad.
 
 ## Cómo cambiar algo
 

@@ -4,8 +4,8 @@ Qué decide cada pieza de `app/src/domain/` y por qué.
 
 ## Modos
 
-- `legacy`: reglas del motor anterior, para comparar paridad.
-- `corrected` (por defecto): corrige dos heurísticas del anterior que rechazaban planes válidos. La ventana de simulación (`enforceWindow`) y la repetición obligatoria en el primer periodo (`repeatFirstTermHard`) quedan apagadas y se activan solo a pedido.
+- `legacy`: deja encendidas la ventana de simulación y la repetición obligatoria en el primer periodo. Solo existe para las pruebas de paridad.
+- `corrected` (por defecto): corrige esas dos heurísticas, que rechazaban planes válidos. La ventana de simulación (`enforceWindow`) y la repetición obligatoria en el primer periodo (`repeatFirstTermHard`) quedan apagadas y se activan solo a pedido.
 
 ## `policy.ts`
 
@@ -18,7 +18,7 @@ Qué decide cada pieza de `app/src/domain/` y por qué.
 
 ## `requirements.ts`
 
-- **Prerrequisitos como árbol** (`courseReqAst`): convierte `req` y `allReq` de una materia en un árbol Y/O. Si falta `allReq`, vale `false` (O), para conservar el comportamiento exacto del motor anterior: el plan `datos` no trae `allReq`, y `ELP8124` tiene una lista alternativa O.
+- **Prerrequisitos como árbol** (`courseReqAst`): convierte `req` y `allReq` de una materia en un árbol Y/O. Si falta `allReq`, vale `false` (O). Los datos dependen de eso: el plan `datos` no trae `allReq`, y `ELP8124` tiene una lista alternativa O.
 - **Cumple antes de un periodo** (`evalReqBefore`): se satisface estrictamente antes del índice de periodo.
 - **Posible aún** (`canSatisfyReqBefore`): optimista; da `false` solo si ya es imposible cumplirlo con lo asignado hasta ahora (lo no asignado cuenta como posible).
 - **Orden de materias pendientes** (`orderPendingCourses`): una materia queda lista cuando sus prerrequisitos no pendientes están cumplidos; en árboles con O o mixtos, cuando el árbol se puede cumplir con lo ya ubicado. Si queda alguna materia que no bloquea estrictamente, se toma como respaldo para los casos O satisfacibles.

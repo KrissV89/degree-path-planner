@@ -43,7 +43,7 @@ El resultado de `npm run build` queda en `app/dist/`. Es estático: sin servidor
 
 ## Dónde está cada cosa
 
-Cada carpeta tiene un `README.md` con su contenido. Para leer el código en orden:
+Cada carpeta de código y datos tiene un `README.md` con su contenido. Para leer el código en orden:
 
 1. [`data/`](data/README.md): los planes de estudio. Todo parte de ahí.
 2. [`app/src/domain/`](app/src/domain/README.md): las reglas y el buscador del mejor plan.

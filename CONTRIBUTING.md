@@ -45,7 +45,7 @@ npm run build
 npm run test:e2e
 ```
 
-Todo debe pasar. Si tu cambio toca el cálculo del plan, el oráculo independiente de `app/tests/` te dirá si rompiste algo.
+Todo debe pasar. La integración continua corre las tres primeras; `test:e2e` se ejecuta en tu máquina, después de `npm run build`, con Chromium instalado (o su ruta en `PLAYWRIGHT_CHROMIUM_PATH`). Si tu cambio toca el cálculo del plan, el oráculo independiente de `app/tests/` te dirá si rompiste algo.
 
 ## 5. Reglas del repo
 
