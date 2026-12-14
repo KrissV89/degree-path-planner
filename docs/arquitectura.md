@@ -7,7 +7,7 @@ flowchart LR
   U["Estudiante (UI React)"] --> S["Estado y localStorage"]
   S --> V["Validador de esquema (storage.ts)"]
   V --> W["Web Worker (solver.worker.ts)"]
-  W --> M["Motor puro (solver.ts + policy.ts + requirements.ts)"]
+  W --> M["Motor puro (solver/ + policy.ts + requirements.ts)"]
   M --> R["Resultados y alternativas (ResultsStep.tsx)"]
   R --> G["Explorador 2D SVG (CurriculumExplorer.tsx)"]
   R --> G3["Vista 3D lazy (ThreeDependencyView.tsx)"]
@@ -22,7 +22,7 @@ flowchart LR
    - `types.ts`: contratos de planes, AST `ReqExpr`, estados de búsqueda `SolveStatus` y perfiles.
    - `requirements.ts`: conversión de prerrequisitos planos a `ReqExpr`, evaluación exacta/parcial y orden topológico monótono sin falsos ciclos en grafos disyuntivos (`OR`).
    - `policy.ts`: reglas de elegibilidad por periodo, prioridad reglamentaria factible con desplazamiento por capacidad y metadatos de autorización (`authorizationRequired`).
-   - `solver.ts`: búsqueda lexicográfica con poda *forward-checking*, pasada acotada de respaldo y `verifyScheduleIndependent`.
+   - `solver/`: búsqueda lexicográfica con poda *forward-checking*, pasada acotada de respaldo y `verifyScheduleIndependent`.
    - `manualPlan.ts`: validación transaccional del editor manual compartiendo exactamente `policy.ts` y `requirements.ts` para evitar divergencia entre lo optimizado y lo editado.
    - `dual.ts`: proyección comparativa `DualPreview` (`summarize`) y planificador dirigido de doble programa sobre equivalencias `confirmed`.
    - `storage.ts`: esquema versionado en `localStorage` (`malla-public-v4:<plan>`, `malla-terms-acceptance`, `malla-custom-plans-v1`), migración tolerante y validación de planes JSON importados.

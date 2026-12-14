@@ -1,6 +1,6 @@
 # solver/
 
-Pone el cálculo de [`domain/solver.ts`](../domain/README.md) en un Web Worker.
+Pone el cálculo de [`domain/solver/`](../domain/solver/README.md) en un Web Worker.
 
 | Archivo | Qué hace |
 |---|---|

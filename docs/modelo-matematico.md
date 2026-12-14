@@ -54,12 +54,12 @@ Cuando se alcanza el límite de 2.000.000 de nodos, el motor devuelve `feasible_
 
 | Concepto / Regla | Símbolo en código | Prueba que lo verifica | Fuente / Naturaleza |
 |---|---|---|---|
-| Cargas, extras y costo $C$ | `solve`, `evaluateManualPlan` (`solver.ts`, `manualPlan.ts`) | `solver-v16-parity.test.ts`, `manual-and-dual.test.ts` | Modelo marginal · Tesorería 2027 (`tarifas_2027.json`) |
+| Cargas, extras y costo $C$ | `solve`, `evaluateManualPlan` (`solver/`, `manualPlan.ts`) | `solver-v16-parity.test.ts`, `manual-and-dual.test.ts` | Modelo marginal · Tesorería 2027 (`tarifas_2027.json`) |
 | AST `ReqExpr` y ciclos OR | `courseReqAst`, `orderPendingCourses` (`requirements.ts`) | `solver-v17-oracle.test.ts` | Mallas curriculares (`planes.json`) |
 | Regla de 3 niveles consecutivos (sin `lag` rígido) | `isTermEligible` (`policy.ts`) | `solver-v17-oracle.test.ts` (V9 #1) | Reglamento julio 2026, art. 51.d |
 | Prioridad factible de reprobadas/atrasadas | `findPriorityViolation` (`policy.ts`) | `solver-v17-oracle.test.ts` (V9 #2 + desplazamiento) | Reglamento julio 2026, art. 51 (política conservadora) |
 | Sobrecarga sujeta a autorización | `computeProfileMetadata` (`policy.ts`) | `solver-v17-oracle.test.ts`, `stress-adversarial.test.ts` | Reglamento julio 2026, arts. 51, 52, 65–68 |
-| Estados de búsqueda y poda exacta | `solve` (`solver.ts`) | `solver-v17-oracle.test.ts` (84 + 50 casos semilla) | Guardarraíl computacional |
+| Estados de búsqueda y poda exacta | `solve` (`solver/`) | `solver-v17-oracle.test.ts` (84 + 50 casos semilla) | Guardarraíl computacional |
 | Doble programa y tarifa especial | `summarize`, `solveConfirmedDualFixture` (`dual.ts`) | `manual-and-dual.test.ts` | Admisiones + Disposiciones financieras cap. III 3.1 + Tesorería 2027 |
 
 ## 6. Ejemplos numéricos verificables a mano
