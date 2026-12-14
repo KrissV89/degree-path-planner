@@ -10726,7 +10726,6 @@
         "level": 3,
         "cr": 3,
         "req": [
-          "MAT1031",
           "MAT4258"
         ],
         "allReq": true,
@@ -11464,7 +11463,9 @@
         "name": "Seminario de investigación I",
         "level": 6,
         "cr": 2,
-        "req": [],
+        "req": [
+          "POL4529"
+        ],
         "allReq": true,
         "professional": false
       },
@@ -11615,7 +11616,9 @@
         "name": "Teoría de las relaciones internacionales I",
         "level": 2,
         "cr": 3,
-        "req": [],
+        "req": [
+          "SCO1010"
+        ],
         "allReq": true,
         "professional": false
       },
@@ -11800,7 +11803,9 @@
         "name": "Fundamentos de la investigación científica",
         "level": 4,
         "cr": 3,
-        "req": [],
+        "req": [
+          "EST1070"
+        ],
         "allReq": true,
         "professional": false
       },
@@ -11851,7 +11856,9 @@
         "name": "Cooperación internacional, paz y DDHH",
         "level": 5,
         "cr": 3,
-        "req": [],
+        "req": [
+          "SCO8397"
+        ],
         "allReq": true,
         "professional": false
       },
