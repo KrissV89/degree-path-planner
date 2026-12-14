@@ -27,13 +27,13 @@ $$\underline{E} = \max\left(0, \sum_{i \in P} c_i - \sum_{k=1}^n B_k\right)$$
 1. **Capacidad por periodo:** $L_k \le M_k$ para todo $k$.
 2. **Rango curricular por periodo (art. 51.d, Reglamento de Estudiantes julio de 2026):** para todo periodo $k$ con al menos una materia asignada ($S_k \neq \emptyset$),
    $$\max_{i \in S_k} \ell_i - \min_{i \in S_k} \ell_i + 1 \le \text{span} \quad (\text{por defecto } \text{span} = 3).$$
-   En el modo vigente (`corrected`), el filtro rígido de distancia al número de semestre real (`[t - lag, t + advance]`) está **desactivado por defecto** (`enforceWindow: false`) para no rechazar planes válidos que cumplen los 3 niveles consecutivos (resolución del Contraejemplo 1 de la auditoría previa).
+   En el modo vigente (`corrected`), el filtro rígido de distancia al número de semestre real (`[t - lag, t + advance]`) está **desactivado por defecto** (`enforceWindow: false`) para no rechazar planes válidos que cumplen los 3 niveles consecutivos (caso 1 del ejemplo 2).
 3. **Prerrequisitos (`ReqExpr`):** cada nodo del AST (`course`, `and`, `or`) exige que el curso requerido quede asignado en un periodo estrictamente anterior ($a < k$, o $-1$ si ya fue aprobado).
 4. **Correquisitos:** todo $r \in \text{Core}_i$ debe quedar asignado en $a \le k$.
 5. **Restricciones específicas y pines:** `fixedLevel`, `professional === 'forbid'` ($\ell_i \le t_k$ si es electiva profesional), `project` (`INV9732` en su nivel) y `pins[i] = t_k`.
 6. **Prioridad reglamentaria factible (art. 51, `priority = true`):** una asignación se rechaza solo si existe una materia reprobada (`failed`) o atrasada ($\ell_a < t_b$) asignada después de un periodo $b$ donde ya es elegible y cumple sus requisitos, **y** además:
    - cabe directamente en $b$ sin desplazar materias ($L_b + c_a \le M_b$ y $\text{span}(S_b \cup \{a\}) \le \text{span}$), **o**
-   - al retirar de $S_b$ únicamente las materias de prioridad estrictamente menor que $a$ (cerrando correquisitos de las retenidas), queda capacidad y rango suficiente para incluir $a$ (resolución del Contraejemplo 2 de la auditoría previa).
+   - al retirar de $S_b$ únicamente las materias de prioridad estrictamente menor que $a$ (cerrando correquisitos de las retenidas), queda capacidad y rango suficiente para incluir $a$ (caso 2 del ejemplo 2).
 
 ## 4. Función objetivo lexicográfica y estados de búsqueda
 

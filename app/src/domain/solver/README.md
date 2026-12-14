@@ -43,4 +43,4 @@ Entrada: un plan de estudios (`ProgramPlan`) y el estado del estudiante (`Planne
 
 ## Pruebas
 
-`tests/solver-oracle.test.ts` (132 casos más 50 aleatorios, con verificador independiente), `solver-legacy-parity.test.ts` y `stress-adversarial.test.ts`. 
+`tests/solver-oracle.test.ts` (132 casos más 50 aleatorios, con verificador independiente), `solver-legacy-parity.test.ts` y `stress-adversarial.test.ts`.
