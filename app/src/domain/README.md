@@ -22,4 +22,4 @@ Las reglas del problema, sin pantallas. Todo aquí es TypeScript puro y se puede
 
 ## Si cambias algo aquí
 
-Corre `npm test`. El archivo `tests/solver-v17-oracle.test.ts` compara `solve()` con una verificación independiente en más de 180 casos.
+Corre `npm test`. El archivo `tests/solver-oracle.test.ts` compara `solve()` con una verificación independiente en más de 180 casos.

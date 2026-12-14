@@ -15,7 +15,7 @@ self.onmessage = (event: MessageEvent<SolverWorkerRequest>) => {
   try {
     const { plan, state } = event.data;
     const main = solve(plan, state, {
-      mode: 'v17_corrected',
+      mode: 'corrected',
       onProgress: (nodes) => {
         self.postMessage({ type: 'progress', nodes } satisfies SolverWorkerResponse);
       },
@@ -23,7 +23,7 @@ self.onmessage = (event: MessageEvent<SolverWorkerRequest>) => {
     const unknownCount = plan.courses.filter((c) => state.status[c.id] === 'unknown').length;
     const sc =
       unknownCount > 0 && unknownCount <= 6 && state.terms.length <= 4
-        ? scenarios(plan, state, { mode: 'v17_corrected' })
+        ? scenarios(plan, state, { mode: 'corrected' })
         : null;
     self.postMessage({ type: 'done', main, scenarios: sc } satisfies SolverWorkerResponse);
   } catch (err) {

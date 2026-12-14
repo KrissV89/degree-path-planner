@@ -58,10 +58,10 @@ export function isTermEligible(
   const term = s.terms[termIdx];
   const t = term.t;
   if (c.fixedLevel && t !== c.level) return false;
-  if (mode === 'v16_legacy' || s.enforceWindow === true) {
+  if (mode === 'legacy' || s.enforceWindow === true) {
     if (c.level > t + s.advance || c.level < t - s.lag) return false;
   }
-  if (mode === 'v16_legacy' || s.repeatFirstTermHard === true) {
+  if (mode === 'legacy' || s.repeatFirstTermHard === true) {
     if (s.repeat && s.status[c.id] === 'failed' && termIdx !== 0) return false;
   }
   if (s.professional === 'forbid' && c.professional && t < c.level) return false;
@@ -120,7 +120,7 @@ export function findPriorityViolation(
 ): PriorityViolation | null {
   if (s.priority === false) return null;
 
-  if (mode === 'v16_legacy') {
+  if (mode === 'legacy') {
     for (const a of pending) {
       const ai = assign[a.id];
       if (ai === undefined) continue;

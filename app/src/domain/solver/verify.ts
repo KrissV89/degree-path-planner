@@ -12,7 +12,7 @@ export function verifyScheduleIndependent(
   plan: ProgramPlan,
   s: PlannerState,
   profile: ScheduleProfile,
-  mode: PolicyMode = 'v17_corrected',
+  mode: PolicyMode = 'corrected',
 ): string[] {
   const errors: string[] = [];
   const pending = plan.courses.filter((c) => !isCoursePassed(c, s));

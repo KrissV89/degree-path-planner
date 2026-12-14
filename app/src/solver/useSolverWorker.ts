@@ -46,7 +46,7 @@ export function useSolverWorker() {
             nodes: 0,
             complete: false,
             status: 'source_pending',
-            mode: 'v17_corrected',
+            mode: 'corrected',
           },
           scenarios: null,
         });
@@ -87,7 +87,7 @@ export function useSolverWorker() {
                 nodes: 0,
                 complete: false,
                 status: 'input_invalid',
-                mode: 'v17_corrected',
+                mode: 'corrected',
               },
               scenarios: null,
             });
@@ -113,7 +113,7 @@ export function useSolverWorker() {
               nodes: 0,
               complete: false,
               status: 'input_invalid',
-              mode: 'v17_corrected',
+              mode: 'corrected',
             },
             scenarios: null,
           });
@@ -124,7 +124,7 @@ export function useSolverWorker() {
         setTimeout(() => {
           if (myJob !== jobRef.current) return;
           try {
-            const main = solve(plan, state, { mode: 'v17_corrected' });
+            const main = solve(plan, state, { mode: 'corrected' });
             setOutput({ main, scenarios: null });
           } catch (err) {
             setOutput({
@@ -139,7 +139,7 @@ export function useSolverWorker() {
                 nodes: 0,
                 complete: false,
                 status: 'input_invalid',
-                mode: 'v17_corrected',
+                mode: 'corrected',
               },
               scenarios: null,
             });

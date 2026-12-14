@@ -18,7 +18,7 @@ describe('Adversarial & stress test suite', () => {
     let blocked = 0;
     for (const [id, plan] of Object.entries(planes)) {
       const s = createDefaultState(id, plan);
-      const res = solve(plan, s, { mode: 'v17_corrected', maxNodes: 100_000 });
+      const res = solve(plan, s, { mode: 'corrected', maxNodes: 100_000 });
       if (plan.blocked) {
         blocked++;
         expect(res.status, id).toBe('source_pending');
@@ -28,7 +28,7 @@ describe('Adversarial & stress test suite', () => {
         expect(['optimal', 'feasible_unproven']).toContain(res.status);
         expect(res.profiles.length, id).toBeGreaterThan(0);
         for (const prof of res.profiles.slice(0, 3)) {
-          expect(verifyScheduleIndependent(plan, s, prof, 'v17_corrected'), id).toEqual([]);
+          expect(verifyScheduleIndependent(plan, s, prof, 'corrected'), id).toEqual([]);
         }
       }
     }
@@ -51,10 +51,10 @@ describe('Adversarial & stress test suite', () => {
       else s.status[c.id] = 'pending';
     }
 
-    const res = solve(plan, s, { mode: 'v17_corrected', maxNodes: 200_000 });
+    const res = solve(plan, s, { mode: 'corrected', maxNodes: 200_000 });
     expect(['optimal', 'feasible_unproven', 'incomplete_unproven']).toContain(res.status);
     for (const prof of res.profiles.slice(0, 5)) {
-      expect(verifyScheduleIndependent(plan, s, prof, 'v17_corrected')).toEqual([]);
+      expect(verifyScheduleIndependent(plan, s, prof, 'corrected')).toEqual([]);
     }
   });
 
@@ -74,7 +74,7 @@ describe('Adversarial & stress test suite', () => {
       s.status[dep.req[0]] = 'pending';
       s.pins[dep.id] = 7;
       s.pins[dep.req[0]] = 8;
-      const res = solve(plan, s, { mode: 'v17_corrected' });
+      const res = solve(plan, s, { mode: 'corrected' });
       expect(res.status).toBe('infeasible_under_model');
       expect(res.count).toBe(0);
     }

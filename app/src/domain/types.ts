@@ -69,7 +69,7 @@ export interface PairPreference {
 
 export type ProfessionalPolicy = 'prefer' | 'forbid' | 'any';
 export type LanguageStatus = 'unknown' | 'done' | 'pending';
-export type PolicyMode = 'v17_corrected' | 'v16_legacy';
+export type PolicyMode = 'corrected' | 'legacy';
 
 export interface PlannerState {
   version: number;

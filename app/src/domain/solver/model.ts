@@ -122,7 +122,7 @@ export function prepare(plan: ProgramPlan, s: PlannerState, mode: PolicyMode): P
   if (errors.length > 0) return { ready: false, result };
 
   let ordered: Course[];
-  if (mode === 'v16_legacy') {
+  if (mode === 'legacy') {
     const legacy = orderLegacy(pending, domains);
     if (!legacy) {
       errors.push('Dependencia circular.');

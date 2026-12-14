@@ -19,7 +19,7 @@ Entrada: un plan de estudios (`ProgramPlan`) y el estado del estudiante (`Planne
 1. `model.ts` (`prepare`): calcula qué semestres admite cada materia pendiente, detecta errores evidentes (sin periodo posible, créditos que no caben) y ordena las materias para que un prerrequisito se coloque antes que lo que lo exige. Devuelve un `Model` inmutable o un resultado ya terminado.
 2. `search.ts` (`Search`): recorre las asignaciones materia por materia con retroceso. Para cada materia prueba los semestres más cercanos a su nivel primero. Poda con `forwardCheckOk`: si alguna materia posterior ya no tiene ningún semestre posible, corta la rama. En cada hoja valida prerrequisitos y prioridades y guarda un perfil por distribución de cargas.
 3. `board.ts` (`Board`): el tablero mutable de la búsqueda: carga por semestre, rango de niveles, asignaciones y deshacer. Es lo único que cambia durante la búsqueda.
-4. `fallback.ts` (`FirstFeasibleSearch`): solo en `v17_corrected` y si el presupuesto se agotó sin ningún plan, intenta hasta 50 000 nodos por un primer plan factible. Nunca afirma que sea óptimo.
+4. `fallback.ts` (`FirstFeasibleSearch`): solo en `corrected` y si el presupuesto se agotó sin ningún plan, intenta hasta 50 000 nodos por un primer plan factible. Nunca afirma que sea óptimo.
 5. `profile.ts`: construye cada `ScheduleProfile` y define el orden lexicográfico de perfiles (`compareLex`, `sortProfiles`).
 6. `solve.ts`: une los pasos y decide el `status` final.
 7. `scenarios.ts`: si hay hasta 10 materias «sin saber», resuelve las 2ⁿ combinaciones de aprobadas.
@@ -27,8 +27,8 @@ Entrada: un plan de estudios (`ProgramPlan`) y el estado del estudiante (`Planne
 
 ## Modos
 
-- `v17_corrected` (por defecto): con poda forward-checking y pasada de respaldo.
-- `v16_legacy`: orden y reglas del motor anterior, para comparar paridad.
+- `corrected` (por defecto): con poda forward-checking y pasada de respaldo.
+- `legacy`: orden y reglas del motor anterior, para comparar paridad.
 
 ## Cómo cambiar algo
 
@@ -43,4 +43,4 @@ Entrada: un plan de estudios (`ProgramPlan`) y el estado del estudiante (`Planne
 
 ## Pruebas
 
-`tests/solver-v17-oracle.test.ts` (132 casos más 50 aleatorios, con verificador independiente), `solver-v16-parity.test.ts` y `stress-adversarial.test.ts`. Al partir `solver.ts` en esta carpeta se comparó el resultado viejo y el nuevo en 468 combinaciones (26 mallas, 2 modos, 3 presupuestos, 3 niveles de avance) y el JSON fue idéntico. Esa comparación no quedó como prueba permanente.
+`tests/solver-oracle.test.ts` (132 casos más 50 aleatorios, con verificador independiente), `solver-legacy-parity.test.ts` y `stress-adversarial.test.ts`. Al partir `solver.ts` en esta carpeta se comparó el resultado viejo y el nuevo en 468 combinaciones (26 mallas, 2 modos, 3 presupuestos, 3 niveles de avance) y el JSON fue idéntico. Esa comparación no quedó como prueba permanente.

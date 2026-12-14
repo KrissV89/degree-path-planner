@@ -14,5 +14,5 @@
   - Separación de la regla reglamentaria de 3 niveles consecutivos (`span = 3`, art. 51.d) respecto al filtro opcional de ventana `lag`/`advance`.
   - Prioridad reglamentaria factible con desplazamiento por capacidad para materias reprobadas/atrasadas (art. 51).
   - Distinción de escenarios con carga ordinaria vs. sobrecarga sujeta a autorización académica (arts. 51, 52, 65–68).
-- Explorador curricular 2D accesible (trayectoria histórica + plan futuro V13, editor manual transaccional V11 compartido con el dominio) y vista 3D opcional bajo demanda (`ThreeDependencyView.tsx`) con cámara ortográfica y respaldo a 2D.
+- Explorador curricular 2D accesible (trayectoria histórica y plan futuro, editor manual transaccional compartido con el dominio) y vista 3D opcional bajo demanda (`ThreeDependencyView.tsx`) con cámara ortográfica y respaldo a 2D.
 - Documentación pública de arquitectura, modelo matemático, datos/fuentes y despliegue en Cloudflare Pages.

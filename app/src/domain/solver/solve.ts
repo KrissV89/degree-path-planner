@@ -27,7 +27,7 @@ export function solve(
   s: PlannerState,
   options: SolveOptions = {},
 ): SolveResult {
-  const mode: PolicyMode = options.mode ?? 'v17_corrected';
+  const mode: PolicyMode = options.mode ?? 'corrected';
   const prepared = prepare(plan, s, mode);
   if (!prepared.ready) return prepared.result;
 
@@ -35,7 +35,7 @@ export function solve(
   const search = new Search(model, result, options.maxNodes ?? DEFAULT_MAX_NODES, options.onProgress);
   search.run();
 
-  if (mode === 'v17_corrected' && !result.complete && search.profiles.size === 0) {
+  if (mode === 'corrected' && !result.complete && search.profiles.size === 0) {
     new FirstFeasibleSearch(model, result, search.profiles).run();
   }
 

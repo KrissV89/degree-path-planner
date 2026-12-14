@@ -159,10 +159,10 @@ function mulberry32(seed: number) {
   };
 }
 
-describe('V17 corrected solver vs independent Cartesian oracle and V9 blockers', () => {
-  it('resolves V9 blocker #1 (lag filter vs 3-consecutive-level span) and reproduces in legacy mode', () => {
+describe('corrected solver vs independent Cartesian oracle and former blockers', () => {
+  it('accepts plans the legacy lag filter rejected (3-consecutive-level span) and reproduces in legacy mode', () => {
     const plan: ProgramPlan = {
-      name: 'Fixture V9-1',
+      name: 'Fixture lag filter',
       version: '1',
       n: 3,
       cover: 6,
@@ -182,18 +182,18 @@ describe('V17 corrected solver vs independent Cartesian oracle and V9 blockers',
       priority: true,
     };
 
-    const legacy = solve(plan, s, { mode: 'v16_legacy' });
+    const legacy = solve(plan, s, { mode: 'legacy' });
     expect(legacy.count).toBe(0);
 
-    const v17 = solve(plan, s, { mode: 'v17_corrected' });
-    expect(v17.status).toBe('optimal');
-    expect(v17.count).toBe(1);
-    expect(verifyScheduleIndependent(plan, s, v17.profiles[0], 'v17_corrected')).toEqual([]);
+    const corrected = solve(plan, s, { mode: 'corrected' });
+    expect(corrected.status).toBe('optimal');
+    expect(corrected.count).toBe(1);
+    expect(verifyScheduleIndependent(plan, s, corrected.profiles[0], 'corrected')).toEqual([]);
   });
 
-  it('resolves V9 blocker #2 (failed courses split across terms + capacity displacement priority)', () => {
+  it('handles failed courses split across terms with capacity displacement priority', () => {
     const plan: ProgramPlan = {
-      name: 'Fixture V9-2',
+      name: 'Fixture failed courses',
       version: '1',
       n: 3,
       cover: 3,
@@ -214,10 +214,10 @@ describe('V17 corrected solver vs independent Cartesian oracle and V9 blockers',
       priority: true,
     };
 
-    expect(solve(plan, s, { mode: 'v16_legacy' }).count).toBe(0);
-    const v17 = solve(plan, s, { mode: 'v17_corrected' });
-    expect(v17.status).toBe('optimal');
-    expect(v17.count).toBe(2);
+    expect(solve(plan, s, { mode: 'legacy' }).count).toBe(0);
+    const corrected = solve(plan, s, { mode: 'corrected' });
+    expect(corrected.status).toBe('optimal');
+    expect(corrected.count).toBe(2);
 
     const capPlan: ProgramPlan = {
       name: 'Fixture Cap',
@@ -240,7 +240,7 @@ describe('V17 corrected solver vs independent Cartesian oracle and V9 blockers',
       status: { F1: 'failed', F2: 'failed', N1: 'pending' },
       priority: true,
     };
-    const capRes = solve(capPlan, capState, { mode: 'v17_corrected' });
+    const capRes = solve(capPlan, capState, { mode: 'corrected' });
     expect(capRes.status).toBe('optimal');
     expect(capRes.count).toBe(4);
     expect(capRes.profiles[0].loads).toEqual([6, 4]);
@@ -280,7 +280,7 @@ describe('V17 corrected solver vs independent Cartesian oracle and V9 blockers',
       { t: 1, cover: 6, max: 6, price: 100 },
       { t: 2, cover: 6, max: 6, price: 100 },
     ];
-    const res = solve(astPlan, s, { mode: 'v17_corrected' });
+    const res = solve(astPlan, s, { mode: 'corrected' });
     const expected = oracleEnumerateV17(astPlan, s);
     expect(res.count).toBe(expected.count);
 
@@ -297,12 +297,12 @@ describe('V17 corrected solver vs independent Cartesian oracle and V9 blockers',
       ],
     };
     const orS = createDefaultState('or', orCyclePlan);
-    const orRes = solve(orCyclePlan, orS, { mode: 'v17_corrected' });
+    const orRes = solve(orCyclePlan, orS, { mode: 'corrected' });
     expect(orRes.status).toBe('optimal');
     expect(orRes.profiles[0].assign).toEqual({ Z: 1, X: 2, Y: 3 });
 
     const truncated = solve(planes.datos, createDefaultState('datos', planes.datos), {
-      mode: 'v17_corrected',
+      mode: 'corrected',
       maxNodes: 5,
     });
     expect(truncated.complete).toBe(false);
@@ -341,7 +341,7 @@ describe('V17 corrected solver vs independent Cartesian oracle and V9 blockers',
           notes: {},
           language: 'unknown',
         };
-        const actual = solve(p, s, { mode: 'v17_corrected' });
+        const actual = solve(p, s, { mode: 'corrected' });
         const expected = oracleEnumerateV17(p, s);
         expect(actual.complete).toBe(true);
         expect(actual.count).toBe(expected.count);
@@ -361,7 +361,7 @@ describe('V17 corrected solver vs independent Cartesian oracle and V9 blockers',
             : null,
         ).toEqual(expected.best);
         if (b) {
-          expect(verifyScheduleIndependent(p, s, b, 'v17_corrected')).toEqual([]);
+          expect(verifyScheduleIndependent(p, s, b, 'corrected')).toEqual([]);
         }
         cases++;
       }
@@ -430,7 +430,7 @@ describe('V17 corrected solver vs independent Cartesian oracle and V9 blockers',
         language: 'unknown',
       };
 
-      const actual = solve(plan, s, { mode: 'v17_corrected' });
+      const actual = solve(plan, s, { mode: 'corrected' });
       const expected = oracleEnumerateV17(plan, s);
       expect(actual.complete, `seed case ${idx}`).toBe(true);
       expect(actual.count, `seed case ${idx}`).toBe(expected.count);
@@ -451,7 +451,7 @@ describe('V17 corrected solver vs independent Cartesian oracle and V9 blockers',
         `seed case ${idx}`,
       ).toEqual(expected.best);
       if (b) {
-        expect(verifyScheduleIndependent(plan, s, b, 'v17_corrected')).toEqual([]);
+        expect(verifyScheduleIndependent(plan, s, b, 'corrected')).toEqual([]);
       }
     }
   });
@@ -472,10 +472,10 @@ describe('V17 corrected solver vs independent Cartesian oracle and V9 blockers',
         max: plan.cover + (id === 'doble_programa' ? 6 : 4),
         price: plan.price,
       }));
-      const res = solve(plan, s, { mode: 'v17_corrected', maxNodes: 250_000 });
+      const res = solve(plan, s, { mode: 'corrected', maxNodes: 250_000 });
       expect(['optimal', 'feasible_unproven', 'incomplete_unproven']).toContain(res.status);
       for (const prof of res.profiles.slice(0, 3)) {
-        expect(verifyScheduleIndependent(plan, s, prof, 'v17_corrected'), id).toEqual([]);
+        expect(verifyScheduleIndependent(plan, s, prof, 'corrected'), id).toEqual([]);
       }
     }
     expect(enabled).toBe(22);

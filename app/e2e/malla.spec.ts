@@ -8,8 +8,8 @@ const HERE = path.dirname(fileURLToPath(import.meta.url));
 const QR_ORIGINAL_PATH = path.resolve(HERE, '../src/assets/donacion-20000.png');
 const EVIDENCE_DIR = path.resolve(HERE, '../test-results/capturas');
 
-test.describe('Malla React E2E (V16 parity + V17 solver)', () => {
-  test('legal gating, sources dialog, dual program notice/joint, custom JSON import, full workflow, support V16, explorer V13, editor V11, 3D view, 4 widths & dark mode', async ({
+test.describe('Malla React E2E', () => {
+  test('legal gating, sources dialog, dual program notice/joint, custom JSON import, full workflow, support, explorer, manual editor, 3D view, 4 widths & dark mode', async ({
     page,
   }) => {
     mkdirSync(EVIDENCE_DIR, { recursive: true });

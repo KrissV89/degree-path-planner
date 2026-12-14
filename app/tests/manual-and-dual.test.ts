@@ -71,7 +71,7 @@ describe('Manual plan validator, dual preview and storage contracts', () => {
         }
       }
     }
-    expect(valid).toBe(solve(plan, s, { mode: 'v17_corrected' }).count);
+    expect(valid).toBe(solve(plan, s, { mode: 'corrected' }).count);
   });
 
   it('preserves dual preview directional tariffs, slot separation, and confirmed-only dual fixture solver', () => {

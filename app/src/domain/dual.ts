@@ -210,7 +210,7 @@ export function solveConfirmedDualFixture(
     status,
   };
 
-  const solveResult = solve(dualPlan, state, { mode: 'v17_corrected' });
+  const solveResult = solve(dualPlan, state, { mode: 'corrected' });
   const best = solveResult.profiles[0];
   let originDoneTerm: number | null = null;
   let switchedToTargetRate = false;

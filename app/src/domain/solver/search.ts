@@ -86,7 +86,7 @@ export class Search {
       this.recordLeaf(penalty, early, delay);
       return;
     }
-    if (model.mode === 'v17_corrected' && !this.forwardCheckOk(k)) return;
+    if (model.mode === 'corrected' && !this.forwardCheckOk(k)) return;
 
     const c = model.ordered[k];
     const { terms, state } = model;

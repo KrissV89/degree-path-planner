@@ -18,7 +18,7 @@ export function evaluateManualPlan(
   courses: Course[],
   s: PlannerState,
   assign: Record<string, number>,
-  mode: PolicyMode = 'v17_corrected',
+  mode: PolicyMode = 'corrected',
 ): ManualValidationResult {
   const terms = s.terms;
   const pending = courses.filter((c) => !isCoursePassed(c, s));

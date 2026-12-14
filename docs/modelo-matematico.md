@@ -27,7 +27,7 @@ $$\underline{E} = \max\left(0, \sum_{i \in P} c_i - \sum_{k=1}^n B_k\right)$$
 1. **Capacidad por periodo:** $L_k \le M_k$ para todo $k$.
 2. **Rango curricular por periodo (art. 51.d, Reglamento de Estudiantes julio de 2026):** para todo periodo $k$ con al menos una materia asignada ($S_k \neq \emptyset$),
    $$\max_{i \in S_k} \ell_i - \min_{i \in S_k} \ell_i + 1 \le \text{span} \quad (\text{por defecto } \text{span} = 3).$$
-   En el modo vigente (`v17_corrected`), el filtro rígido de distancia al número de semestre real (`[t - lag, t + advance]`) está **desactivado por defecto** (`enforceWindow: false`) para no rechazar planes válidos que cumplen los 3 niveles consecutivos (resolución del Contraejemplo 1 de la auditoría previa).
+   En el modo vigente (`corrected`), el filtro rígido de distancia al número de semestre real (`[t - lag, t + advance]`) está **desactivado por defecto** (`enforceWindow: false`) para no rechazar planes válidos que cumplen los 3 niveles consecutivos (resolución del Contraejemplo 1 de la auditoría previa).
 3. **Prerrequisitos (`ReqExpr`):** cada nodo del AST (`course`, `and`, `or`) exige que el curso requerido quede asignado en un periodo estrictamente anterior ($a < k$, o $-1$ si ya fue aprobado).
 4. **Correquisitos:** todo $r \in \text{Core}_i$ debe quedar asignado en $a \le k$.
 5. **Restricciones específicas y pines:** `fixedLevel`, `professional === 'forbid'` ($\ell_i \le t_k$ si es electiva profesional), `project` (`INV9732` en su nivel) y `pins[i] = t_k`.
@@ -54,12 +54,12 @@ Cuando se alcanza el límite de 2.000.000 de nodos, el motor devuelve `feasible_
 
 | Concepto / Regla | Símbolo en código | Prueba que lo verifica | Fuente / Naturaleza |
 |---|---|---|---|
-| Cargas, extras y costo $C$ | `solve`, `evaluateManualPlan` (`solver/`, `manualPlan.ts`) | `solver-v16-parity.test.ts`, `manual-and-dual.test.ts` | Modelo marginal · Tesorería 2027 (`tarifas_2027.json`) |
-| AST `ReqExpr` y ciclos OR | `courseReqAst`, `orderPendingCourses` (`requirements.ts`) | `solver-v17-oracle.test.ts` | Mallas curriculares (`planes.json`) |
-| Regla de 3 niveles consecutivos (sin `lag` rígido) | `isTermEligible` (`policy.ts`) | `solver-v17-oracle.test.ts` (V9 #1) | Reglamento julio 2026, art. 51.d |
-| Prioridad factible de reprobadas/atrasadas | `findPriorityViolation` (`policy.ts`) | `solver-v17-oracle.test.ts` (V9 #2 + desplazamiento) | Reglamento julio 2026, art. 51 (política conservadora) |
-| Sobrecarga sujeta a autorización | `computeProfileMetadata` (`policy.ts`) | `solver-v17-oracle.test.ts`, `stress-adversarial.test.ts` | Reglamento julio 2026, arts. 51, 52, 65–68 |
-| Estados de búsqueda y poda exacta | `solve` (`solver/`) | `solver-v17-oracle.test.ts` (84 + 50 casos semilla) | Guardarraíl computacional |
+| Cargas, extras y costo $C$ | `solve`, `evaluateManualPlan` (`solver/`, `manualPlan.ts`) | `solver-legacy-parity.test.ts`, `manual-and-dual.test.ts` | Modelo marginal · Tesorería 2027 (`tarifas_2027.json`) |
+| AST `ReqExpr` y ciclos OR | `courseReqAst`, `orderPendingCourses` (`requirements.ts`) | `solver-oracle.test.ts` | Mallas curriculares (`planes.json`) |
+| Regla de 3 niveles consecutivos (sin `lag` rígido) | `isTermEligible` (`policy.ts`) | `solver-oracle.test.ts` (plan que el filtro anterior rechazaba) | Reglamento julio 2026, art. 51.d |
+| Prioridad factible de reprobadas/atrasadas | `findPriorityViolation` (`policy.ts`) | `solver-oracle.test.ts` (materias perdidas repartidas + desplazamiento) | Reglamento julio 2026, art. 51 (política conservadora) |
+| Sobrecarga sujeta a autorización | `computeProfileMetadata` (`policy.ts`) | `solver-oracle.test.ts`, `stress-adversarial.test.ts` | Reglamento julio 2026, arts. 51, 52, 65–68 |
+| Estados de búsqueda y poda exacta | `solve` (`solver/`) | `solver-oracle.test.ts` (casos curriculares + 50 aleatorios con semilla) | Guardarraíl computacional |
 | Doble programa y tarifa especial | `summarize`, `solveConfirmedDualFixture` (`dual.ts`) | `manual-and-dual.test.ts` | Admisiones + Disposiciones financieras cap. III 3.1 + Tesorería 2027 |
 
 ## 6. Ejemplos numéricos verificables a mano
@@ -70,7 +70,7 @@ Supón un plan con cupo incluido $B_1 = B_2 = 17$ CR, máximo $M_1 = M_2 = 21$ C
 - **Distribución B:** $L_1 = 18$, $L_2 = 18 \Rightarrow E_1 = 1, E_2 = 1 \Rightarrow \sum E_k = 2$, $C = \$2.039.200$ COP, pero menor pico ($\max E_k = 1 < 2$) y menor $E_1 = 1 < 2$, por lo que gana en el desempate lexicográfico.
 - **Piso teórico:** $\underline{E} = \max(0, 36 - 34) = 2$ CR (alcanzado).
 
-### Ejemplo 2: bloqueo por prerrequisito y resolución de los contraejemplos V9
+### Ejemplo 2: bloqueo por prerrequisito y los dos casos que el motor anterior resolvía mal
 1. **Prerrequisito:** si `B` (3 CR) requiere `A` (3 CR), `A` y `B` no pueden cursarse en el mismo periodo $t_1$; `evaluateManualPlan` rechaza `{ A: 1, B: 1 }` indicando que `B` requiere cursar antes `A`.
-2. **Contraejemplo V9 #1:** estudiante en 5.º semestre ($t_1 = 5$) con dos materias pendientes de nivel 1 y 2 (3 CR cada una) y cupo 6. Su rango es $2 - 1 + 1 = 2 \le 3$ (cumple art. 51.d). El modo `v16_legacy` devolvía 0 planes por `lag = 2` ($1 < 5 - 2$); `v17_corrected` devuelve 1 plan válido.
-3. **Contraejemplo V9 #2:** dos materias reprobadas de 3 CR en dos periodos de máximo 3 CR cada uno ($t_1=2, t_2=3$). El modo `v16_legacy` exigía ambas en el primer periodo (`repeat = true`), devolviendo 0 planes; `v17_corrected` permite distribuir una en cada periodo (`count = 2`) porque al evaluar prioridad en $t_1$, ya está ocupado por otra materia reprobada de 3 CR y no cabe una segunda.
+2. **Caso 1, filtro de ventana:** estudiante en 5.º semestre ($t_1 = 5$) con dos materias pendientes de nivel 1 y 2 (3 CR cada una) y cupo 6. Su rango es $2 - 1 + 1 = 2 \le 3$ (cumple art. 51.d). El modo `legacy` devolvía 0 planes por `lag = 2` ($1 < 5 - 2$); `corrected` devuelve 1 plan válido.
+3. **Caso 2, materias perdidas repartidas:** dos materias reprobadas de 3 CR en dos periodos de máximo 3 CR cada uno ($t_1=2, t_2=3$). El modo `legacy` exigía ambas en el primer periodo (`repeat = true`), devolviendo 0 planes; `corrected` permite distribuir una en cada periodo (`count = 2`) porque al evaluar prioridad en $t_1$, ya está ocupado por otra materia reprobada de 3 CR y no cabe una segunda.

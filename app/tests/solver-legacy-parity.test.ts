@@ -107,7 +107,7 @@ function oracleV16(plan: ProgramPlan, s: PlannerState) {
   return { best, count };
 }
 
-describe('V16 solver parity against independent 132-case oracle', () => {
+describe('legacy solver parity against independent 132-case oracle', () => {
   it('matches count and 8-component lexicographic objective on all 132 curriculum cases', () => {
     let cases = 0;
     for (const p of Object.values(planes)) {
@@ -141,7 +141,7 @@ describe('V16 solver parity against independent 132-case oracle', () => {
           repeatFirstTermHard: true,
         };
 
-        const actual = solve(p, s, { mode: 'v16_legacy' });
+        const actual = solve(p, s, { mode: 'legacy' });
         const expected = oracleV16(p, s);
         const b = actual.profiles[0];
 
