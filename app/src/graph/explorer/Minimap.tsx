@@ -1,15 +1,10 @@
 import { forwardRef } from 'react';
 import type { ExplorerCourse, ExplorerLayout } from '../layout';
+import type { Camera } from './useCamera';
 
 const MAP_W = 180;
 const MAP_H = 100;
 const MAP_INSET = { w: 170, h: 90 };
-
-export interface Camera {
-  x: number;
-  y: number;
-  k: number;
-}
 
 const clamp = (v: number, min: number, max: number) => Math.max(min, Math.min(max, v));
 

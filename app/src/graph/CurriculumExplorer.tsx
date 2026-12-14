@@ -1,5 +1,4 @@
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { evaluateManualPlan } from '../domain/manualPlan';
 import type { Course, PlannerState, ScheduleProfile } from '../domain/types';
 import { formatCop, normalizeText } from '../config/publication';
 import { buildExplorerLayout, dependencyClosure, statusLabel } from './layout';
@@ -7,6 +6,9 @@ import { EdgeLayer } from './explorer/EdgeLayer';
 import { ExplorerLegend } from './explorer/ExplorerLegend';
 import { InspectPanel } from './explorer/InspectPanel';
 import { Minimap, minimapFit } from './explorer/Minimap';
+import { useCamera } from './explorer/useCamera';
+import { useMoveEditor } from './explorer/useMoveEditor';
+import { useFullscreen } from './explorer/useFullscreen';
 
 const ThreeDependencyView = lazy(() => import('./ThreeDependencyView'));
 
@@ -17,14 +19,6 @@ interface CurriculumExplorerProps {
   currentProfile: ScheduleProfile;
   onManualChange: (nextProfile: ScheduleProfile, modified: boolean) => void;
 }
-
-interface FeedbackState {
-  message: string;
-  kind: 'info' | 'warn' | 'bad';
-  pendingProfile?: ScheduleProfile;
-}
-
-const clamp = (v: number, min: number, max: number) => Math.max(min, Math.min(max, v));
 
 export function CurriculumExplorer({
   courses,
@@ -42,17 +36,10 @@ export function CurriculumExplorer({
   const [showApproved, setShowApproved] = useState(true);
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [editing, setEditing] = useState(false);
-  const [undoStack, setUndoStack] = useState<ScheduleProfile[]>([]);
-  const [feedback, setFeedback] = useState<FeedbackState | null>(null);
-  const [expanded, setExpanded] = useState(false);
   const [use3D, setUse3D] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const [moveTargetTerm, setMoveTargetTerm] = useState<number>(state.terms[0]?.t ?? 1);
   const [srStatus, setSrStatus] = useState('');
-
-  const [camera, setCamera] = useState({ x: 12, y: 12, k: 0.9 });
-  const cameraRef = useRef(camera);
-  cameraRef.current = camera;
 
   const [dragState, setDragState] = useState<{
     id: string;
@@ -69,21 +56,9 @@ export function CurriculumExplorer({
   const pointersRef = useRef(new Map<number, { x: number; y: number }>());
   const lastGestureRef = useRef<{ x: number; y: number; d: number } | null>(null);
   const pannedRef = useRef(false);
-  const firstFitRef = useRef(true);
-  const prevSizeRef = useRef<{ w: number; h: number } | null>(null);
 
-  const isModified = useMemo(
-    () =>
-      Object.keys(originalProfile.assign).some(
-        (id) => currentProfile.assign[id] !== originalProfile.assign[id],
-      ),
-    [originalProfile, currentProfile],
-  );
-
-  // Reset local editor history when the underlying solver baseline changes.
+  // New solver baseline: drop the selection (the editor hook resets its own history).
   useEffect(() => {
-    setUndoStack([]);
-    setFeedback(null);
     setSelectedId(null);
   }, [originalProfile]);
 
@@ -104,225 +79,23 @@ export function CurriculumExplorer({
 
   const selectedCourse = selectedId ? courseById.get(selectedId) ?? null : null;
 
+  const { expanded, toggleFullscreen, collapseOverlay } = useFullscreen(rootRef, fullBtnRef);
+  const { feedback, setFeedback, isModified, undoStack, proposeMove, applyProfile, undo, restoreOriginal } =
+    useMoveEditor({ courses, state, courseById, editing, originalProfile, currentProfile, onManualChange });
+  const { camera, setCamera, cameraRef, fitView, zoomAt, centerNode, ensureVisible } = useCamera({
+    viewportRef,
+    layout,
+    use3D,
+    showApproved,
+    originalProfile,
+  });
+
   useEffect(() => {
     if (selectedCourse && !selectedCourse.approved && selectedCourse.term !== undefined) {
       setMoveTargetTerm(selectedCourse.term);
     }
   }, [selectedCourse]);
 
-  const fitView = useCallback(() => {
-    const vp = viewportRef.current;
-    if (!vp || !vp.clientWidth || !vp.clientHeight) return;
-    const k = clamp(
-      Math.min((vp.clientWidth - 30) / layout.width, (vp.clientHeight - 28) / layout.height),
-      0.12,
-      1,
-    );
-    setCamera({
-      k,
-      x: (vp.clientWidth - layout.width * k) / 2,
-      y: (vp.clientHeight - layout.height * k) / 2,
-    });
-  }, [layout.width, layout.height]);
-
-  const initialView = useCallback(() => {
-    const vp = viewportRef.current;
-    if (!vp || !vp.clientWidth || !vp.clientHeight) return;
-    if (vp.clientWidth <= 650) {
-      const k = 0.78;
-      const firstPlanned = layout.columns.find((col) => !col.approved) ?? layout.columns[0];
-      setCamera({
-        k,
-        x: firstPlanned ? Math.round(16 - firstPlanned.x * k) : 12,
-        y: 12,
-      });
-      return;
-    }
-    const k = clamp(
-      Math.min((vp.clientWidth - 30) / layout.width, (vp.clientHeight - 28) / layout.height),
-      0.12,
-      1,
-    );
-    if (k < 0.85) {
-      setCamera({ k: 0.85, x: 12, y: 12 });
-    } else {
-      setCamera({
-        k,
-        x: (vp.clientWidth - layout.width * k) / 2,
-        y: (vp.clientHeight - layout.height * k) / 2,
-      });
-    }
-  }, [layout.width, layout.height, layout.columns]);
-
-  const didMountViewRef = useRef(false);
-  useEffect(() => {
-    if (!didMountViewRef.current) {
-      didMountViewRef.current = true;
-      return;
-    }
-    if (!use3D) {
-      initialView();
-    }
-  }, [showApproved, originalProfile, use3D, initialView]);
-
-  useEffect(() => {
-    if (use3D) {
-      firstFitRef.current = true;
-      prevSizeRef.current = null;
-      return;
-    }
-    const vp = viewportRef.current;
-    if (!vp) return;
-    const ro = new ResizeObserver(() => {
-      const now = { w: vp.clientWidth, h: vp.clientHeight };
-      if (!now.w || !now.h) return;
-      if (firstFitRef.current) {
-        firstFitRef.current = false;
-        initialView();
-      } else if (prevSizeRef.current) {
-        setCamera((prev) => ({
-          ...prev,
-          x: prev.x + (now.w - prevSizeRef.current!.w) / 2,
-          y: prev.y + (now.h - prevSizeRef.current!.h) / 2,
-        }));
-      }
-      prevSizeRef.current = now;
-    });
-    ro.observe(vp);
-    return () => ro.disconnect();
-  }, [initialView, use3D]);
-
-  const zoomAt = useCallback((factor: number, cx?: number, cy?: number) => {
-    const vp = viewportRef.current;
-    const x = cx ?? (vp ? vp.clientWidth / 2 : 300);
-    const y = cy ?? (vp ? vp.clientHeight / 2 : 200);
-    setCamera((prev) => {
-      const k = clamp(prev.k * factor, 0.12, 2.5);
-      return {
-        k,
-        x: x - ((x - prev.x) * k) / prev.k,
-        y: y - ((y - prev.y) * k) / prev.k,
-      };
-    });
-  }, []);
-
-  useEffect(() => {
-    if (use3D) return;
-    const vp = viewportRef.current;
-    if (!vp) return;
-    const handleWheel = (e: WheelEvent) => {
-      e.preventDefault();
-      const r = vp.getBoundingClientRect();
-      zoomAt(
-        Math.exp(-clamp(e.deltaY, -100, 100) * 0.004),
-        e.clientX - r.left,
-        e.clientY - r.top,
-      );
-    };
-    vp.addEventListener('wheel', handleWheel, { passive: false });
-    return () => vp.removeEventListener('wheel', handleWheel);
-  }, [use3D, zoomAt]);
-
-  const centerNode = useCallback(
-    (id: string) => {
-      const vp = viewportRef.current;
-      const pos = layout.canonicalPositions.get(id);
-      if (!vp || !pos) return;
-      setCamera((prev) => {
-        const k = Math.max(prev.k, 0.85);
-        return {
-          k,
-          x: vp.clientWidth / 2 - (pos.x + layout.nodeW / 2) * k,
-          y: vp.clientHeight / 2 - (pos.y + layout.nodeH / 2) * k,
-        };
-      });
-    },
-    [layout],
-  );
-
-  const ensureVisible = useCallback(
-    (id: string) => {
-      const vp = viewportRef.current;
-      const pos = layout.canonicalPositions.get(id);
-      if (!vp || !pos) return;
-      const cam = cameraRef.current;
-      const x = pos.x * cam.k + cam.x;
-      const y = pos.y * cam.k + cam.y;
-      if (
-        x < 0 ||
-        y < 0 ||
-        x + layout.nodeW * cam.k > vp.clientWidth ||
-        y + layout.nodeH * cam.k > vp.clientHeight
-      ) {
-        centerNode(id);
-      }
-    },
-    [layout, centerNode],
-  );
-
-  const applyProfile = useCallback(
-    (next: ScheduleProfile) => {
-      setUndoStack((prev) => [...prev, currentProfile]);
-      onManualChange(next, true);
-      const worse = next.extra > originalProfile.extra || next.cost > originalProfile.cost;
-      setFeedback({
-        kind: worse ? 'warn' : 'info',
-        message: worse
-          ? `Cambio aplicado. ${
-              next.extra > originalProfile.extra
-                ? `Tienes ${next.extra - originalProfile.extra} extracrédito(s) más que en el plan original. `
-                : ''
-            }${
-              next.cost > originalProfile.cost
-                ? `Pagarías ${formatCop(next.cost - originalProfile.cost)} más.`
-                : ''
-            }`
-          : 'Cambio aplicado.',
-      });
-    },
-    [currentProfile, originalProfile, onManualChange],
-  );
-
-  const proposeMove = useCallback(
-    (courseId: string, targetTerm: number) => {
-      const course = courseById.get(courseId);
-      if (!editing || !course || course.approved || !state.terms.some((t) => t.t === targetTerm)) {
-        return;
-      }
-      if (currentProfile.assign[courseId] === targetTerm) {
-        setFeedback({ kind: 'info', message: 'La materia ya está en ese semestre.' });
-        return;
-      }
-      const validation = evaluateManualPlan(courses, state, {
-        ...currentProfile.assign,
-        [courseId]: targetTerm,
-      });
-      if (validation.errors.length > 0) {
-        setFeedback({
-          kind: 'bad',
-          message: `No se puede mover. ${validation.errors.join(' ')}`,
-        });
-        return;
-      }
-      const p = validation.profile;
-      if (p.extra > currentProfile.extra || p.cost > currentProfile.cost) {
-        setFeedback({
-          kind: 'warn',
-          pendingProfile: p,
-          message: `Este cambio ${
-            p.extra > currentProfile.extra
-              ? `añade ${p.extra - currentProfile.extra} extracrédito(s). `
-              : ''
-          }Costo adicional del plan: ${formatCop(p.cost)} (${
-            p.cost >= currentProfile.cost ? '+' : '−'
-          }${formatCop(Math.abs(p.cost - currentProfile.cost))}). Ya no conserva necesariamente el mínimo original.`,
-        });
-        return;
-      }
-      applyProfile(p);
-    },
-    [editing, courseById, state, currentProfile, courses, applyProfile],
-  );
 
   const targetTermAt = useCallback(
     (clientX: number, clientY: number): number | null => {
@@ -345,45 +118,6 @@ export function CurriculumExplorer({
     },
     [layout],
   );
-
-  // Fullscreen management with CSS overlay fallback
-  useEffect(() => {
-    const onFsChange = () => {
-      const sec = rootRef.current;
-      if (!sec) return;
-      if (document.fullscreenElement === sec) {
-        setExpanded(true);
-      } else if (!sec.classList.contains('ex-overlay')) {
-        setExpanded(false);
-      }
-    };
-    document.addEventListener('fullscreenchange', onFsChange);
-    return () => document.removeEventListener('fullscreenchange', onFsChange);
-  }, []);
-
-  const toggleFullscreen = async () => {
-    const sec = rootRef.current;
-    if (!sec) return;
-    if (expanded) {
-      if (document.fullscreenElement === sec) {
-        await document.exitFullscreen();
-      } else {
-        sec.classList.remove('ex-overlay');
-        setExpanded(false);
-      }
-      fullBtnRef.current?.focus({ preventScroll: true });
-      return;
-    }
-    try {
-      if (!sec.requestFullscreen) throw new Error('no-fs');
-      await sec.requestFullscreen();
-      setExpanded(true);
-    } catch {
-      sec.classList.add('ex-overlay');
-      setExpanded(true);
-    }
-    fullBtnRef.current?.focus({ preventScroll: true });
-  };
 
   // Highlight closures
   const { upSet, downSet, relatedSet } = useMemo(() => {
@@ -477,10 +211,7 @@ export function CurriculumExplorer({
       ref={rootRef}
       className={`panel dependency explorer${editing ? ' ex-editing' : ''}${expanded ? ' ex-expanded' : ''}`}
       onKeyDown={(e) => {
-        if (e.key === 'Escape' && expanded && rootRef.current?.classList.contains('ex-overlay')) {
-          rootRef.current.classList.remove('ex-overlay');
-          setExpanded(false);
-        }
+        if (e.key === 'Escape') collapseOverlay();
       }}
     >
       <div className="ex-heading">
@@ -572,13 +303,7 @@ export function CurriculumExplorer({
           type="button"
           className="ex-undo"
           hidden={!editing || undoStack.length === 0}
-          onClick={() => {
-            if (undoStack.length === 0) return;
-            const prev = undoStack[undoStack.length - 1];
-            setUndoStack((s) => s.slice(0, -1));
-            onManualChange(prev, Object.keys(originalProfile.assign).some((id) => prev.assign[id] !== originalProfile.assign[id]));
-            setFeedback({ kind: 'info', message: 'Último cambio deshecho.' });
-          }}
+          onClick={undo}
         >
           Deshacer
         </button>
@@ -587,11 +312,7 @@ export function CurriculumExplorer({
           type="button"
           className="ex-reset"
           hidden={!isModified}
-          onClick={() => {
-            setUndoStack([]);
-            onManualChange(originalProfile, false);
-            setFeedback({ kind: 'info', message: 'Plan original restaurado.' });
-          }}
+          onClick={restoreOriginal}
         >
           Restaurar plan original
         </button>
