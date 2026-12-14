@@ -1,14 +1,18 @@
-import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import type { Course, PlannerState, ScheduleProfile } from '../domain/types';
-import { formatCop, normalizeText } from '../config/publication';
-import { buildExplorerLayout, dependencyClosure, statusLabel } from './layout';
+import { formatCop } from '../config/publication';
+import { buildExplorerLayout, dependencyClosure } from './layout';
+import { ColumnsLayer } from './explorer/ColumnsLayer';
 import { EdgeLayer } from './explorer/EdgeLayer';
+import { EditToolbar } from './explorer/EditToolbar';
+import { SearchBar } from './explorer/SearchBar';
 import { ExplorerLegend } from './explorer/ExplorerLegend';
 import { InspectPanel } from './explorer/InspectPanel';
 import { Minimap, minimapFit } from './explorer/Minimap';
 import { useCamera } from './explorer/useCamera';
 import { useMoveEditor } from './explorer/useMoveEditor';
 import { useFullscreen } from './explorer/useFullscreen';
+import { useViewportPointers } from './explorer/useViewportPointers';
 
 const ThreeDependencyView = lazy(() => import('./ThreeDependencyView'));
 
@@ -30,32 +34,14 @@ export function CurriculumExplorer({
   const rootRef = useRef<HTMLElement | null>(null);
   const viewportRef = useRef<HTMLDivElement | null>(null);
   const miniRef = useRef<SVGSVGElement | null>(null);
-  const searchInputRef = useRef<HTMLInputElement | null>(null);
   const fullBtnRef = useRef<HTMLButtonElement | null>(null);
 
   const [showApproved, setShowApproved] = useState(true);
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [editing, setEditing] = useState(false);
   const [use3D, setUse3D] = useState(false);
-  const [searchQuery, setSearchQuery] = useState('');
   const [moveTargetTerm, setMoveTargetTerm] = useState<number>(state.terms[0]?.t ?? 1);
   const [srStatus, setSrStatus] = useState('');
-
-  const [dragState, setDragState] = useState<{
-    id: string;
-    name: string;
-    pointerId: number;
-    startX: number;
-    startY: number;
-    curX: number;
-    curY: number;
-    moved: boolean;
-    targetTerm: number | null;
-  } | null>(null);
-  const suppressClickRef = useRef(false);
-  const pointersRef = useRef(new Map<number, { x: number; y: number }>());
-  const lastGestureRef = useRef<{ x: number; y: number; d: number } | null>(null);
-  const pannedRef = useRef(false);
 
   useEffect(() => {
     setSelectedId(null);
@@ -95,28 +81,15 @@ export function CurriculumExplorer({
     }
   }, [selectedCourse]);
 
-
-  const targetTermAt = useCallback(
-    (clientX: number, clientY: number): number | null => {
-      const vp = viewportRef.current;
-      if (!vp) return null;
-      const r = vp.getBoundingClientRect();
-      if (clientX < r.left || clientX > r.right || clientY < r.top || clientY > r.bottom) {
-        return null;
-      }
-      const cam = cameraRef.current;
-      const x = (clientX - r.left - cam.x) / cam.k;
-      const col = layout.columns.find(
-        (c) =>
-          !c.approved &&
-          c.term !== undefined &&
-          x >= c.x - layout.gap / 2 &&
-          x <= c.x + layout.nodeW + layout.gap / 2,
-      );
-      return col?.term ?? null;
-    },
-    [layout],
-  );
+  const { dragState, startDrag, wasPanOrDrag, wasPanned, handlers } = useViewportPointers({
+    viewportRef,
+    layout,
+    cameraRef,
+    setCamera,
+    zoomAt,
+    fitView,
+    onDrop: proposeMove,
+  });
 
   // Highlight closures
   const { upSet, downSet, relatedSet } = useMemo(() => {
@@ -144,33 +117,18 @@ export function CurriculumExplorer({
     };
   }, [layout.edges, selectedId]);
 
-  const handleSearch = (e: React.FormEvent) => {
-    e.preventDefault();
-    const q = normalizeText(searchQuery.trim());
-    if (!q) {
-      setSrStatus('Escribe una materia');
-      return;
-    }
-    const match =
-      layout.courses.find(
-        (c) =>
-          normalizeText(`${c.name} · ${c.id}`) === q ||
-          normalizeText(c.id) === q ||
-          normalizeText(c.name) === q,
-      ) || layout.courses.find((c) => normalizeText(`${c.name} · ${c.id}`).includes(q));
+  const pickCourse = (course: { id: string; name: string; approved: boolean }) => {
+    if (course.approved && !showApproved) setShowApproved(true);
+    setSelectedId(course.id);
+    setSrStatus(`${course.name} seleccionada`);
+    requestAnimationFrame(() => centerNode(course.id));
+  };
 
-    if (!match) {
-      searchInputRef.current?.setCustomValidity('No encontramos esa materia');
-      searchInputRef.current?.reportValidity();
-      return;
-    }
-    searchInputRef.current?.setCustomValidity('');
-    if (match.approved && !showApproved) {
-      setShowApproved(true);
-    }
-    setSelectedId(match.id);
-    setSrStatus(`${match.name} seleccionada`);
-    requestAnimationFrame(() => centerNode(match.id));
+  const toggleSelect = (course: { id: string; name: string }) => {
+    if (wasPanOrDrag()) return;
+    const nextId = selectedId === course.id ? null : course.id;
+    setSelectedId(nextId);
+    setSrStatus(nextId ? `${course.name} seleccionada` : 'Selección eliminada');
   };
 
   const { scale: miniScale, offsetX: miniX, offsetY: miniY } = minimapFit(layout);
@@ -187,22 +145,12 @@ export function CurriculumExplorer({
     const ctm = mini.getScreenCTM();
     if (!ctm) return;
     const v = pt.matrixTransform(ctm.inverse());
-    setCamera((prev) => ({
-      ...prev,
-      x: vp.clientWidth / 2 - ((v.x - miniX) / miniScale) * prev.k,
-      y: vp.clientHeight / 2 - ((v.y - miniY) / miniScale) * prev.k,
-    }));
-  };
-
-  const gestureOf = (map: Map<number, { x: number; y: number }>) => {
-    const pts = [...map.values()];
-    if (pts.length === 0) return null;
-    if (pts.length === 1) return { x: pts[0].x, y: pts[0].y, d: 0 };
-    return {
-      x: (pts[0].x + pts[1].x) / 2,
-      y: (pts[0].y + pts[1].y) / 2,
-      d: Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y),
-    };
+    setCamera((cam) =>
+      cam.withWorldPointAtCenter(
+        { x: (v.x - miniX) / miniScale, y: (v.y - miniY) / miniScale },
+        { w: vp.clientWidth, h: vp.clientHeight },
+      ),
+    );
   };
 
   return (
@@ -232,31 +180,9 @@ export function CurriculumExplorer({
         </button>
       </div>
 
+
       <div className="ex-tools">
-        <form className="ex-search" onSubmit={handleSearch}>
-          <label className="ex-sr" htmlFor="ex-query">
-            Buscar materia
-          </label>
-          <input
-            ref={searchInputRef}
-            id="ex-query"
-            type="search"
-            list="ex-courses"
-            placeholder="Buscar materia"
-            autoComplete="off"
-            value={searchQuery}
-            onChange={(e) => {
-              setSearchQuery(e.target.value);
-              e.currentTarget.setCustomValidity('');
-            }}
-          />
-          <datalist id="ex-courses">
-            {layout.courses.map((c) => (
-              <option key={c.id} value={`${c.name} · ${c.id}`} />
-            ))}
-          </datalist>
-          <button type="submit">Buscar</button>
-        </form>
+        <SearchBar courses={layout.courses} onPick={pickCourse} onStatus={setSrStatus} />
 
         <button
           type="button"
@@ -285,71 +211,21 @@ export function CurriculumExplorer({
         </button>
       </div>
 
-      <div className="ex-editbar">
-        <button
-          type="button"
-          className="ex-edit"
-          aria-pressed={editing}
-          onClick={() => {
-            setEditing((v) => !v);
-            setFeedback(null);
-          }}
-        >
-          {editing ? 'Terminar edición' : 'Editar mi plan'}
-        </button>
-
-        <button
-          type="button"
-          className="ex-undo"
-          hidden={!editing || undoStack.length === 0}
-          onClick={undo}
-        >
-          Deshacer
-        </button>
-
-        <button
-          type="button"
-          className="ex-reset"
-          hidden={!isModified}
-          onClick={restoreOriginal}
-        >
-          Restaurar plan original
-        </button>
-
-        <span className="ex-edit-summary">
-          {isModified
-            ? `Plan personalizado · ${currentProfile.extra} extracréditos · ${formatCop(currentProfile.cost)}`
-            : ''}
-        </span>
-      </div>
-
-      <p className="ex-edit-help" hidden={!editing}>
-        Arrastra una materia a otro semestre o selecciónala para moverla. Te avisaremos si el cambio no es posible o aumenta el costo.
-      </p>
-
-      {feedback && (
-        <div className={`ex-feedback ${feedback.kind}`} role="status" aria-live="polite">
-          <span>{feedback.message}</span>
-          {feedback.pendingProfile && (
-            <>
-              <button
-                type="button"
-                onClick={() => {
-                  if (feedback.pendingProfile) applyProfile(feedback.pendingProfile);
-                }}
-              >
-                Aplicar cambio
-              </button>
-              <button
-                type="button"
-                onClick={() => setFeedback({ kind: 'info', message: 'No se modificó tu plan.' })}
-              >
-                Cancelar
-              </button>
-            </>
-          )}
-        </div>
-      )}
+      <EditToolbar
+        editing={editing}
+        canUndo={undoStack.length > 0}
+        isModified={isModified}
+        summary={`Plan personalizado · ${currentProfile.extra} extracréditos · ${formatCop(currentProfile.cost)}`}
+        feedback={feedback}
+        onToggleEditing={() => {
+          setEditing((v) => !v);
+          setFeedback(null);
+        }}
+        onUndo={undo}
+        onRestore={restoreOriginal}
+        onApply={applyProfile}
+        onDismiss={() => setFeedback({ kind: 'info', message: 'No se modificó tu plan.' })}
+      />
 
       {use3D ? (
         <Suspense fallback={<p className="muted">Cargando vista 3D…</p>}>
@@ -368,118 +244,7 @@ export function CurriculumExplorer({
             tabIndex={0}
             role="region"
             aria-label="Malla navegable. Flechas para mover, más y menos para acercar o alejar."
-            onKeyDown={(e) => {
-              if (e.target !== viewportRef.current) return;
-              const step = 48;
-              if (e.key === 'ArrowLeft') setCamera((c) => ({ ...c, x: c.x + step }));
-              else if (e.key === 'ArrowRight') setCamera((c) => ({ ...c, x: c.x - step }));
-              else if (e.key === 'ArrowUp') setCamera((c) => ({ ...c, y: c.y + step }));
-              else if (e.key === 'ArrowDown') setCamera((c) => ({ ...c, y: c.y - step }));
-              else if (e.key === '+' || e.key === '=') zoomAt(1.25);
-              else if (e.key === '-') zoomAt(0.8);
-              else if (e.key === 'Home') fitView();
-              else return;
-              e.preventDefault();
-            }}
-            onPointerDown={(e) => {
-              if (
-                e.button !== 0 ||
-                (e.target as HTMLElement).closest('.ex-zoom,.ex-minimap')
-              ) {
-                return;
-              }
-              if (e.pointerType === 'mouse' && (e.target as HTMLElement).closest('.ex-node')) return;
-              if (pointersRef.current.size === 0) pannedRef.current = false;
-              pointersRef.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
-              lastGestureRef.current = gestureOf(pointersRef.current);
-              if (e.pointerType === 'mouse' || pointersRef.current.size > 1) {
-                viewportRef.current?.setPointerCapture(e.pointerId);
-              }
-              viewportRef.current?.classList.add('ex-dragging');
-            }}
-            onPointerMove={(e) => {
-              if (dragState && e.pointerId === dragState.pointerId) {
-                const moved =
-                  dragState.moved ||
-                  Math.hypot(e.clientX - dragState.startX, e.clientY - dragState.startY) >= 6;
-                if (!moved) return;
-                e.preventDefault();
-                const vp = viewportRef.current;
-                if (vp) {
-                  const r = vp.getBoundingClientRect();
-                  if (e.clientX - r.left < 30) setCamera((c) => ({ ...c, x: c.x + 12 }));
-                  else if (r.right - e.clientX < 30) setCamera((c) => ({ ...c, x: c.x - 12 }));
-                }
-                const targetTerm = targetTermAt(e.clientX, e.clientY);
-                setDragState((prev) =>
-                  prev
-                    ? { ...prev, moved: true, curX: e.clientX, curY: e.clientY, targetTerm }
-                    : null,
-                );
-                return;
-              }
-
-              if (!pointersRef.current.has(e.pointerId)) return;
-              pointersRef.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
-              const g = gestureOf(pointersRef.current);
-              const last = lastGestureRef.current;
-              if (!g || !last) return;
-              const dx = g.x - last.x;
-              const dy = g.y - last.y;
-              if (Math.abs(dx) + Math.abs(dy) > 2 || g.d !== last.d) {
-                pannedRef.current = true;
-              }
-              if (g.d && last.d) {
-                const vp = viewportRef.current;
-                if (vp) {
-                  const r = vp.getBoundingClientRect();
-                  zoomAt(g.d / last.d, g.x - r.left, g.y - r.top);
-                }
-              } else {
-                setCamera((c) => ({ ...c, x: c.x + dx, y: c.y + dy }));
-              }
-              lastGestureRef.current = g;
-            }}
-            onPointerUp={(e) => {
-              if (dragState && e.pointerId === dragState.pointerId) {
-                const d = dragState;
-                setDragState(null);
-                if (d.moved) {
-                  suppressClickRef.current = true;
-                  setTimeout(() => {
-                    suppressClickRef.current = false;
-                  }, 0);
-                  if (d.targetTerm !== null) {
-                    proposeMove(d.id, d.targetTerm);
-                  }
-                }
-                return;
-              }
-              if (pointersRef.current.has(e.pointerId)) {
-                pointersRef.current.delete(e.pointerId);
-                lastGestureRef.current = gestureOf(pointersRef.current);
-                if (pointersRef.current.size === 0) {
-                  viewportRef.current?.classList.remove('ex-dragging');
-                  setTimeout(() => {
-                    pannedRef.current = false;
-                  }, 0);
-                }
-              }
-            }}
-            onPointerCancel={(e) => {
-              if (dragState && e.pointerId === dragState.pointerId) setDragState(null);
-              pointersRef.current.delete(e.pointerId);
-              if (pointersRef.current.size === 0) {
-                viewportRef.current?.classList.remove('ex-dragging');
-              }
-            }}
-            onLostPointerCapture={(e) => {
-              if (dragState && e.pointerId === dragState.pointerId) setDragState(null);
-              pointersRef.current.delete(e.pointerId);
-              if (pointersRef.current.size === 0) {
-                viewportRef.current?.classList.remove('ex-dragging');
-              }
-            }}
+            {...handlers}
           >
             <div
               className={`ex-world${camera.k < 0.55 ? ' ex-far' : ''}`}
@@ -491,103 +256,22 @@ export function CurriculumExplorer({
             >
               <EdgeLayer layout={layout} highlight={{ selectedId, upSet, downSet }} />
 
-              <div className="ex-nodes">
-                {layout.columns.map((col) => (
-                  <div key={col.label}>
-                    {!col.approved && col.term !== undefined && (
-                      <div
-                        className={`ex-dropzone${dragState?.targetTerm === col.term ? ' ex-target' : ''}`}
-                        data-drop-term={col.term}
-                        style={{
-                          left: `${col.x - 12}px`,
-                          width: `${layout.nodeW + 24}px`,
-                          height: `${layout.height - 12}px`,
-                        }}
-                      />
-                    )}
-                    <div
-                      className={`ex-colhead${col.approved ? ' is-done' : ''}`}
-                      style={{ left: `${col.x}px`, width: `${layout.nodeW}px` }}
-                    >
-                      {col.label}
-                      <small>
-                        {col.approved
-                          ? `${col.approvedCredits} CR aprob.`
-                          : `${col.plannedCredits} / ${col.maxCredits} CR`}
-                      </small>
-                    </div>
-                    {col.nodes.map((n) => {
-                      const c = n.course;
-                      const isSel = selectedId === c.id;
-                      const isMoving = dragState?.moved && dragState.id === c.id;
-                      const stCls = c.approved
-                        ? 'is-done'
-                        : c.historyStatus === 'failed'
-                          ? 'is-failed'
-                          : 'is-pending';
-                      const relCls = [
-                        isSel ? 'ex-selected' : '',
-                        upSet.has(c.id) ? 'ex-up' : '',
-                        downSet.has(c.id) ? 'ex-down' : '',
-                        selectedId && !relatedSet.has(c.id) ? 'ex-dim' : '',
-                        isMoving ? 'ex-moving' : '',
-                      ]
-                        .filter(Boolean)
-                        .join(' ');
-                      return (
-                        <button
-                          key={`${col.label}-${c.id}`}
-                          type="button"
-                          className={`ex-node ${stCls} ${col.approved ? 'is-history' : 'is-planned'} ${relCls}`}
-                          style={{ left: `${n.x}px`, top: `${n.y}px` }}
-                          data-history-course={n.historical ? c.id : undefined}
-                          data-course-node={!n.historical ? c.id : undefined}
-                          aria-pressed={isSel}
-                          aria-label={`${c.name}, ${c.cr} créditos, ${statusLabel(c)}, ${
-                            col.approved ? 'malla original' : 'plan futuro'
-                          }`}
-                          onPointerDown={(e) => {
-                            if (!editing || col.approved || e.button !== 0 || dragState) return;
-                            e.stopPropagation();
-                            viewportRef.current?.setPointerCapture(e.pointerId);
-                            setDragState({
-                              id: c.id,
-                              name: c.name,
-                              pointerId: e.pointerId,
-                              startX: e.clientX,
-                              startY: e.clientY,
-                              curX: e.clientX,
-                              curY: e.clientY,
-                              moved: false,
-                              targetTerm: null,
-                            });
-                          }}
-                          onClick={() => {
-                            if (pannedRef.current || suppressClickRef.current) return;
-                            const nextId = selectedId === c.id ? null : c.id;
-                            setSelectedId(nextId);
-                            setSrStatus(nextId ? `${c.name} seleccionada` : 'Selección eliminada');
-                          }}
-                          onFocus={() => {
-                            if (!pannedRef.current && !n.historical) ensureVisible(c.id);
-                          }}
-                        >
-                          <span className="ex-name">{c.name}</span>
-                          <small>
-                            {c.cr} CR · {statusLabel(c)}
-                            {n.historical && c.term !== undefined
-                              ? ` · Plan: ${c.term}.º`
-                              : !col.approved && c.term !== undefined && c.term !== c.level
-                                ? ` · Malla: ${c.level}.º`
-                                : ''}
-                          </small>
-                        </button>
-                      );
-                    })}
-                  </div>
-                ))}
-              </div>
+              <ColumnsLayer
+                layout={layout}
+                selectedId={selectedId}
+                upSet={upSet}
+                downSet={downSet}
+                relatedSet={relatedSet}
+                dragState={dragState}
+                canDrag={editing && !dragState}
+                onStartDrag={startDrag}
+                onToggleSelect={toggleSelect}
+                onNodeFocus={(n) => {
+                  if (!wasPanned() && !n.historical) ensureVisible(n.course.id);
+                }}
+              />
             </div>
+
 
             {dragState?.moved && viewportRef.current && (
               <div
@@ -630,10 +314,10 @@ export function CurriculumExplorer({
               }}
               onKeyDown={(e) => {
                 const d = 70;
-                if (e.key === 'ArrowLeft') setCamera((c) => ({ ...c, x: c.x + d }));
-                else if (e.key === 'ArrowRight') setCamera((c) => ({ ...c, x: c.x - d }));
-                else if (e.key === 'ArrowUp') setCamera((c) => ({ ...c, y: c.y + d }));
-                else if (e.key === 'ArrowDown') setCamera((c) => ({ ...c, y: c.y - d }));
+                if (e.key === 'ArrowLeft') setCamera((c) => c.panBy(d, 0));
+                else if (e.key === 'ArrowRight') setCamera((c) => c.panBy(-d, 0));
+                else if (e.key === 'ArrowUp') setCamera((c) => c.panBy(0, d));
+                else if (e.key === 'ArrowDown') setCamera((c) => c.panBy(0, -d));
                 else if (e.key === 'Enter') fitView();
                 else return;
                 e.preventDefault();

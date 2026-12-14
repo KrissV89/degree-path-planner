@@ -1,14 +1,9 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { formatCop } from '../../config/publication';
-import { evaluateManualPlan } from '../../domain/manualPlan';
 import type { Course, PlannerState, ScheduleProfile } from '../../domain/types';
 import type { ExplorerCourse } from '../layout';
+import { PlanEditor, type FeedbackState } from './planEditor';
 
-export interface FeedbackState {
-  message: string;
-  kind: 'info' | 'warn' | 'bad';
-  pendingProfile?: ScheduleProfile;
-}
+export type { FeedbackState };
 
 interface UseMoveEditorOptions {
   courses: Course[];
@@ -32,12 +27,9 @@ export function useMoveEditor({
   const [undoStack, setUndoStack] = useState<ScheduleProfile[]>([]);
   const [feedback, setFeedback] = useState<FeedbackState | null>(null);
 
-  const isModified = useMemo(
-    () =>
-      Object.keys(originalProfile.assign).some(
-        (id) => currentProfile.assign[id] !== originalProfile.assign[id],
-      ),
-    [originalProfile, currentProfile],
+  const editor = useMemo(
+    () => new PlanEditor(courses, state, originalProfile, currentProfile),
+    [courses, state, originalProfile, currentProfile],
   );
 
   useEffect(() => {
@@ -47,76 +39,29 @@ export function useMoveEditor({
 
   const applyProfile = useCallback(
     (next: ScheduleProfile) => {
-      setUndoStack((prev) => [...prev, currentProfile]);
+      setUndoStack((stack) => [...stack, currentProfile]);
       onManualChange(next, true);
-      const worse = next.extra > originalProfile.extra || next.cost > originalProfile.cost;
-      setFeedback({
-        kind: worse ? 'warn' : 'info',
-        message: worse
-          ? `Cambio aplicado. ${
-              next.extra > originalProfile.extra
-                ? `Tienes ${next.extra - originalProfile.extra} extracrédito(s) más que en el plan original. `
-                : ''
-            }${
-              next.cost > originalProfile.cost
-                ? `Pagarías ${formatCop(next.cost - originalProfile.cost)} más.`
-                : ''
-            }`
-          : 'Cambio aplicado.',
-      });
+      setFeedback(editor.appliedFeedback(next));
     },
-    [currentProfile, originalProfile, onManualChange],
+    [currentProfile, editor, onManualChange],
   );
 
   const proposeMove = useCallback(
-    (courseId: string, targetTerm: number) => {
+    (courseId: string, term: number) => {
       const course = courseById.get(courseId);
-      if (!editing || !course || course.approved || !state.terms.some((t) => t.t === targetTerm)) {
-        return;
-      }
-      if (currentProfile.assign[courseId] === targetTerm) {
-        setFeedback({ kind: 'info', message: 'La materia ya está en ese semestre.' });
-        return;
-      }
-      const validation = evaluateManualPlan(courses, state, {
-        ...currentProfile.assign,
-        [courseId]: targetTerm,
-      });
-      if (validation.errors.length > 0) {
-        setFeedback({
-          kind: 'bad',
-          message: `No se puede mover. ${validation.errors.join(' ')}`,
-        });
-        return;
-      }
-      const p = validation.profile;
-      if (p.extra > currentProfile.extra || p.cost > currentProfile.cost) {
-        setFeedback({
-          kind: 'warn',
-          pendingProfile: p,
-          message: `Este cambio ${
-            p.extra > currentProfile.extra
-              ? `añade ${p.extra - currentProfile.extra} extracrédito(s). `
-              : ''
-          }Costo adicional del plan: ${formatCop(p.cost)} (${
-            p.cost >= currentProfile.cost ? '+' : '−'
-          }${formatCop(Math.abs(p.cost - currentProfile.cost))}). Ya no conserva necesariamente el mínimo original.`,
-        });
-        return;
-      }
-      applyProfile(p);
+      if (!editing || !course || course.approved || !editor.hasTerm(term)) return;
+      const outcome = editor.evaluateMove(courseId, term);
+      if (outcome.kind === 'apply') applyProfile(outcome.profile);
+      else setFeedback(outcome.feedback);
     },
-    [editing, courseById, state, currentProfile, courses, applyProfile],
+    [editing, courseById, editor, applyProfile],
   );
 
   const undo = useCallback(() => {
-    if (undoStack.length === 0) return;
-    const prev = undoStack[undoStack.length - 1];
-    setUndoStack((s) => s.slice(0, -1));
-    const changed = Object.keys(originalProfile.assign).some(
-      (id) => prev.assign[id] !== originalProfile.assign[id],
-    );
-    onManualChange(prev, changed);
+    const previous = undoStack[undoStack.length - 1];
+    if (!previous) return;
+    setUndoStack((stack) => stack.slice(0, -1));
+    onManualChange(previous, PlanEditor.differs(originalProfile, previous));
     setFeedback({ kind: 'info', message: 'Último cambio deshecho.' });
   }, [undoStack, originalProfile, onManualChange]);
 
@@ -130,7 +75,7 @@ export function useMoveEditor({
     undoStack,
     feedback,
     setFeedback,
-    isModified,
+    isModified: editor.isModified,
     applyProfile,
     proposeMove,
     undo,

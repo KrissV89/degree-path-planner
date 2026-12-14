@@ -1,14 +1,13 @@
 import { useCallback, useEffect, useRef, useState, type RefObject } from 'react';
 import type { ScheduleProfile } from '../../domain/types';
 import type { ExplorerLayout } from '../layout';
+import { Viewport, type Size } from './viewport';
 
-export interface Camera {
-  x: number;
-  y: number;
-  k: number;
-}
+export type Camera = Viewport;
 
-const clamp = (v: number, min: number, max: number) => Math.max(min, Math.min(max, v));
+const WHEEL_DELTA_LIMIT = 100;
+const WHEEL_SENSITIVITY = 0.004;
+const FALLBACK_VIEW: Size = { w: 600, h: 400 };
 
 interface UseCameraOptions {
   viewportRef: RefObject<HTMLDivElement | null>;
@@ -19,66 +18,38 @@ interface UseCameraOptions {
 }
 
 export function useCamera({ viewportRef, layout, use3D, showApproved, originalProfile }: UseCameraOptions) {
-  const [camera, setCamera] = useState<Camera>({ x: 12, y: 12, k: 0.9 });
+  const [camera, setCamera] = useState<Viewport>(Viewport.start);
   const cameraRef = useRef(camera);
   cameraRef.current = camera;
   const firstFitRef = useRef(true);
-  const prevSizeRef = useRef<{ w: number; h: number } | null>(null);
+  const prevSizeRef = useRef<Size | null>(null);
+  const didMountViewRef = useRef(false);
 
+  const viewSize = useCallback((): Size | null => {
+    const vp = viewportRef.current;
+    return vp && vp.clientWidth && vp.clientHeight ? { w: vp.clientWidth, h: vp.clientHeight } : null;
+  }, [viewportRef]);
+
+  const node: Size = { w: layout.nodeW, h: layout.nodeH };
 
   const fitView = useCallback(() => {
-    const vp = viewportRef.current;
-    if (!vp || !vp.clientWidth || !vp.clientHeight) return;
-    const k = clamp(
-      Math.min((vp.clientWidth - 30) / layout.width, (vp.clientHeight - 28) / layout.height),
-      0.12,
-      1,
-    );
-    setCamera({
-      k,
-      x: (vp.clientWidth - layout.width * k) / 2,
-      y: (vp.clientHeight - layout.height * k) / 2,
-    });
-  }, [layout.width, layout.height]);
+    const view = viewSize();
+    if (view) setCamera(Viewport.fitTo(view, { w: layout.width, h: layout.height }));
+  }, [viewSize, layout.width, layout.height]);
 
   const initialView = useCallback(() => {
-    const vp = viewportRef.current;
-    if (!vp || !vp.clientWidth || !vp.clientHeight) return;
-    if (vp.clientWidth <= 650) {
-      const k = 0.78;
-      const firstPlanned = layout.columns.find((col) => !col.approved) ?? layout.columns[0];
-      setCamera({
-        k,
-        x: firstPlanned ? Math.round(16 - firstPlanned.x * k) : 12,
-        y: 12,
-      });
-      return;
-    }
-    const k = clamp(
-      Math.min((vp.clientWidth - 30) / layout.width, (vp.clientHeight - 28) / layout.height),
-      0.12,
-      1,
-    );
-    if (k < 0.85) {
-      setCamera({ k: 0.85, x: 12, y: 12 });
-    } else {
-      setCamera({
-        k,
-        x: (vp.clientWidth - layout.width * k) / 2,
-        y: (vp.clientHeight - layout.height * k) / 2,
-      });
-    }
-  }, [layout.width, layout.height, layout.columns]);
+    const view = viewSize();
+    if (!view) return;
+    const firstPlanned = layout.columns.find((col) => !col.approved) ?? layout.columns[0];
+    setCamera(Viewport.initial(view, { w: layout.width, h: layout.height }, firstPlanned?.x));
+  }, [viewSize, layout.width, layout.height, layout.columns]);
 
-  const didMountViewRef = useRef(false);
   useEffect(() => {
     if (!didMountViewRef.current) {
       didMountViewRef.current = true;
       return;
     }
-    if (!use3D) {
-      initialView();
-    }
+    if (!use3D) initialView();
   }, [showApproved, originalProfile, use3D, initialView]);
 
   useEffect(() => {
@@ -89,91 +60,64 @@ export function useCamera({ viewportRef, layout, use3D, showApproved, originalPr
     }
     const vp = viewportRef.current;
     if (!vp) return;
-    const ro = new ResizeObserver(() => {
+    const observer = new ResizeObserver(() => {
       const now = { w: vp.clientWidth, h: vp.clientHeight };
       if (!now.w || !now.h) return;
+      const prev = prevSizeRef.current;
       if (firstFitRef.current) {
         firstFitRef.current = false;
         initialView();
-      } else if (prevSizeRef.current) {
-        setCamera((prev) => ({
-          ...prev,
-          x: prev.x + (now.w - prevSizeRef.current!.w) / 2,
-          y: prev.y + (now.h - prevSizeRef.current!.h) / 2,
-        }));
+      } else if (prev) {
+        setCamera((cam) => cam.resizedBy(now.w - prev.w, now.h - prev.h));
       }
       prevSizeRef.current = now;
     });
-    ro.observe(vp);
-    return () => ro.disconnect();
-  }, [initialView, use3D]);
+    observer.observe(vp);
+    return () => observer.disconnect();
+  }, [initialView, use3D, viewportRef]);
 
-  const zoomAt = useCallback((factor: number, cx?: number, cy?: number) => {
-    const vp = viewportRef.current;
-    const x = cx ?? (vp ? vp.clientWidth / 2 : 300);
-    const y = cy ?? (vp ? vp.clientHeight / 2 : 200);
-    setCamera((prev) => {
-      const k = clamp(prev.k * factor, 0.12, 2.5);
-      return {
-        k,
-        x: x - ((x - prev.x) * k) / prev.k,
-        y: y - ((y - prev.y) * k) / prev.k,
+  const zoomAt = useCallback(
+    (factor: number, cx?: number, cy?: number) => {
+      const vp = viewportRef.current;
+      const anchor = {
+        x: cx ?? (vp ? vp.clientWidth / 2 : FALLBACK_VIEW.w / 2),
+        y: cy ?? (vp ? vp.clientHeight / 2 : FALLBACK_VIEW.h / 2),
       };
-    });
-  }, []);
+      setCamera((cam) => cam.zoomAt(factor, anchor));
+    },
+    [viewportRef],
+  );
 
   useEffect(() => {
     if (use3D) return;
     const vp = viewportRef.current;
     if (!vp) return;
-    const handleWheel = (e: WheelEvent) => {
+    const onWheel = (e: WheelEvent) => {
       e.preventDefault();
       const r = vp.getBoundingClientRect();
-      zoomAt(
-        Math.exp(-clamp(e.deltaY, -100, 100) * 0.004),
-        e.clientX - r.left,
-        e.clientY - r.top,
-      );
+      const delta = Math.max(-WHEEL_DELTA_LIMIT, Math.min(WHEEL_DELTA_LIMIT, e.deltaY));
+      zoomAt(Math.exp(-delta * WHEEL_SENSITIVITY), e.clientX - r.left, e.clientY - r.top);
     };
-    vp.addEventListener('wheel', handleWheel, { passive: false });
-    return () => vp.removeEventListener('wheel', handleWheel);
-  }, [use3D, zoomAt]);
+    vp.addEventListener('wheel', onWheel, { passive: false });
+    return () => vp.removeEventListener('wheel', onWheel);
+  }, [use3D, zoomAt, viewportRef]);
 
   const centerNode = useCallback(
     (id: string) => {
-      const vp = viewportRef.current;
+      const view = viewSize();
       const pos = layout.canonicalPositions.get(id);
-      if (!vp || !pos) return;
-      setCamera((prev) => {
-        const k = Math.max(prev.k, 0.85);
-        return {
-          k,
-          x: vp.clientWidth / 2 - (pos.x + layout.nodeW / 2) * k,
-          y: vp.clientHeight / 2 - (pos.y + layout.nodeH / 2) * k,
-        };
-      });
+      if (view && pos) setCamera((cam) => cam.centeredOn(pos, node, view));
     },
-    [layout],
+    [layout, viewSize],
   );
 
   const ensureVisible = useCallback(
     (id: string) => {
-      const vp = viewportRef.current;
+      const view = viewSize();
       const pos = layout.canonicalPositions.get(id);
-      if (!vp || !pos) return;
-      const cam = cameraRef.current;
-      const x = pos.x * cam.k + cam.x;
-      const y = pos.y * cam.k + cam.y;
-      if (
-        x < 0 ||
-        y < 0 ||
-        x + layout.nodeW * cam.k > vp.clientWidth ||
-        y + layout.nodeH * cam.k > vp.clientHeight
-      ) {
-        centerNode(id);
-      }
+      if (view && pos && !cameraRef.current.showsNode(pos, node, view)) centerNode(id);
     },
-    [layout, centerNode],
+    [layout, viewSize, centerNode],
   );
 
   return { camera, setCamera, cameraRef, fitView, zoomAt, centerNode, ensureVisible };
