@@ -5,7 +5,7 @@
 - Aviso en resultados para quien no marcó materias perdidas (no aplica al doble programa).
 - Cinco prerrequisitos corregidos contra las flechas de los PDF oficiales: EST1022 (Economía, sin MAT1031), INV4536 (Ciencia Política, tras POL4529), SCO4025, SCO4110 e INV0029 (Relaciones Internacionales).
 
-- Refactor interno sin cambios visibles: el explorador se divide en hooks y componentes, nueva clase `Curriculum` y mapa del código en el README.
+- Refactor interno sin cambios visibles: el explorador se divide en hooks y componentes, clases `Curriculum`, `Viewport` y `PlanEditor`, resultados en componentes y mapa del código en el README.
 
 ## v0.17.0 — 2026-12-11
 - Migración completa del prototipo HTML a **React 19 + TypeScript estricto + Vite**.

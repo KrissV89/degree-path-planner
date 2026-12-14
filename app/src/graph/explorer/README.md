@@ -2,21 +2,32 @@
 
 Piezas de [`CurriculumExplorer.tsx`](../CurriculumExplorer.tsx).
 
-## Hooks (comportamiento)
+## Clases (lógica sin pantalla, con pruebas)
+
+| Archivo | Qué hace |
+|---|---|
+| `viewport.ts` | `Viewport`: posición y zoom de la vista. Cada operación (`panBy`, `zoomAt`, `fitTo`, `centeredOn`) devuelve una vista nueva. |
+| `planEditor.ts` | `PlanEditor`: decide si mover una materia es posible, necesita confirmación o se aplica, y redacta el aviso. |
+
+## Hooks (estado de React)
 
 | Archivo | Qué maneja |
 |---|---|
-| `useCamera.ts` | Zoom, desplazamiento, ajustar vista y centrar una materia. |
-| `useMoveEditor.ts` | Mover materias a mano: validación, deshacer, restaurar y avisos de costo. |
-| `useFullscreen.ts` | Pantalla completa, con un respaldo en CSS si el navegador no la permite. |
+| `useCamera.ts` | Guarda el `Viewport`; ajusta, centra y hace zoom con rueda. |
+| `useViewportPointers.ts` | Arrastrar la malla, pellizcar, arrastrar una materia a otro semestre y atajos de teclado. |
+| `useMoveEditor.ts` | Usa `PlanEditor` y guarda el historial para deshacer. |
+| `useFullscreen.ts` | Pantalla completa, con un respaldo en CSS. |
 
 ## Componentes (dibujo)
 
 | Archivo | Qué dibuja |
 |---|---|
-| `EdgeLayer.tsx` | Las flechas de prerrequisitos y cuáles se resaltan. |
-| `Minimap.tsx` | El minimapa con el área visible. |
-| `InspectPanel.tsx` | El panel lateral de la materia seleccionada. |
-| `ExplorerLegend.tsx` | La leyenda de colores. |
+| `SearchBar.tsx` | Búsqueda de materia. |
+| `EditToolbar.tsx` | Editar, deshacer, restaurar y avisos. |
+| `ColumnsLayer.tsx` | Columnas por semestre y cada materia. |
+| `EdgeLayer.tsx` | Flechas de prerrequisitos. |
+| `Minimap.tsx` | Minimapa con el área visible. |
+| `InspectPanel.tsx` | Panel de la materia seleccionada. |
+| `ExplorerLegend.tsx` | Leyenda de colores. |
 
-Los componentes solo reciben datos y funciones por props; el estado vive en `CurriculumExplorer.tsx` y en los hooks.
+Los componentes reciben datos y funciones por props; el estado vive en `CurriculumExplorer.tsx` y en los hooks.

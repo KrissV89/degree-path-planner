@@ -24,4 +24,6 @@ Una pantalla o ventana por archivo. `App.tsx` elige cuál se muestra.
 | `ContactDialog.tsx` | Autores y correo de contacto |
 | `DualNoticeDialog.tsx` | Aviso antes de comparar doble programa |
 
+`results/` tiene las partes de la pantalla de resultados: encabezado, gráfico de carga, materias por semestre, otros planes, texto para copiar y las vistas de «buscando», «sin resultado» y «sin plan».
+
 Los componentes reciben datos por props; las reglas viven en [`domain/`](../domain/README.md).
