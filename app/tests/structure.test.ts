@@ -52,4 +52,18 @@ describe('estructura del código', () => {
       .map((full) => path.relative(path.resolve(HERE, '..'), full));
     expect(withComments).toEqual([]);
   });
+
+  it('el repo no lleva etiquetas internas ni referencias a carpetas de trabajo', () => {
+    const internal = /\bV(9|1[0-9])\b|\bv1[0-9]_|\bIA\/|\bEV-\d|\bL-2026\d|AGENTS\.md|CLAUDE\.md|GEMINI\.md/;
+    const ROOT = path.resolve(HERE, '../..');
+    const docs = ['README.md', 'CONTRIBUTING.md', 'CHANGELOG.md', 'docs', 'app/README.md']
+      .map((rel) => path.join(ROOT, rel))
+      .flatMap((full) => (statSync(full).isDirectory() ? readdirSync(full).map((n) => path.join(full, n)) : [full]))
+      .filter((full) => full.endsWith('.md'));
+    const offenders = [...CODE_DIRS.flatMap(sourceFiles), ...docs]
+      .filter((full) => !full.endsWith('structure.test.ts'))
+      .filter((full) => internal.test(readFileSync(full, 'utf8')))
+      .map((full) => path.relative(ROOT, full));
+    expect(offenders).toEqual([]);
+  });
 });
