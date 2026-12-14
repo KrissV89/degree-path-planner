@@ -57,7 +57,6 @@ export function CurriculumExplorer({
   const lastGestureRef = useRef<{ x: number; y: number; d: number } | null>(null);
   const pannedRef = useRef(false);
 
-  // New solver baseline: drop the selection (the editor hook resets its own history).
   useEffect(() => {
     setSelectedId(null);
   }, [originalProfile]);

@@ -1,4 +1,3 @@
-/** Color key shown under the explorer. */
 export function ExplorerLegend() {
   return (
     <div className="ex-foot">

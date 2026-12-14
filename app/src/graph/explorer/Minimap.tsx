@@ -11,7 +11,6 @@ const clamp = (v: number, min: number, max: number) => Math.max(min, Math.min(ma
 const statusColor = (c: ExplorerCourse) =>
   c.approved ? 'var(--good)' : c.historyStatus === 'failed' ? 'var(--accent)' : 'var(--muted)';
 
-/** Scale and offset that fit the whole curriculum inside the minimap. */
 export function minimapFit(layout: ExplorerLayout) {
   const scale = Math.min(MAP_INSET.w / layout.width, MAP_INSET.h / layout.height);
   return {
@@ -30,7 +29,6 @@ interface MinimapProps {
   onKeyDown: (e: React.KeyboardEvent<SVGSVGElement>) => void;
 }
 
-/** Small overview map with a rectangle marking the visible area. */
 export const Minimap = forwardRef<SVGSVGElement, MinimapProps>(function Minimap(
   { layout, camera, viewportSize, onPointerDown, onPointerMove, onKeyDown },
   ref,

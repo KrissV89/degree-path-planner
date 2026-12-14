@@ -1,11 +1,6 @@
 import { collectReqIds, courseReqAst } from './requirements';
 import type { Course, ProgramPlan } from './types';
 
-/**
- * Read-only view over a program's courses.
- * Hides the lookup tables so callers ask questions ("what does X need?")
- * instead of scanning `plan.courses` by hand.
- */
 export class Curriculum {
   private readonly byId: ReadonlyMap<string, Course>;
 
@@ -25,7 +20,6 @@ export class Curriculum {
     return this.byId.get(id)?.name ?? id;
   }
 
-  /** Courses named anywhere in the prerequisite expression of `id`. */
   prerequisitesOf(id: string): Course[] {
     const course = this.byId.get(id);
     if (!course) return [];
@@ -34,7 +28,6 @@ export class Curriculum {
       .filter((c): c is Course => c !== undefined);
   }
 
-  /** Courses that list `id` as a direct prerequisite. */
   dependentsOf(id: string): Course[] {
     return this.plan.courses.filter((c) => this.prerequisitesOf(c.id).some((p) => p.id === id));
   }
@@ -45,7 +38,6 @@ export class Curriculum {
     return total;
   }
 
-  /** Courses grouped by their level in the original curriculum, ordered by level. */
   byLevel(): Map<number, Course[]> {
     const levels = new Map<number, Course[]>();
     for (const c of [...this.plan.courses].sort((a, b) => a.level - b.level)) {

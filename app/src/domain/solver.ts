@@ -27,10 +27,8 @@ import type {
   SolveStatus,
 } from './types';
 
-/** Search guardrail: past this many nodes the answer is reported as unproven. */
 const DEFAULT_MAX_NODES = 2_000_000;
 
-/** Lexicographic comparison: negative when `a` is the better (smaller) key. */
 export function compareLex(a: readonly number[], b: readonly number[]): number {
   for (let i = 0; i < a.length; i++) {
     if (a[i] !== b[i]) return a[i] - b[i];
@@ -38,7 +36,6 @@ export function compareLex(a: readonly number[], b: readonly number[]): number {
   return 0;
 }
 
-/** Tie-break order for plans: fewest extra credits, then cost, then the preference scores. */
 function profileSortKey(p: ScheduleProfile): number[] {
   return [
     p.extra,
@@ -52,15 +49,6 @@ function profileSortKey(p: ScheduleProfile): number[] {
   ];
 }
 
-/**
- * Exact search for the best semester-by-semester plan.
- *
- * 1. Build each pending course's domain: the terms where it may legally go.
- * 2. Order the courses (prerequisites first) and assign one term at a time,
- *    pruning branches that break prerequisites, corequisites or capacity.
- * 3. Keep the best complete plan by `profileSortKey`.
- * 4. Stop at `maxNodes`; the result then says it is unproven, never optimal.
- */
 export function solve(
   plan: ProgramPlan,
   s: PlannerState,

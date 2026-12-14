@@ -20,7 +20,6 @@ interface UseMoveEditorOptions {
   onManualChange: (nextProfile: ScheduleProfile, modified: boolean) => void;
 }
 
-/** Manual plan edits: validates moves, keeps the undo stack and the messages shown to the student. */
 export function useMoveEditor({
   courses,
   state,
@@ -41,7 +40,6 @@ export function useMoveEditor({
     [originalProfile, currentProfile],
   );
 
-  // Reset the edit history when the underlying solver baseline changes.
   useEffect(() => {
     setUndoStack([]);
     setFeedback(null);

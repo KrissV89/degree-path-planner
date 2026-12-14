@@ -8,7 +8,6 @@ export type StepId =
   | 'donation'
   | 'results';
 
-/** The seven numbered steps of the journey, in order ("welcome" is outside it). */
 export const STEPS_ORDER: readonly StepId[] = [
   'program',
   'semester',
@@ -19,7 +18,6 @@ export const STEPS_ORDER: readonly StepId[] = [
   'results',
 ];
 
-/** Screen the "Atrás" button leads to. Results and donation both go back to preferences. */
 export function previousStep(screen: StepId): StepId {
   if (screen === 'results' || screen === 'donation') return 'preferences';
   const index = STEPS_ORDER.indexOf(screen);

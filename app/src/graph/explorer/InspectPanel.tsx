@@ -17,7 +17,6 @@ interface InspectPanelProps {
   onClose: () => void;
 }
 
-/** Side panel with details, move controls and related courses of the selected course. */
 export function InspectPanel({
   course,
   courseById,

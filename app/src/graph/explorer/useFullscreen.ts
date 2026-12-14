@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useState, type RefObject } from 'react';
 
-/** Fullscreen for the explorer, falling back to a CSS overlay when the API is unavailable. */
 export function useFullscreen(
   rootRef: RefObject<HTMLElement | null>,
   buttonRef: RefObject<HTMLButtonElement | null>,
@@ -45,7 +44,6 @@ export function useFullscreen(
     buttonRef.current?.focus({ preventScroll: true });
   };
 
-  /** Leave the CSS overlay on Escape (native fullscreen handles Escape itself). */
   const collapseOverlay = useCallback(() => {
     const sec = rootRef.current;
     if (expanded && sec?.classList.contains('ex-overlay')) {

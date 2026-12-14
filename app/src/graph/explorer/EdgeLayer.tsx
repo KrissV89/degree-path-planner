@@ -9,14 +9,12 @@ const ARROW_COLORS: ReadonlyArray<readonly [EdgeTone, string]> = [
   ['core', 'var(--warn)'],
 ];
 
-/** Which dependency chains are lit up for the selected course. */
 export interface Highlight {
   selectedId: string | null;
   upSet: ReadonlySet<string>;
   downSet: ReadonlySet<string>;
 }
 
-/** Bezier path between two positioned nodes (same-column edges loop out to the right). */
 function edgePath(layout: ExplorerLayout, e: ExplorerEdge): string | null {
   const a = layout.canonicalPositions.get(e.a);
   const b = layout.canonicalPositions.get(e.b);
@@ -52,7 +50,6 @@ interface EdgeLayerProps {
   highlight: Highlight;
 }
 
-/** SVG layer with every prerequisite arrow of the curriculum. */
 export function EdgeLayer({ layout, highlight }: EdgeLayerProps) {
   return (
     <svg

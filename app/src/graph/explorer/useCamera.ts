@@ -14,12 +14,10 @@ interface UseCameraOptions {
   viewportRef: RefObject<HTMLDivElement | null>;
   layout: ExplorerLayout;
   use3D: boolean;
-  /** Re-fit the view when these change (history toggle, new baseline plan). */
   showApproved: boolean;
   originalProfile: ScheduleProfile;
 }
 
-/** Pan/zoom state of the 2D explorer plus the helpers that move it. */
 export function useCamera({ viewportRef, layout, use3D, showApproved, originalProfile }: UseCameraOptions) {
   const [camera, setCamera] = useState<Camera>({ x: 12, y: 12, k: 0.9 });
   const cameraRef = useRef(camera);
