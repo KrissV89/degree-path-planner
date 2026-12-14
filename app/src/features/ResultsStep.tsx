@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { formatCop, formatNum } from '../config/publication';
-import { sum } from '../domain/policy';
+import { hasCleanRecord, sum } from '../domain/policy';
 import type { Course, PlannerState, ProgramPlan, ScheduleProfile } from '../domain/types';
 import { CurriculumExplorer } from '../graph/CurriculumExplorer';
 import type { SolverOutput } from '../solver/useSolverWorker';
@@ -182,6 +182,15 @@ export function ResultsStep({
               : 'Varía por semestre'}{' '}
             · Parejas juntas: {state.pairs.length}
           </p>
+
+          {hasCleanRecord(planId, plan, state) && (
+            <p id="cleanRecordNotice" className="notice">
+              No marcaste materias perdidas. Si vas al día, tu plan natural es seguir la malla
+              semestre a semestre; esta herramienta sirve sobre todo para graduarte antes o simular
+              créditos extra. Si perdiste alguna materia, vuelve al historial y márcala para que el
+              plan la tenga en cuenta.
+            </p>
+          )}
 
           {!main.complete && (
             <p className="notice warn">

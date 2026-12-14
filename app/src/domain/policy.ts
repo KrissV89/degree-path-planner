@@ -3,8 +3,18 @@ import type {
   PairStats,
   PlannerState,
   PolicyMode,
+  ProgramPlan,
   TermConfig,
 } from './types';
+
+/** Student already past semester 1 with no course marked as lost (double program excluded). */
+export function hasCleanRecord(planId: string, plan: ProgramPlan, s: PlannerState): boolean {
+  return (
+    planId !== 'doble_programa' &&
+    s.terms[0].t > 1 &&
+    !plan.courses.some((c) => s.status[c.id] === 'failed')
+  );
+}
 
 export function sum(xs: number[]): number {
   let total = 0;
