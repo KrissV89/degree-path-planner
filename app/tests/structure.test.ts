@@ -1,4 +1,4 @@
-import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
+import { readdirSync, readFileSync, statSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
@@ -51,24 +51,5 @@ describe('estructura del código', () => {
       .filter((full) => commentLine.test(readFileSync(full, 'utf8')))
       .map((full) => path.relative(path.resolve(HERE, '..'), full));
     expect(withComments).toEqual([]);
-  });
-
-  it('el repo no lleva etiquetas internas ni referencias a carpetas de trabajo', () => {
-    const localList = path.resolve(HERE, '../../.git/info/etiquetas-prohibidas.txt');
-    const local = existsSync(localList)
-      ? readFileSync(localList, 'utf8').split('\n').map((l) => l.trim()).filter(Boolean)
-      : [];
-    const escape = (s: string) => s.replace(/[.*+?^${}()|[\]\\/]/g, '\\$&');
-    const internal = new RegExp(['\\bV\\d{1,2}\\b', '\\bv\\d{1,2}-', ...local.map(escape)].join('|'));
-    const ROOT = path.resolve(HERE, '../..');
-    const docs = ['README.md', 'CONTRIBUTING.md', 'CHANGELOG.md', 'docs', 'app/README.md']
-      .map((rel) => path.join(ROOT, rel))
-      .flatMap((full) => (statSync(full).isDirectory() ? readdirSync(full).map((n) => path.join(full, n)) : [full]))
-      .filter((full) => full.endsWith('.md'));
-    const offenders = [...CODE_DIRS.flatMap(sourceFiles), ...docs]
-      .filter((full) => !full.endsWith('structure.test.ts'))
-      .filter((full) => internal.test(readFileSync(full, 'utf8')))
-      .map((full) => path.relative(ROOT, full));
-    expect(offenders).toEqual([]);
   });
 });

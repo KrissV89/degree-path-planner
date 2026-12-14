@@ -14,7 +14,7 @@ Pruebas unitarias con Vitest. Se corren con `npm test`.
 | `viewport.test.ts` | La clase `Viewport`. |
 | `plan-editor.test.ts` | La clase `PlanEditor`. |
 | `plan-text.test.ts` | El texto del plan que se copia. |
-| `structure.test.ts` | Falla si un archivo pasa de 800 líneas y avisa de los que pasan de 400 para que alguien juzgue si se entienden de una pasada, si `domain/` importa la interfaz, o si hay rutas absolutas de disco o caracteres de control. |
+| `structure.test.ts` | Falla si un archivo pasa de 800 líneas y avisa de los que pasan de 400 para que alguien juzgue si se entienden de una pasada, si `domain/` importa la interfaz, si hay rutas absolutas de disco o caracteres de control, o si el código lleva comentarios. |
 | `template-roundtrip.test.ts` | Que la plantilla de malla que se descarga de cualquier programa se pueda volver a importar. |
 
 Para agregar una prueba, copia el estilo de la más parecida: nombre que describe el comportamiento y estructura preparar, actuar, verificar.

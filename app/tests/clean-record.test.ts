@@ -23,6 +23,12 @@ describe('hasCleanRecord', () => {
     expect(hasCleanRecord('datos', plan, sem3())).toBe(true);
   });
 
+  it('is true for a second-semester student with no lost course', () => {
+    const s = createDefaultState('datos', plan);
+    s.terms = s.terms.filter((t) => t.t >= 2);
+    expect(hasCleanRecord('datos', plan, s)).toBe(true);
+  });
+
   it('is false when a course is marked as lost', () => {
     const s = sem3();
     s.status[plan.courses[0].id] = 'failed';
