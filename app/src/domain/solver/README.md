@@ -22,7 +22,7 @@ Entrada: un plan de estudios (`ProgramPlan`) y el estado del estudiante (`Planne
 4. `fallback.ts` (`FirstFeasibleSearch`): solo en `corrected` y si el presupuesto se agotó sin ningún plan, intenta hasta 50 000 nodos por un primer plan factible. Nunca afirma que sea óptimo.
 5. `profile.ts`: construye cada `ScheduleProfile` y define el orden lexicográfico de perfiles (`compareLex`, `sortProfiles`).
 6. `solve.ts`: une los pasos y decide el `status` final.
-7. `scenarios.ts`: si hay hasta 10 materias «sin saber», resuelve las 2ⁿ combinaciones de aprobadas.
+7. `scenarios.ts`: si hay hasta 10 materias «sin saber», resuelve las 2ⁿ combinaciones de aprobadas. La app lo pide con 6 materias o menos y 4 semestres o menos (`../../solver/solver.worker.ts`).
 8. `verify.ts`: verificador independiente. Revisa un perfil sin usar la búsqueda: cobertura, duplicados, prerrequisitos, correquisitos, cargas, niveles, extras y costo. Lo usan las pruebas como oráculo.
 
 ## Modos
@@ -43,4 +43,4 @@ Entrada: un plan de estudios (`ProgramPlan`) y el estado del estudiante (`Planne
 
 ## Pruebas
 
-`tests/solver-oracle.test.ts` (132 casos más 50 aleatorios, con verificador independiente), `solver-legacy-parity.test.ts` y `stress-adversarial.test.ts`. Al partir `solver.ts` en esta carpeta se comparó el resultado viejo y el nuevo en 468 combinaciones (26 mallas, 2 modos, 3 presupuestos, 3 niveles de avance) y el JSON fue idéntico. Esa comparación no quedó como prueba permanente.
+`tests/solver-oracle.test.ts` (132 casos más 50 aleatorios, con verificador independiente), `solver-legacy-parity.test.ts` y `stress-adversarial.test.ts`. 

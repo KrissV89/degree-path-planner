@@ -15,7 +15,7 @@ function lex(a: readonly number[], b: readonly number[]): number {
   return 0;
 }
 
-function oracleV16(plan: ProgramPlan, s: PlannerState) {
+function enumerateLegacy(plan: ProgramPlan, s: PlannerState) {
   const P: Course[] = plan.courses.filter((c) => s.status[c.id] !== 'passed');
   const T = s.terms;
   const A: Record<string, number> = Object.fromEntries(
@@ -142,7 +142,7 @@ describe('legacy solver parity against independent 132-case oracle', () => {
         };
 
         const actual = solve(p, s, { mode: 'legacy' });
-        const expected = oracleV16(p, s);
+        const expected = enumerateLegacy(p, s);
         const b = actual.profiles[0];
 
         expect(actual.complete).toBe(true);

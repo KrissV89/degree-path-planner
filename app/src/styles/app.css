@@ -476,13 +476,13 @@ main.wrap.results-wide {
   font-size: 13px;
 }
 
-.v9-course {
+.history-course {
   display: block;
   padding: 12px 0;
   border-bottom: 1px solid var(--line);
 }
 
-.v9-course:last-child {
+.history-course:last-child {
   border-bottom: 0;
 }
 

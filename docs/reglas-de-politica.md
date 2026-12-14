@@ -1,6 +1,6 @@
 # Reglas de política del motor
 
-Qué decide cada pieza de `app/src/domain/`. El código no lleva comentarios; esto es lo que antes decían.
+Qué decide cada pieza de `app/src/domain/` y por qué.
 
 ## Modos
 

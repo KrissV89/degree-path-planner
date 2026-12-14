@@ -59,7 +59,7 @@ describe('estructura del código', () => {
       ? readFileSync(localList, 'utf8').split('\n').map((l) => l.trim()).filter(Boolean)
       : [];
     const escape = (s: string) => s.replace(/[.*+?^${}()|[\]\\/]/g, '\\$&');
-    const internal = new RegExp(['\\bV\\d{1,2}\\b', ...local.map(escape)].join('|'));
+    const internal = new RegExp(['\\bV\\d{1,2}\\b', '\\bv\\d{1,2}-', ...local.map(escape)].join('|'));
     const ROOT = path.resolve(HERE, '../..');
     const docs = ['README.md', 'CONTRIBUTING.md', 'CHANGELOG.md', 'docs', 'app/README.md']
       .map((rel) => path.join(ROOT, rel))

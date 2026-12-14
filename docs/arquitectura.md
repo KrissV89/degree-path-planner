@@ -38,5 +38,5 @@ flowchart LR
 
 ## Librerías de grafo
 
-- `@xyflow/react` y `elkjs` se descartaron. El lienzo necesita columnas fijas por semestre, algo que ELK no da, y un arrastre entre semestres con confirmación de sobrecosto, que habría que escribir igual. El barrido baricéntrico de `layout.ts` (unas 150 líneas) evita más de 1,4 MB de `elkjs` y deja el teclado, el minimapa y la accesibilidad bajo control propio.
+- `@xyflow/react` y `elkjs` se descartaron. El lienzo necesita columnas fijas por semestre, algo que ELK no da, y un arrastre entre semestres con confirmación de sobrecosto, que habría que escribir igual. El barrido baricéntrico de `layout.ts` evita sumar el peso de `elkjs` y deja el teclado, el minimapa y la accesibilidad bajo control propio.
 - `three` se usa solo en la vista 3D opcional (`ThreeDependencyView.tsx`), que carga bajo demanda en un chunk aparte (`vite.config.ts`). La vista 2D accesible nunca espera por ella.

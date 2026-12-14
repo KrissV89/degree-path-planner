@@ -2,7 +2,7 @@ import { useMemo, useRef, useState } from 'react';
 import { displayPlanName } from '../config/publication';
 import { eligible, family, summarize } from '../domain/dual';
 import { sumCredits } from '../domain/policy';
-import { hashCustomPlanKey, validateCustomPlan } from '../domain/storage';
+import { hashCustomPlanKey, planTemplate, validateCustomPlan } from '../domain/storage';
 import type { ProgramPlan, Tarifas2027 } from '../domain/types';
 
 interface ProgramStepProps {
@@ -85,16 +85,7 @@ export function ProgramStep({
   }, [infoMsg, selectedInDropdown, currentPlan, jointOrigin, jointTarget, plans, totalCredits]);
 
   const handleDownloadTemplate = () => {
-    const template = {
-      name: 'Nombre del programa',
-      version: 'Cohorte / versión',
-      n: currentPlan.n,
-      cover: currentPlan.cover,
-      price: currentPlan.price,
-      source: currentPlan.source || '',
-      blocked: currentPlan.blocked || '',
-      courses: currentPlan.courses,
-    };
+    const template = planTemplate(currentPlan);
     const blob = new Blob([JSON.stringify(template, null, 2)], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');

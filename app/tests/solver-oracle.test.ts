@@ -33,7 +33,7 @@ function astFromCourseOracle(c: Course): ReqExpr | null {
   };
 }
 
-function oracleEnumerateV17(plan: ProgramPlan, s: PlannerState) {
+function enumerateCorrected(plan: ProgramPlan, s: PlannerState) {
   const P = plan.courses.filter((c) => s.status[c.id] !== 'passed');
   const T = s.terms;
   const A: Record<string, number> = Object.fromEntries(
@@ -281,7 +281,7 @@ describe('corrected solver vs independent Cartesian oracle and former blockers',
       { t: 2, cover: 6, max: 6, price: 100 },
     ];
     const res = solve(astPlan, s, { mode: 'corrected' });
-    const expected = oracleEnumerateV17(astPlan, s);
+    const expected = enumerateCorrected(astPlan, s);
     expect(res.count).toBe(expected.count);
 
     const orCyclePlan: ProgramPlan = {
@@ -309,7 +309,7 @@ describe('corrected solver vs independent Cartesian oracle and former blockers',
     expect(['incomplete_unproven', 'feasible_unproven']).toContain(truncated.status);
   });
 
-  it('matches oracleEnumerateV17 on 132 curriculum cases + 50 seeded random instances', () => {
+  it('matches enumerateCorrected on 132 curriculum cases + 50 seeded random instances', () => {
     let cases = 0;
     for (const p of Object.values(planes)) {
       if (p.blocked) continue;
@@ -342,7 +342,7 @@ describe('corrected solver vs independent Cartesian oracle and former blockers',
           language: 'unknown',
         };
         const actual = solve(p, s, { mode: 'corrected' });
-        const expected = oracleEnumerateV17(p, s);
+        const expected = enumerateCorrected(p, s);
         expect(actual.complete).toBe(true);
         expect(actual.count).toBe(expected.count);
         const b = actual.profiles[0];
@@ -431,7 +431,7 @@ describe('corrected solver vs independent Cartesian oracle and former blockers',
       };
 
       const actual = solve(plan, s, { mode: 'corrected' });
-      const expected = oracleEnumerateV17(plan, s);
+      const expected = enumerateCorrected(plan, s);
       expect(actual.complete, `seed case ${idx}`).toBe(true);
       expect(actual.count, `seed case ${idx}`).toBe(expected.count);
       const b = actual.profiles[0];

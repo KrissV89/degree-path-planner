@@ -17,7 +17,7 @@ Las reglas del problema, sin pantallas. Todo aquí es TypeScript puro y se puede
 
 1. `storage.ts` entrega el estado del estudiante.
 2. `solver/` usa `policy.ts` y `requirements.ts` para decidir qué semestres son válidos para cada materia.
-3. `solve()` devuelve un `status`: `optimal`, `feasible_unproven`, `infeasible_under_model`, `incomplete_unproven` o `source_pending`.
+3. `solve()` devuelve un `status`: `optimal`, `feasible_unproven`, `infeasible_under_model`, `incomplete_unproven`, `input_invalid`, `cancelled` o `source_pending`.
 4. Si la búsqueda llega a 2.000.000 de nodos, el resultado nunca se declara óptimo.
 
 ## Si cambias algo aquí

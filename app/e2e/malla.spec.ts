@@ -40,7 +40,7 @@ test.describe('Malla React E2E', () => {
       await page.evaluate(
         () => JSON.parse(localStorage.getItem('malla-terms-acceptance') || '{}').version,
       ),
-    ).toBe('2026-12-11-v16');
+    ).toBe('2026-12-11');
 
     await page.locator('#program').selectOption('datos');
     await page.locator('#doubleToggle').click();

@@ -6,7 +6,7 @@ import type {
   ProgramPlan,
 } from './types';
 
-export const TERMS_VERSION = '2026-12-11-v16';
+export const TERMS_VERSION = '2026-12-11';
 const TERMS_KEY = 'malla-terms-acceptance';
 const CUSTOM_PLANS_KEY = 'malla-custom-plans-v1';
 
@@ -170,6 +170,19 @@ export function validateState(raw: unknown, planId: string, plan: ProgramPlan): 
     language: s.language as LanguageStatus,
     enforceWindow: Boolean(s.enforceWindow),
     repeatFirstTermHard: Boolean(s.repeatFirstTermHard),
+  };
+}
+
+export function planTemplate(plan: ProgramPlan) {
+  return {
+    name: 'Nombre del programa',
+    version: 'Cohorte / versión',
+    n: plan.n,
+    cover: plan.cover,
+    price: plan.price,
+    source: plan.source || '',
+    blocked: plan.blocked || '',
+    courses: plan.courses.map((c) => ({ ...c, core: c.core ?? [], allReq: c.allReq ?? false })),
   };
 }
 

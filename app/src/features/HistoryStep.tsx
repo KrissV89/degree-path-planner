@@ -166,7 +166,7 @@ export function HistoryStep({
                 </button>
               </div>
               {visible.map((c) => (
-                <div className="course v9-course" key={c.id}>
+                <div className="course history-course" key={c.id}>
                   <div className="course-title">
                     <strong>{c.name}</strong>
                     <span className="credits">{c.cr} créditos</span>
