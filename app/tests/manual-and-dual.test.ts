@@ -5,7 +5,7 @@ import { describe, expect, it } from 'vitest';
 import {
   eligible,
   family,
-  solveConfirmedDualFixture,
+  solveConfirmedDual,
   summarize,
 } from '../src/domain/dual';
 import { evaluateManualPlan } from '../src/domain/manualPlan';
@@ -116,7 +116,7 @@ describe('Manual plan validator, dual preview and storage contracts', () => {
         { id: 'ECO1', name: 'Micro', level: 2, cr: 3, req: ['MAT1'], core: [], allReq: true },
       ],
     };
-    const dualRes = solveConfirmedDualFixture(
+    const dualRes = solveConfirmedDual(
       'ing',
       origin,
       'economia',

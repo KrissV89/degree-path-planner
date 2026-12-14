@@ -60,7 +60,7 @@ Cuando se alcanza el límite de 2.000.000 de nodos, el motor devuelve `feasible_
 | Prioridad factible de reprobadas/atrasadas | `findPriorityViolation` (`policy.ts`) | `solver-oracle.test.ts` (materias perdidas repartidas + desplazamiento) | Reglamento julio 2026, art. 51 (política conservadora) |
 | Sobrecarga sujeta a autorización | `computeProfileMetadata` (`policy.ts`) | `solver-oracle.test.ts`, `stress-adversarial.test.ts` | Reglamento julio 2026, arts. 51, 52, 65–68 |
 | Estados de búsqueda y poda exacta | `solve` (`solver/`) | `solver-oracle.test.ts` (casos curriculares + 50 aleatorios con semilla) | Guardarraíl computacional |
-| Doble programa y tarifa especial | `summarize`, `solveConfirmedDualFixture` (`dual.ts`) | `manual-and-dual.test.ts` | Admisiones + Disposiciones financieras cap. III 3.1 + Tesorería 2027 |
+| Doble programa y tarifa especial | `summarize`, `solveConfirmedDual` (`dual.ts`) | `manual-and-dual.test.ts` | Admisiones + Disposiciones financieras cap. III 3.1 + Tesorería 2027 |
 
 ## 6. Ejemplos numéricos verificables a mano
 

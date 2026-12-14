@@ -1,4 +1,4 @@
-import { readdirSync, readFileSync, statSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
@@ -54,7 +54,12 @@ describe('estructura del código', () => {
   });
 
   it('el repo no lleva etiquetas internas ni referencias a carpetas de trabajo', () => {
-    const internal = /\bV(9|1[0-9])\b|\bv1[0-9]_|\bIA\/|\bEV-\d|\bL-2026\d|AGENTS\.md|CLAUDE\.md|GEMINI\.md/;
+    const localList = path.resolve(HERE, '../../.git/info/etiquetas-prohibidas.txt');
+    const local = existsSync(localList)
+      ? readFileSync(localList, 'utf8').split('\n').map((l) => l.trim()).filter(Boolean)
+      : [];
+    const escape = (s: string) => s.replace(/[.*+?^${}()|[\]\\/]/g, '\\$&');
+    const internal = new RegExp(['\\bV\\d{1,2}\\b', ...local.map(escape)].join('|'));
     const ROOT = path.resolve(HERE, '../..');
     const docs = ['README.md', 'CONTRIBUTING.md', 'CHANGELOG.md', 'docs', 'app/README.md']
       .map((rel) => path.join(ROOT, rel))

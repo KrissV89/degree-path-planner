@@ -141,7 +141,7 @@ export function summarize(
   };
 }
 
-export function solveConfirmedDualFixture(
+export function solveConfirmedDual(
   originId: string,
   originPlan: ProgramPlan,
   targetId: string,
