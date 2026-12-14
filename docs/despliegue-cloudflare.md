@@ -19,4 +19,5 @@ En **Workers & Pages → Create application → Pages → Connect to Git** (o **
 ## 2. Dominio personalizado y rollback
 
 1. En el proyecto Pages → **Custom domains → Set up a custom domain** → `mallauninorte.soulspacers.com`.
-2. Verificar HTTPS activo, carga inicial, recarga en subrutas, importación/exportación JSON y cálculo de un plan sin errores en consola.3. **Rollback:** en **Deployments**, seleccionar el deployment previo validado y usar **Rollback to this deployment**.
+2. Verificar HTTPS activo, carga inicial, recarga en subrutas, importación/exportación JSON y cálculo de un plan sin errores en consola.
+3. **Rollback:** en **Deployments**, seleccionar el deployment previo validado y usar **Rollback to this deployment**.
