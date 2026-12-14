@@ -46,6 +46,19 @@ La aplicación compilada queda en `app/dist/` y es 100 % estática (no requiere 
 
 ---
 
+## Cómo leer el código
+
+Orden sugerido para entender el proyecto:
+
+1. `data/planes.json`: los planes de estudio (materias, créditos, prerrequisitos). Todo parte de aquí.
+2. `app/src/domain/types.ts` y `curriculum.ts`: qué es una materia, un plan y el estado del estudiante; `Curriculum` responde preguntas sobre un plan.
+3. `app/src/domain/solver.ts`: el buscador del mejor plan (lee primero el comentario de `solve`). Sus reglas están en `policy.ts` y `requirements.ts`.
+4. `app/src/steps.ts` y `app/src/App.tsx`: los 7 pasos de la pantalla y el estado general.
+5. `app/src/graph/CurriculumExplorer.tsx`: el explorador. Su lógica está en hooks (`explorer/useCamera`, `useMoveEditor`, `useFullscreen`) y su dibujo en piezas (`EdgeLayer`, `Minimap`, `InspectPanel`, `ExplorerLegend`).
+6. `app/tests/`: pruebas unitarias; `app/e2e/`: recorrido completo en navegador.
+
+---
+
 ## Estructura del repositorio
 
 ```text

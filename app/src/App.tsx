@@ -22,26 +22,7 @@ import { SourcesDialog } from './features/SourcesDialog';
 import { SupportStep } from './features/SupportStep';
 import { WelcomeScreen } from './features/WelcomeScreen';
 import { useSolverWorker } from './solver/useSolverWorker';
-
-type StepId =
-  | 'welcome'
-  | 'program'
-  | 'semester'
-  | 'history'
-  | 'config'
-  | 'preferences'
-  | 'donation'
-  | 'results';
-
-const STEPS_ORDER: StepId[] = [
-  'program',
-  'semester',
-  'history',
-  'config',
-  'preferences',
-  'donation',
-  'results',
-];
+import { previousStep, STEPS_ORDER, type StepId } from './steps';
 
 const BUILTIN_PLANS = rawPlanes as Record<string, ProgramPlan>;
 const TARIFAS = rawTarifas as Tarifas2027;
@@ -150,19 +131,7 @@ export function App() {
 
   const stepIndex = STEPS_ORDER.indexOf(screen);
 
-  const goBack = () => {
-    if (screen === 'results' || screen === 'donation') {
-      setScreen('preferences');
-      return;
-    }
-    if (stepIndex === 0) {
-      setScreen('welcome');
-      return;
-    }
-    if (stepIndex > 0) {
-      setScreen(STEPS_ORDER[stepIndex - 1]);
-    }
-  };
+  const goBack = () => setScreen(previousStep(screen));
 
   return (
     <>
