@@ -361,6 +361,7 @@ export function App() {
         )}
 
         <footer className="public-footer">
+          <p className="muted">Proyecto estudiantil independiente. No pertenece a la Universidad del Norte.</p>
           <button
             className="text-button"
             id="openTerms"
