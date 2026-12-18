@@ -4,7 +4,7 @@ Los datos que alimentan la aplicación. No son código.
 
 | Archivo | Contenido |
 |---|---|
-| `planes.json` | Los 26 planes de estudio: materias, créditos, nivel y prerrequisitos. |
+| `planes.json` | Los 27 planes de estudio: materias, créditos, nivel y prerrequisitos. |
 | `tarifas_2027.json` | Tarifas de referencia para el costo de créditos adicionales. |
 | `source_manifest.json` | Lista de los PDF oficiales usados como fuente, con su huella SHA-256. |
 | `catalogo_pendiente.json` | Programas que todavía no están cargados. |

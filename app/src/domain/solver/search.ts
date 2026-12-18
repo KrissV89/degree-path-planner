@@ -1,4 +1,4 @@
-import { findPriorityViolation, isCoreCompatiblePartial, pairStats } from '../policy';
+import { findPriorityViolation, isCoreCompatiblePartial, pairStats, termsBelowMinLoad } from '../policy';
 import { canSatisfyReqBefore, evalReqBefore } from '../requirements';
 import type { ScheduleProfile, SolveResult } from '../types';
 import { Board } from './board';
@@ -59,6 +59,7 @@ export class Search {
       reqOkAt(model, board.assign),
     );
     if (violation) return;
+    if (termsBelowMinLoad(board.load, state.minLoad).length > 0) return;
 
     const key = board.load.join('/');
     const prev = profiles.get(key);

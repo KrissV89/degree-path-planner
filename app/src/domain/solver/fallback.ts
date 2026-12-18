@@ -1,4 +1,4 @@
-import { findPriorityViolation, isCoreCompatiblePartial, pairStats } from '../policy';
+import { findPriorityViolation, isCoreCompatiblePartial, pairStats, termsBelowMinLoad } from '../policy';
 import { evalReqBefore } from '../requirements';
 import type { ScheduleProfile, SolveResult } from '../types';
 import { Board } from './board';
@@ -41,6 +41,7 @@ export class FirstFeasibleSearch {
       reqOkAt(model, board.assign),
     );
     if (violation) return false;
+    if (termsBelowMinLoad(board.load, model.state.minLoad).length > 0) return false;
     const pair = pairStats(model.state, board.assign);
     const score: [number, number, number, number] = [pair.penalty, penalty, early, delay];
     this.profiles.set(board.load.join('/'), buildProfile(model, board, pair, score, 1));

@@ -10,6 +10,8 @@ interface ProgramStepProps {
   tarifas: Tarifas2027;
   planId: string;
   selectedInDropdown: string;
+  minLoad: number;
+  onMinLoadChange: (value: number) => void;
   jointOrigin: string | null;
   jointTarget: string | null;
   onSelectPlan: (id: string) => void;
@@ -27,6 +29,8 @@ export function ProgramStep({
   tarifas,
   planId,
   selectedInDropdown,
+  minLoad,
+  onMinLoadChange,
   jointOrigin,
   jointTarget,
   onSelectPlan,
@@ -150,6 +154,20 @@ export function ProgramStep({
         </p>
       </div>
 
+      <label className="field" id="minLoadField">
+        <span>Mínimo de créditos por semestre (0 = sin mínimo)</span>
+        <input
+          id="minLoad"
+          type="number"
+          min={0}
+          max={30}
+          value={minLoad}
+          onChange={(e) => {
+            const v = Math.round(Number(e.target.value));
+            if (Number.isFinite(v)) onMinLoadChange(Math.min(30, Math.max(0, v)));
+          }}
+        />
+      </label>
       <div className="plain-links">
         <button
           className="text-button"

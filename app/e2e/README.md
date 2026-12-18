@@ -8,4 +8,6 @@ npm run build
 npm run test:e2e
 ```
 
+La primera vez en un equipo hay que bajar el navegador (unos 126 MB, se guarda fuera del proyecto): `npx playwright install chromium`.
+
 Si Playwright no encuentra el navegador, indica uno con la variable `PLAYWRIGHT_CHROMIUM_PATH`.

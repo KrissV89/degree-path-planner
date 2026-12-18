@@ -4,6 +4,7 @@ Pruebas unitarias con Vitest. Se corren con `npm test`.
 
 | Archivo | Qué comprueba |
 |---|---|
+| `min-load.test.ts` | La carga mínima por semestre (casilla de becario): la función `termsBelowMinLoad`, el motor y el verificador con un plan sintético y con Geología, y que los historiales guardados sin la opción sigan abriendo. |
 | `data-integrity.test.ts` | Que `data/planes.json` esté bien formado: códigos únicos, prerrequisitos que existen, créditos. |
 | `solver-oracle.test.ts` | Que `solve()` coincida con una verificación independiente en más de 180 casos. |
 | `solver-legacy-parity.test.ts` | Que el modo anterior (`legacy`) siga igual. |

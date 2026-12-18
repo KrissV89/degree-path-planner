@@ -8,14 +8,14 @@ Sitio previsto: https://mallauninorte.soulspacers.com (estático, en Cloudflare 
 
 ## Qué cubre
 
-- **Programas cargados:** 20 de 29 pregrados (26 variantes en [`data/planes.json`](data/planes.json)):
-  - **22 variantes habilitadas para simulación:** Ciencia de Datos, Ingeniería Eléctrica, Ingeniería Electrónica, Doble Programa Eléctrica–Electrónica, Ingeniería Industrial, Matemáticas (énfasis Ingeniería Mecánica, Ciencias de la Computación y Economía), Ingeniería de Sistemas y Computación, Ingeniería Civil, Ingeniería Mecánica, Administración de Empresas (rutas BER1 y BER2), Negocios Internacionales, Economía, Ciencia Política y Gobierno, Relaciones Internacionales, Comunicación Social y Periodismo, Lenguas Modernas y Cultura, Diseño Gráfico, Diseño Industrial y Arquitectura.
+- **Programas cargados:** 21 de 29 pregrados (27 variantes en [`data/planes.json`](data/planes.json)):
+  - **23 variantes habilitadas para simulación:** Ciencia de Datos, Ingeniería Eléctrica, Ingeniería Electrónica, Doble Programa Eléctrica–Electrónica, Ingeniería Industrial, Matemáticas (énfasis Ingeniería Mecánica, Ciencias de la Computación y Economía), Ingeniería de Sistemas y Computación, Ingeniería Civil, Ingeniería Mecánica, Administración de Empresas (rutas BER1 y BER2), Negocios Internacionales, Economía, Ciencia Política y Gobierno, Relaciones Internacionales, Comunicación Social y Periodismo, Lenguas Modernas y Cultura, Diseño Gráfico, Diseño Industrial, Arquitectura y Geología.
   - **4 variantes en modo solo historial (cálculo deshabilitado):** Contaduría Pública (BER1 y BER2) y Licenciatura en Educación Infantil (cohortes 2026-1 y 2026-2).
-  - **9 programas pendientes:** listados en [`data/catalogo_pendiente.json`](data/catalogo_pendiente.json).
+  - **8 programas pendientes:** listados en [`data/catalogo_pendiente.json`](data/catalogo_pendiente.json).
 
 ## Qué no hace
 
-- Minimiza créditos extra y su costo de referencia 2027. No certifica nada como óptimo institucional.
+- Minimiza créditos extra y su costo de referencia 2027. Si marcas que eres becario, además exige al menos 14 créditos en cada semestre que curses, salvo el último. No certifica nada como óptimo institucional.
 - No incluye matrícula ordinaria, periodos intersemestrales, horarios, cupos ni trámites de grado.
 - Los créditos adicionales y las excepciones de carga necesitan autorización académica (Reglamento de Estudiantes, arts. 51, 52 y 65–68).
 - Si la búsqueda llega a 2 000 000 de nodos, el estado es `feasible_unproven` o `incomplete_unproven`: hay un plan o no, pero sin garantía de ser el mejor.

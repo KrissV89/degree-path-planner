@@ -35,6 +35,8 @@ $$\underline{E} = \max\left(0, \sum_{i \in P} c_i - \sum_{k=1}^n B_k\right)$$
    - cabe directamente en $b$ sin desplazar materias ($L_b + c_a \le M_b$ y $\text{span}(S_b \cup \{a\}) \le \text{span}$), **o**
    - al retirar de $S_b$ únicamente las materias de prioridad estrictamente menor que $a$ (cerrando correquisitos de las retenidas), queda capacidad y rango suficiente para incluir $a$ (caso 2 del ejemplo 2).
 
+7. **Carga mínima por semestre (`minLoad`, opcional):** si `minLoad = m > 0`, todo periodo registrado ($L_k > 0$) distinto del último registrado cumple $L_k \ge m$. El último queda exento porque solo contiene lo que falta. El valor $m = 14$ lo activa la casilla "Soy becario" y es una condición que declara la persona: no figura en el Reglamento de Estudiantes (julio de 2026), cuyo art. 65 fija la carga normal de pregrado entre 8 y 19 créditos y cuyo art. 68 la fija entre 7 y 17 para Ingenierías desde 2010-10. La regla se aplica al registrar un perfil completo (`search.ts`, `fallback.ts`) y la revisa el verificador independiente (`verify.ts`); el editor manual no la bloquea.
+
 ## 4. Función objetivo lexicográfica y estados de búsqueda
 
 Los perfiles agrupados por vector de cargas $(L_1, \dots, L_n)$ se ordenan lexicográficamente por:

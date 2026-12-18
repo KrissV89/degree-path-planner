@@ -1,6 +1,8 @@
 # Registro de cambios
 
 ## Siguiente versión
+- Geología (plan 2022-30, modalidad proyecto de grado, 143 créditos) cargada desde el PDF oficial aportado. Sale del catálogo pendiente: ahora son 21 de 29 programas y 27 variantes. El propietario confirmó que es el plan vigente; falta confirmar la división para la carga normal.
+- Mínimo de créditos por semestre editable en "¿Qué estudias?": se rellena solo según la carrera (7 en Ingenierías, art. 68 del Reglamento; 14 en las demás, valor estándar no verificado) y la persona puede cambiarlo o ponerlo en 0. El último semestre queda exento.
 - Prerrequisitos y correquisitos de Ingeniería Eléctrica, Electrónica y Doble programa corregidos con la versión actualizada de la malla (22 materias; las flechas de la versión anterior se habían leído mal). Los demás datos no cambian.
 - Aviso en resultados para quien no marcó materias perdidas (no aplica al doble programa).
 - Cinco prerrequisitos corregidos contra las flechas de los PDF oficiales: EST1022 (Economía, sin MAT1031), INV4536 (Ciencia Política, tras POL4529), SCO4025, SCO4110 e INV0029 (Relaciones Internacionales).

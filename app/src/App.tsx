@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import rawPlanes from '../../data/planes.json';
 import rawTarifas from '../../data/tarifas_2027.json';
+import { defaultMinLoad } from './domain/policy';
 import {
   createDefaultState,
   loadCustomPlans,
@@ -94,7 +95,10 @@ export function App() {
       setPlanId(nextId);
       setSelectedInDropdown(dropdownValue ?? (nextId === 'doble_programa' ? '' : nextId));
       const loaded = loadSavedState(nextId, targetPlan);
-      setState(loaded.state);
+      setState({
+        ...loaded.state,
+        minLoad: loaded.state.minLoad || defaultMinLoad(nextId),
+      });
       setStorageError(loaded.error);
     },
     [plans, planId, state, invalidate],
@@ -171,6 +175,10 @@ export function App() {
                 tarifas={TARIFAS}
                 planId={planId}
                 selectedInDropdown={selectedInDropdown}
+                minLoad={state.minLoad ?? 0}
+                onMinLoadChange={(value) =>
+                  updateAndSaveState((prev) => ({ ...prev, minLoad: value }))
+                }
                 jointOrigin={jointOrigin}
                 jointTarget={jointTarget}
                 dualOpen={dualPanelOpen}

@@ -309,7 +309,7 @@ describe('corrected solver vs independent Cartesian oracle and former blockers',
     expect(['incomplete_unproven', 'feasible_unproven']).toContain(truncated.status);
   });
 
-  it('matches enumerateCorrected on 132 curriculum cases + 50 seeded random instances', () => {
+  it('matches enumerateCorrected on 138 curriculum cases + 50 seeded random instances', () => {
     let cases = 0;
     for (const p of Object.values(planes)) {
       if (p.blocked) continue;
@@ -366,7 +366,7 @@ describe('corrected solver vs independent Cartesian oracle and former blockers',
         cases++;
       }
     }
-    expect(cases).toBe(132);
+    expect(cases).toBe(138);
 
     const rng = mulberry32(20261211);
     for (let idx = 0; idx < 50; idx++) {
@@ -456,7 +456,7 @@ describe('corrected solver vs independent Cartesian oracle and former blockers',
     }
   });
 
-  it('validates all 22 enabled real plans with independent checker', () => {
+  it('validates all 23 enabled real plans with independent checker', () => {
     let enabled = 0;
     for (const [id, plan] of Object.entries(planes)) {
       if (plan.blocked) continue;
@@ -478,6 +478,6 @@ describe('corrected solver vs independent Cartesian oracle and former blockers',
         expect(verifyScheduleIndependent(plan, s, prof, 'corrected'), id).toEqual([]);
       }
     }
-    expect(enabled).toBe(22);
+    expect(enabled).toBe(23);
   }, 30_000);
 });

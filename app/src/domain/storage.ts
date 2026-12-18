@@ -51,6 +51,7 @@ export function createDefaultState(planId: string, plan: ProgramPlan): PlannerSt
     language: 'unknown',
     enforceWindow: false,
     repeatFirstTermHard: false,
+    minLoad: 0,
   };
 }
 
@@ -63,6 +64,7 @@ export function validateState(raw: unknown, planId: string, plan: ProgramPlan): 
   if (s.pairs === undefined) s.pairs = [];
   if (s.enforceWindow === undefined) s.enforceWindow = false;
   if (s.repeatFirstTermHard === undefined) s.repeatFirstTermHard = false;
+  if (s.minLoad === undefined) s.minLoad = 0;
 
   if (
     s.version !== 3 ||
@@ -84,6 +86,7 @@ export function validateState(raw: unknown, planId: string, plan: ProgramPlan): 
     !validInt(s.advance, 0, 7) ||
     !validInt(s.lag, 0, 7) ||
     !validInt(s.span, 1, 14) ||
+    !validInt(s.minLoad, 0, 30) ||
     !['prefer', 'forbid', 'any'].includes(String(s.professional)) ||
     !['unknown', 'done', 'pending'].includes(String(s.language)) ||
     ['repeat', 'project', 'assume', 'priority'].some((k) => typeof s[k] !== 'boolean')
@@ -170,6 +173,7 @@ export function validateState(raw: unknown, planId: string, plan: ProgramPlan): 
     language: s.language as LanguageStatus,
     enforceWindow: Boolean(s.enforceWindow),
     repeatFirstTermHard: Boolean(s.repeatFirstTermHard),
+    minLoad: s.minLoad as number,
   };
 }
 

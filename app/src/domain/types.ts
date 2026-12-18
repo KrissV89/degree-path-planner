@@ -90,6 +90,7 @@ export interface PlannerState {
   language: LanguageStatus;
   enforceWindow?: boolean;
   repeatFirstTermHard?: boolean;
+  minLoad?: number;
 }
 
 export interface PairStats {

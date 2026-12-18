@@ -107,8 +107,8 @@ function enumerateLegacy(plan: ProgramPlan, s: PlannerState) {
   return { best, count };
 }
 
-describe('legacy solver parity against independent 132-case oracle', () => {
-  it('matches count and 8-component lexicographic objective on all 132 curriculum cases', () => {
+describe('legacy solver parity against independent 138-case oracle', () => {
+  it('matches count and 8-component lexicographic objective on all 138 curriculum cases', () => {
     let cases = 0;
     for (const p of Object.values(planes)) {
       if (p.blocked) continue;
@@ -164,6 +164,6 @@ describe('legacy solver parity against independent 132-case oracle', () => {
         cases++;
       }
     }
-    expect(cases).toBe(132);
+    expect(cases).toBe(138);
   });
 });

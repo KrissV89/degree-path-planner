@@ -4,6 +4,7 @@ import {
   isCoursePassed,
   isTermEligible,
   sum,
+  termsBelowMinLoad,
 } from '../policy';
 import { courseReqAst, evalReqBefore } from '../requirements';
 import type { PlannerState, PolicyMode, ProgramPlan, ScheduleProfile } from '../types';
@@ -68,6 +69,10 @@ export function verifyScheduleIndependent(
     if (levels[i].length > 0 && Math.max(...levels[i]) - Math.min(...levels[i]) + 1 > s.span) {
       errors.push(`Span exceeded at term ${s.terms[i].t}`);
     }
+  }
+
+  for (const i of termsBelowMinLoad(loads, s.minLoad)) {
+    errors.push(`Below minimum load at term ${s.terms[i].t}: ${loads[i]} < ${s.minLoad}`);
   }
 
   const extras = loads.map((v, i) => Math.max(0, v - s.terms[i].cover));

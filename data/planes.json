@@ -14784,5 +14784,592 @@
         "professional": false
       }
     ]
+  },
+  "geologia": {
+    "name": "Geología",
+    "version": "2022-30 · Modalidad proyecto de grado · PDF aportado",
+    "n": 9,
+    "cover": 19,
+    "price": 914300,
+    "source": "https://www.uninorte.edu.co/web/geologia",
+    "review": "143 créditos (PDF oficial). Plan 2022-30; la persona que aportó el PDF ingresó en 2024-1: confirmar con coordinación que su cohorte usa este plan. Idiomas (IGL) con 0 créditos; el PDF pone IGL4890 con prerrequisito IGL4930 (examen de ubicación no incluido como materia) y GEO4001 con prerrequisito 'EST4071 o EST7042' (EST7042 no está en el plan): se cargó solo EST4071. La división de Geología no figura en la tabla de carga normal; se asumió 'otros programas' (8 a 19 créditos, tarifa 914300). Confirmar.",
+    "courses": [
+      {
+        "id": "MAT1101",
+        "name": "Cálculo I",
+        "level": 1,
+        "cr": 5,
+        "req": [],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "CSV0020",
+        "name": "Química general",
+        "level": 1,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "BIO0002",
+        "name": "Biología evolutiva",
+        "level": 1,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "GEO4017",
+        "name": "Introducción a las geociencias",
+        "level": 1,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "CAS3020",
+        "name": "Competencia comunicativa I",
+        "level": 1,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "IGL4890",
+        "name": "Exigencia de idiomas nivel I",
+        "level": 1,
+        "cr": 0,
+        "req": [],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "MAT1111",
+        "name": "Cálculo II",
+        "level": 2,
+        "cr": 4,
+        "req": [
+          "MAT1101"
+        ],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "FIS1023",
+        "name": "Física mecánica",
+        "level": 2,
+        "cr": 4,
+        "req": [
+          "MAT1101"
+        ],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "GEO0006",
+        "name": "Programación en ciencias",
+        "level": 2,
+        "cr": 3,
+        "req": [
+          "GEO4017"
+        ],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "GEO4012",
+        "name": "Geología física",
+        "level": 2,
+        "cr": 3,
+        "req": [
+          "GEO4017"
+        ],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "CAS3030",
+        "name": "Competencia comunicativa II",
+        "level": 2,
+        "cr": 3,
+        "req": [
+          "CAS3020"
+        ],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "IGL4895",
+        "name": "Exigencia de idiomas nivel II",
+        "level": 2,
+        "cr": 0,
+        "req": [
+          "IGL4890"
+        ],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "EST4071",
+        "name": "Análisis estadístico",
+        "level": 3,
+        "cr": 4,
+        "req": [
+          "MAT1101"
+        ],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "FIS1043",
+        "name": "Física calor y ondas",
+        "level": 3,
+        "cr": 4,
+        "req": [
+          "FIS1023"
+        ],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "GEO4014",
+        "name": "Geoquímica",
+        "level": 3,
+        "cr": 3,
+        "req": [
+          "GEO4017",
+          "CSV0020"
+        ],
+        "allReq": true,
+        "professional": false,
+        "core": [
+          "FIS1043"
+        ]
+      },
+      {
+        "id": "GEO4021",
+        "name": "Paleontología",
+        "level": 3,
+        "cr": 3,
+        "req": [
+          "GEO4012",
+          "BIO0002"
+        ],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "ELG1190",
+        "name": "Electiva en ciencias sociales",
+        "level": 3,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "IGL4900",
+        "name": "Exigencia de idiomas nivel III",
+        "level": 3,
+        "cr": 0,
+        "req": [
+          "IGL4895"
+        ],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "FIS1033",
+        "name": "Física electricidad",
+        "level": 4,
+        "cr": 4,
+        "req": [
+          "FIS1023"
+        ],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "GEO0009",
+        "name": "Geología estructural",
+        "level": 4,
+        "cr": 3,
+        "req": [
+          "GEO4021"
+        ],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "GEO4018",
+        "name": "Mineralogía",
+        "level": 4,
+        "cr": 3,
+        "req": [
+          "GEO4014",
+          "GEO4012"
+        ],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "GEO4013",
+        "name": "Geomorfología",
+        "level": 4,
+        "cr": 3,
+        "req": [
+          "GEO4012",
+          "FIS1023"
+        ],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "GEO4019",
+        "name": "Oceanografía descriptiva",
+        "level": 4,
+        "cr": 3,
+        "req": [
+          "GEO0006",
+          "FIS1023"
+        ],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "IGL4905",
+        "name": "Exigencia de idiomas nivel IV",
+        "level": 4,
+        "cr": 0,
+        "req": [
+          "IGL4900"
+        ],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "GEO4024",
+        "name": "Rocas ígneas",
+        "level": 5,
+        "cr": 3,
+        "req": [
+          "GEO4018"
+        ],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "GEO4029",
+        "name": "Sedimentología y rocas sedimentarias",
+        "level": 5,
+        "cr": 3,
+        "req": [
+          "GEO4018"
+        ],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "GEO4009",
+        "name": "Geología ambiental",
+        "level": 5,
+        "cr": 3,
+        "req": [
+          "GEO4013",
+          "GEO4014"
+        ],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "ELG1170",
+        "name": "Electiva en ética",
+        "level": 5,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "ELG1160",
+        "name": "Electivas en filosofía",
+        "level": 5,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "IGL4910",
+        "name": "Exigencia de idiomas nivel V",
+        "level": 5,
+        "cr": 0,
+        "req": [
+          "IGL4905"
+        ],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "GEO0005",
+        "name": "Rocas metamórficas",
+        "level": 6,
+        "cr": 3,
+        "req": [
+          "GEO4024",
+          "GEO4029",
+          "GEO0009"
+        ],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "GEO0007",
+        "name": "Estratigrafía",
+        "level": 6,
+        "cr": 3,
+        "req": [
+          "GEO4024",
+          "GEO4029",
+          "GEO0009"
+        ],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "GEO4023",
+        "name": "Recursos minerales",
+        "level": 6,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": false,
+        "core": [
+          "GEO0005"
+        ]
+      },
+      {
+        "id": "GEO4020",
+        "name": "Oceanografía dinámica",
+        "level": 6,
+        "cr": 3,
+        "req": [
+          "GEO4019"
+        ],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "ELG1180",
+        "name": "Electiva en estudios del Caribe",
+        "level": 6,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "IGL4915",
+        "name": "Exigencia de idiomas nivel VI",
+        "level": 6,
+        "cr": 0,
+        "req": [
+          "IGL4910"
+        ],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "GEO4001",
+        "name": "Análisis de series de tiempo",
+        "level": 7,
+        "cr": 3,
+        "req": [
+          "EST4071",
+          "GEO4020"
+        ],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "GEO4015",
+        "name": "Hidrogeología",
+        "level": 7,
+        "cr": 3,
+        "req": [
+          "GEO4009",
+          "GEO4029"
+        ],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "GEO4008",
+        "name": "Geodesia y sismología",
+        "level": 7,
+        "cr": 3,
+        "req": [
+          "FIS1043",
+          "GEO4012"
+        ],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "GEO4025",
+        "name": "Sensores remotos y SIG",
+        "level": 7,
+        "cr": 3,
+        "req": [
+          "GEO4013"
+        ],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "ELG1130",
+        "name": "Electiva en humanidades",
+        "level": 7,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "IGL4920",
+        "name": "Exigencia de idiomas nivel VII",
+        "level": 7,
+        "cr": 0,
+        "req": [
+          "IGL4915"
+        ],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "GEO4016",
+        "name": "Instrumentación geofísica",
+        "level": 8,
+        "cr": 3,
+        "req": [
+          "GEO4001"
+        ],
+        "allReq": true,
+        "professional": false,
+        "core": [
+          "IGL4920"
+        ]
+      },
+      {
+        "id": "GEO4010",
+        "name": "Geología colombiana",
+        "level": 8,
+        "cr": 3,
+        "req": [
+          "GEO0005",
+          "GEO0007"
+        ],
+        "allReq": true,
+        "professional": false,
+        "core": [
+          "GEO4023",
+          "IGL4920"
+        ]
+      },
+      {
+        "id": "ELP4136",
+        "name": "Electiva profesional I",
+        "level": 8,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": true
+      },
+      {
+        "id": "ELP4137",
+        "name": "Electiva profesional II",
+        "level": 8,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": true
+      },
+      {
+        "id": "ELG8400",
+        "name": "Electiva en innovación y sociedad",
+        "level": 8,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "IGL4925",
+        "name": "Exigencia de idiomas nivel VIII",
+        "level": 8,
+        "cr": 0,
+        "req": [
+          "IGL4920"
+        ],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "INV0006",
+        "name": "Proyecto de grado",
+        "level": 9,
+        "cr": 4,
+        "req": [
+          "GEO4010",
+          "GEO4016"
+        ],
+        "allReq": true,
+        "professional": false,
+        "core": [
+          "IGL4925"
+        ]
+      },
+      {
+        "id": "ELP4138",
+        "name": "Electiva profesional III",
+        "level": 9,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": true
+      },
+      {
+        "id": "ELP0002",
+        "name": "Electiva profesional IV",
+        "level": 9,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": true
+      },
+      {
+        "id": "ELP4030",
+        "name": "Electiva de formación libre I",
+        "level": 9,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": false
+      },
+      {
+        "id": "ELP8090",
+        "name": "Electiva de formación libre II",
+        "level": 9,
+        "cr": 3,
+        "req": [],
+        "allReq": true,
+        "professional": false
+      }
+    ]
   }
 }
