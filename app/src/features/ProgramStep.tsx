@@ -1,7 +1,7 @@
 import { useMemo, useRef, useState } from 'react';
 import { displayPlanName } from '../config/publication';
 import { eligible, family, summarize } from '../domain/dual';
-import { sumCredits } from '../domain/policy';
+import { MIN_LOAD_FLOOR, sumCredits } from '../domain/policy';
 import { hashCustomPlanKey, planTemplate, validateCustomPlan } from '../domain/storage';
 import type { ProgramPlan, Tarifas2027 } from '../domain/types';
 
@@ -155,17 +155,18 @@ export function ProgramStep({
       </div>
 
       <label className="field" id="minLoadField">
-        <span>Mínimo de créditos por semestre (0 = sin mínimo)</span>
+        <span>Mínimo de créditos por semestre</span>
         <input
           id="minLoad"
           type="number"
-          min={0}
+          min={MIN_LOAD_FLOOR}
           max={30}
           value={minLoad}
           onChange={(e) => {
             const v = Math.round(Number(e.target.value));
             if (Number.isFinite(v)) onMinLoadChange(Math.min(30, Math.max(0, v)));
           }}
+          onBlur={() => onMinLoadChange(Math.min(30, Math.max(MIN_LOAD_FLOOR, minLoad)))}
         />
       </label>
       <div className="plain-links">

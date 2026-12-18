@@ -41,7 +41,11 @@ export class FirstFeasibleSearch {
       reqOkAt(model, board.assign),
     );
     if (violation) return false;
-    if (termsBelowMinLoad(board.load, model.state.minLoad).length > 0) return false;
+    if (termsBelowMinLoad(
+        board.load,
+        model.state.minLoad,
+        model.state.terms.map((t) => t.max),
+      ).length > 0) return false;
     const pair = pairStats(model.state, board.assign);
     const score: [number, number, number, number] = [pair.penalty, penalty, early, delay];
     this.profiles.set(board.load.join('/'), buildProfile(model, board, pair, score, 1));

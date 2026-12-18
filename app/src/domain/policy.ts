@@ -17,13 +17,18 @@ export function hasCleanRecord(planId: string, plan: ProgramPlan, s: PlannerStat
 
 export const STANDARD_MIN_LOAD = 14;
 export const ENGINEERING_MIN_LOAD = 7;
+export const MIN_LOAD_FLOOR = 7;
 const ENGINEERING_PLAN_IDS = ['electrica', 'electronica', 'doble_programa', 'industrial', 'sistemas', 'civil', 'mecanica'];
 
 export function defaultMinLoad(planId: string): number {
   return ENGINEERING_PLAN_IDS.includes(planId) ? ENGINEERING_MIN_LOAD : STANDARD_MIN_LOAD;
 }
 
-export function termsBelowMinLoad(loads: number[], minLoad: number | undefined): number[] {
+export function termsBelowMinLoad(
+  loads: number[],
+  minLoad: number | undefined,
+  termMaxes?: number[],
+): number[] {
   if (!minLoad || minLoad <= 0) return [];
   let lastUsed = -1;
   loads.forEach((v, i) => {
@@ -31,7 +36,8 @@ export function termsBelowMinLoad(loads: number[], minLoad: number | undefined):
   });
   const below: number[] = [];
   for (let i = 0; i < lastUsed; i++) {
-    if (loads[i] > 0 && loads[i] < minLoad) below.push(i);
+    const required = Math.min(minLoad, termMaxes?.[i] ?? minLoad);
+    if (loads[i] > 0 && loads[i] < required) below.push(i);
   }
   return below;
 }

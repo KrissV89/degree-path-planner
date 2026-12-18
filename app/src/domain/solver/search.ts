@@ -59,7 +59,7 @@ export class Search {
       reqOkAt(model, board.assign),
     );
     if (violation) return;
-    if (termsBelowMinLoad(board.load, state.minLoad).length > 0) return;
+    if (termsBelowMinLoad(board.load, state.minLoad, state.terms.map((t) => t.max)).length > 0) return;
 
     const key = board.load.join('/');
     const prev = profiles.get(key);

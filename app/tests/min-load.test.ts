@@ -167,3 +167,20 @@ describe('every built-in plan with its default minimum', () => {
     }
   });
 });
+
+describe('minimum larger than what a term can hold', () => {
+  it('caps the requirement at each term maximum', () => {
+    expect(termsBelowMinLoad([10, 10, 3], 20, [10, 12, 19])).toEqual([1]);
+    expect(termsBelowMinLoad([10, 10, 3], 20, [10, 10, 19])).toEqual([]);
+  });
+
+  it('still finds plans when the minimum exceeds every term maximum', () => {
+    const s = { ...createDefaultState('sintetico', syntheticPlan), minLoad: 30 };
+    s.terms = s.terms.map((t) => ({ ...t, max: 10 }));
+    const result = solve(syntheticPlan, s);
+    expect(result.profiles.length).toBeGreaterThan(0);
+    for (const p of result.profiles) {
+      expect(verifyScheduleIndependent(syntheticPlan, s, p)).toEqual([]);
+    }
+  });
+});

@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import rawPlanes from '../../data/planes.json';
 import rawTarifas from '../../data/tarifas_2027.json';
-import { defaultMinLoad } from './domain/policy';
+import { MIN_LOAD_FLOOR, defaultMinLoad } from './domain/policy';
 import {
   createDefaultState,
   loadCustomPlans,
@@ -97,7 +97,8 @@ export function App() {
       const loaded = loadSavedState(nextId, targetPlan);
       setState({
         ...loaded.state,
-        minLoad: loaded.state.minLoad || defaultMinLoad(nextId),
+        minLoad:
+          (loaded.state.minLoad ?? 0) >= MIN_LOAD_FLOOR ? loaded.state.minLoad : defaultMinLoad(nextId),
       });
       setStorageError(loaded.error);
     },

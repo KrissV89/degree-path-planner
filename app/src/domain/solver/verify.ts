@@ -71,7 +71,7 @@ export function verifyScheduleIndependent(
     }
   }
 
-  for (const i of termsBelowMinLoad(loads, s.minLoad)) {
+  for (const i of termsBelowMinLoad(loads, s.minLoad, s.terms.map((t) => t.max))) {
     errors.push(`Below minimum load at term ${s.terms[i].t}: ${loads[i]} < ${s.minLoad}`);
   }
 
