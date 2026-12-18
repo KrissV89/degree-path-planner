@@ -184,3 +184,25 @@ describe('minimum larger than what a term can hold', () => {
     }
   });
 });
+
+describe('extreme term settings combined with a minimum', () => {
+  const cases: Array<[string, (t: { cover: number; max: number }) => { cover: number; max: number }, number]> = [
+    ['max 0 in every term', (t) => ({ ...t, max: 0 }), 14],
+    ['max 100 and cover 100', () => ({ cover: 100, max: 100 }), 19],
+    ['max below cover', (t) => ({ cover: t.cover, max: 5 }), 14],
+    ['cover 0', (t) => ({ ...t, cover: 0 }), 19],
+    ['minimum 19 with normal terms', (t) => t, 19],
+  ];
+  it.each(cases)('%s does not throw and every plan verifies', (_label, tweak, minLoad) => {
+    for (const id of ['sistemas', 'geologia', 'doble_programa']) {
+      const plan = planes[id];
+      const base = createDefaultState(id, plan);
+      const s = { ...base, minLoad, terms: base.terms.map((t) => ({ ...t, ...tweak(t) })) };
+      const result = solve(plan, s, { maxNodes: 20_000 });
+      expect(result.status).toBeTypeOf('string');
+      for (const p of result.profiles.slice(0, 3)) {
+        expect(verifyScheduleIndependent(plan, s, p)).toEqual([]);
+      }
+    }
+  });
+});

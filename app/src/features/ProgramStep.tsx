@@ -160,13 +160,13 @@ export function ProgramStep({
           id="minLoad"
           type="number"
           min={MIN_LOAD_FLOOR}
-          max={30}
+          max={currentPlan.cover}
           value={minLoad}
           onChange={(e) => {
             const v = Math.round(Number(e.target.value));
-            if (Number.isFinite(v)) onMinLoadChange(Math.min(30, Math.max(0, v)));
+            if (Number.isFinite(v)) onMinLoadChange(Math.min(currentPlan.cover, Math.max(0, v)));
           }}
-          onBlur={() => onMinLoadChange(Math.min(30, Math.max(MIN_LOAD_FLOOR, minLoad)))}
+          onBlur={() => onMinLoadChange(Math.min(currentPlan.cover, Math.max(MIN_LOAD_FLOOR, minLoad)))}
         />
       </label>
       <div className="plain-links">

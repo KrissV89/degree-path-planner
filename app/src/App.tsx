@@ -95,10 +95,13 @@ export function App() {
       setPlanId(nextId);
       setSelectedInDropdown(dropdownValue ?? (nextId === 'doble_programa' ? '' : nextId));
       const loaded = loadSavedState(nextId, targetPlan);
+      const savedMinLoad = loaded.state.minLoad ?? 0;
       setState({
         ...loaded.state,
         minLoad:
-          (loaded.state.minLoad ?? 0) >= MIN_LOAD_FLOOR ? loaded.state.minLoad : defaultMinLoad(nextId),
+          savedMinLoad >= MIN_LOAD_FLOOR
+            ? Math.min(savedMinLoad, targetPlan.cover)
+            : defaultMinLoad(nextId),
       });
       setStorageError(loaded.error);
     },
